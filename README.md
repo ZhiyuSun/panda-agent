@@ -9,9 +9,10 @@
 
 ## 已完成
 
-| 期 | 主题 | 时长 | 目录 |
+| 节 | 主题 | 时长 | 目录 |
 |---|---|---|---|
-| 01 | Agent 其实是一个 while 循环 | 1:56 | [episodes/01-agent-loop](episodes/01-agent-loop) |
+| S1-01 | Agent 其实是一个 while 循环 | 1:56 | [episodes/01-agent-loop](episodes/01-agent-loop) |
+| S1-02 | 模型是怎么「调用」工具的？ | 1:37 | [episodes/s1-02-function-calling](episodes/s1-02-function-calling) |
 
 ## 仓库结构
 

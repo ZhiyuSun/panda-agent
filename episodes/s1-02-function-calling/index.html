@@ -1,0 +1,664 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:ZK;src:url(fonts/ZK.ttf);font-display:block}
+@font-face{font-family:JB;src:url(fonts/JetBrainsMono.ttf);font-display:block}
+html,body{margin:0;background:#f1ede4;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// 熊猫小课 · 第一季 第 2 节 · 模型是怎么「调用」工具的？
+// Monochrome line art on warm paper, one red accent; a chibi panda host drawn in code.
+const W = 1920, H = 1080, TAU = Math.PI * 2, FPS = 30;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const P = { paper: '#f1ede4', ink: '#1d1b1f', fill: '#fdfcf8', grey: '#9a958c', lgrey: '#d9d3c7', red: '#e2412f',
+  pink: 'rgba(242,150,150,0.45)', tongue: '#f08c8c', mouth: '#7a2a2a', soft: '#3b3832',
+  code: { bg: '#1f2126', bar: '#2a2d33', kw: '#ff8f6b', fn: '#8fc9ff', txt: '#e9e6df', dim: '#6f6c66', str: '#b8d98a' } };
+const LW = 4.5, SANS = '"Noto Sans CJK SC", sans-serif';
+let C = {}, SUBS = [], ENV = [], DUR = 54;
+
+// ---------- easing / timing ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const prog = (t, t0, d = .4) => clamp((t - t0) / d);
+// a pop-in: returns [alpha, scale]
+const popk = (t, t0, d = .38) => { const k = prog(t, t0, d); return [clamp(k * 3), k <= 0 ? 0 : back(k)]; };
+
+// ---------- shape helpers ----------
+const E = (cx, cy, rx, ry, rot = 0) => { const p = new Path2D(); p.ellipse(cx, cy, rx, ry, rot, 0, TAU); return p; };
+const RR = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
+function fs(p, fill, lw = LW, stroke = P.ink) { if (fill) { ctx.fillStyle = fill; ctx.fill(p); } if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(p); } }
+function txt(s, x, y, size, o = {}) {
+  ctx.save(); ctx.font = `${o.w || 700} ${size}px ${o.f === 'ZK' ? 'ZK, "Noto Sans CJK SC"' : (o.f || SANS)}`; ctx.fillStyle = o.col || P.ink; ctx.textAlign = o.align || 'left';
+  if (o.ls) ctx.letterSpacing = o.ls + 'px'; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w;
+}
+function withPop(t, t0, cx, cy, fn, d = .38) {   // draw fn scaled about (cx,cy) with a springy pop
+  const [a, s] = popk(t, t0, d); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); fn(); ctx.restore();
+}
+// a hand-drawn red loop, drawn on over k (0..1)
+function redLoop(cx, cy, rx, ry, k = 1, rot = -0.05, w = 5) {
+  if (k <= 0) return;
+  ctx.save(); ctx.strokeStyle = P.red; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath();
+  const N = Math.max(2, Math.round(90 * k));
+  for (let i = 0; i <= N; i++) { const u = i / 90, a = -2.2 + u * TAU * 1.12, kk = 1 + 0.04 * Math.sin(a * 3) + u * 0.06;
+    const x = cx + rx * kk * Math.cos(a), y = cy + ry * kk * Math.sin(a);
+    const X = cx + (x - cx) * Math.cos(rot) - (y - cy) * Math.sin(rot), Y = cy + (x - cx) * Math.sin(rot) + (y - cy) * Math.cos(rot);
+    i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+  ctx.stroke(); ctx.restore();
+}
+// a cubic path drawn on over k, with an arrowhead at the end
+function bezPt(p, u) { const [a, b, c, d] = p, m = 1 - u; return [m * m * m * a[0] + 3 * m * m * u * b[0] + 3 * m * u * u * c[0] + u * u * u * d[0], m * m * m * a[1] + 3 * m * m * u * b[1] + 3 * m * u * u * c[1] + u * u * u * d[1]]; }
+function arrow(p, k, col = P.ink, w = 4.5, dash = null) {
+  if (k <= 0) return;
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); const N = 40;
+  for (let i = 0; i <= N * k; i++) { const [x, y] = bezPt(p, i / N); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke(); ctx.setLineDash([]);
+  if (k > 0.9) { const [x, y] = bezPt(p, k), [px, py] = bezPt(p, k - 0.04), a = Math.atan2(y - py, x - px);
+    ctx.beginPath(); ctx.moveTo(x - 20 * Math.cos(a - 0.5), y - 20 * Math.sin(a - 0.5)); ctx.lineTo(x, y); ctx.lineTo(x - 20 * Math.cos(a + 0.5), y - 20 * Math.sin(a + 0.5)); ctx.stroke(); }
+  ctx.restore();
+}
+function tape(x, y, w, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = 'rgba(222,205,160,0.78)'; ctx.fillRect(-w / 2, -13, w, 26); ctx.restore(); }
+function shadowRect(x, y, w, h, r = 6) { ctx.fillStyle = 'rgba(60,50,35,0.13)'; ctx.fill(RR(x + 6, y + 8, w, h, r)); }
+
+// ---------- the panda (chibi, line art) ----------
+// one-piece arms: a soft bean, thick at the shoulder, round at the paw, slightly curved.
+// Angles are for the RIGHT arm (canvas radians, π/2 = straight down); the left arm is mirrored.
+const POSE = { hang: Math.PI / 2 - 0.32, raise: -0.62, wave: -0.62, rest: Math.PI / 2 + 0.62, type: Math.PI / 2 + 0.5,
+  give: -0.08, hip: Math.PI / 2 + 1.35, point: -0.1, cross: Math.PI / 2 + 1.05, cheeks: -1.45, scratch: -1.3, shrug: -0.42,
+  hold: Math.PI / 2 + 0.25, think: -2.05 };
+const mir = a => Math.PI - a;
+function bean(sx, sy, a, side, L = 96) {
+  // stamp discs along a gently curved centre line: round at both ends, thickness easing from shoulder to paw
+  const bend = 10 * side, N = 28;
+  const pt = u => { const x = u * L, y = -bend * 4 * u * (1 - u); return [sx + x * Math.cos(a) - y * Math.sin(a), sy + x * Math.sin(a) + y * Math.cos(a)]; };
+  const rad = u => 25 - 3 * Math.sin(u * Math.PI) + 2 * u;   // a touch slimmer mid-arm, a soft paw at the end
+  ctx.save(); ctx.fillStyle = P.ink; ctx.beginPath();
+  for (let i = 0; i <= N; i++) { const u = i / N, [x, y] = pt(u), r = rad(u); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
+  ctx.fill();
+  // paw pads, inside the paw (seen when it is raised towards us)
+  const [px, py] = pt(1), ux = Math.cos(a), uy = Math.sin(a);
+  ctx.fillStyle = 'rgba(253,252,248,0.26)';
+  ctx.beginPath(); ctx.ellipse(px - ux * 4, py - uy * 4, 9, 7, a, 0, TAU); ctx.fill();
+  for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.arc(px + ux * 12 - uy * k * 8, py + uy * 12 + ux * k * 8, 3, 0, TAU); ctx.fill(); }
+  ctx.restore();
+  return [px + ux * 10, py + uy * 10];
+}
+function arms(r, l) {   // r, l: angles (or pose names); returns the right paw position
+  const R = typeof r === 'string' ? POSE[r] : r, L = typeof l === 'string' ? POSE[l] : l;
+  bean(-84, -158, mir(L), -1);
+  return bean(84, -158, R, 1);
+}
+// pose keys → a springy blend: [[t, angle], …]
+function poseAt(keys, t, d = 0.34) {
+  let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++;
+  if (i === 0 && t < keys[0][0]) return keys[0][1];
+  const prev = i > 0 ? keys[i - 1][1] : keys[0][1];
+  return lerp(prev, keys[i][1], back((t - keys[i][0]) / d));
+}
+function face(o, cx, cy) {
+  const { eyes = 'open', mouth = 'smile', amt = 0, brows = 0, look = [0, 0] } = o;
+  for (const ex of [-64, 64]) {
+    const sd = Math.sign(ex);
+    ctx.save(); ctx.translate(cx + ex, cy + 2); ctx.scale(sd, 1); ctx.rotate(-0.5);
+    const p = new Path2D(); p.moveTo(2, -40); p.bezierCurveTo(26, -40, 36, -6, 32, 18); p.bezierCurveTo(28, 42, 6, 50, -12, 44);
+    p.bezierCurveTo(-32, 36, -32, 6, -22, -14); p.bezierCurveTo(-16, -28, -10, -40, 2, -40); fs(p, P.ink, 0);
+    ctx.restore();
+    const x = cx + ex - sd * 4, y = cy - 6;
+    ctx.save(); ctx.strokeStyle = P.fill; ctx.lineCap = 'round';
+    if (eyes === 'happy') { ctx.lineWidth = 5.5; ctx.beginPath(); ctx.arc(x, y + 6, 11, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
+    else if (eyes === 'closed') { ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, y - 4, 11, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke(); }
+    else if (eyes === 'flat') { ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - 11, y); ctx.lineTo(x + 11, y); ctx.stroke(); }
+    else {
+      const R = eyes === 'big' ? 16 : 12.5, lx = look[0] * 4, ly = look[1] * 4 + (eyes === 'up' ? -5 : 0);
+      fs(E(x, y, R, R * 1.08), P.fill, 0); fs(E(x + lx, y + ly + 1, R * 0.62, R * 0.68), P.ink, 0);
+      fs(E(x + lx - R * 0.25, y + ly - R * 0.22, R * 0.22, R * 0.22), P.fill, 0);
+    }
+    ctx.restore();
+    if (brows) { ctx.save(); ctx.translate(x + sd * 4, y - 46 - (brows > 0 ? 6 : 0)); ctx.rotate(sd * (brows > 0 ? -0.15 : 0.3)); ctx.strokeStyle = P.ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(13, 0); ctx.stroke(); ctx.restore(); }
+    fs(E(cx + ex + sd * 34, cy + 52, 19, 11), P.pink, 0);
+  }
+  const nx = cx, ny = cy + 40;
+  const n = new Path2D(); n.moveTo(nx - 16, ny - 6); n.bezierCurveTo(nx - 16, ny - 16, nx + 16, ny - 16, nx + 16, ny - 6); n.bezierCurveTo(nx + 16, ny + 4, nx + 4, ny + 10, nx, ny + 10); n.bezierCurveTo(nx - 4, ny + 10, nx - 16, ny + 4, nx - 16, ny - 6);
+  fs(n, P.ink, 0);
+  const mx = nx, my = ny + 22;
+  ctx.save(); ctx.strokeStyle = P.ink; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  if (mouth === 'talk' && amt > 0.08 || mouth === 'grin' || mouth === 'open') {
+    const h = mouth === 'talk' ? 6 + 20 * amt : (mouth === 'grin' ? 15 : 24), wd = mouth === 'talk' ? 14 + 6 * amt : 20;
+    const m = new Path2D(); m.moveTo(mx - wd, my - 4); m.quadraticCurveTo(mx, my, mx + wd, my - 4); m.quadraticCurveTo(mx + wd * 0.7, my + h, mx, my + h); m.quadraticCurveTo(mx - wd * 0.7, my + h, mx - wd, my - 4);
+    fs(m, P.mouth, 4); if (h > 10) { ctx.save(); ctx.clip(m); fs(E(mx, my + h, wd * 0.65, 8), P.tongue, 0); ctx.restore(); }
+  } else if (mouth === 'o') fs(E(mx, my + 8, 9, 12), P.mouth, 4);
+  else if (mouth === 'smirk') { ctx.beginPath(); ctx.moveTo(mx - 16, my); ctx.quadraticCurveTo(mx + 4, my + 8, mx + 20, my - 6); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.moveTo(mx - 18, my - 4); ctx.quadraticCurveTo(mx - 9, my + 6, mx, my - 2); ctx.quadraticCurveTo(mx + 9, my + 6, mx + 18, my - 4); ctx.stroke(); }
+  ctx.restore();
+}
+function hardhat(cx, cy) {   // a white hard hat with a red band
+  const d = new Path2D(); d.moveTo(cx - 128, cy - 70); d.bezierCurveTo(cx - 128, cy - 210, cx + 128, cy - 210, cx + 128, cy - 70); d.closePath();
+  fs(d, P.fill, LW);
+  ctx.save(); ctx.clip(d); ctx.fillStyle = P.red; ctx.fillRect(cx - 140, cy - 104, 280, 18); ctx.restore(); fs(d, null, LW);
+  fs(RR(cx - 160, cy - 78, 320, 22, 11), P.fill, LW);
+  fs(RR(cx - 10, cy - 196, 20, 60, 8), P.fill, 3.5);
+}
+function panda(o) {
+  const { x, y, s = 1, armR = 'hang', armL = 'hang', wig = 0, bob = 0, tilt = 0, hat = false, held = null } = o;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s * (1 - bob * 0.012));
+  fs(E(0, 4, 120, 14), 'rgba(80,70,55,0.13)', 0);
+  fs(E(-44, -8, 38, 18), P.ink, 0); fs(E(44, -8, 38, 18), P.ink, 0);
+  const b = new Path2D(); b.moveTo(-70, -205); b.bezierCurveTo(-122, -120, -104, -8, -40, -6); b.lineTo(40, -6); b.bezierCurveTo(104, -8, 122, -120, 70, -205); b.closePath(); fs(b, P.fill);
+  ctx.save(); ctx.translate(0, -318 + 150); ctx.rotate(tilt); ctx.translate(0, 318 - 150);
+  fs(E(-108, -428, 44, 42), P.ink, 0); fs(E(108, -428, 44, 42), P.ink, 0);
+  ctx.restore();
+  ctx.save(); ctx.translate(0, -168); ctx.rotate(tilt); ctx.translate(0, 168);
+  fs(E(0, -318, 152, 140), P.fill);
+  face(o, 0, -318);
+  if (hat) { ctx.save(); ctx.translate(0, -460 * (1 - (o.hatK ?? 1))); hardhat(0, -318 - 40); ctx.restore(); }
+  ctx.restore();
+  // arms go on top of the head so a raised paw is never swallowed by the cheek
+  if (!o.noArms) { const paw = arms(armR, armL); if (held) held(paw[0], paw[1]); }
+  ctx.restore();
+}
+function pandaArms(o) {   // the arms alone, in the panda's own frame (to draw them over a desk)
+  const { x, y, s = 1, armR = 'hang', armL = 'hang', wig = 0, held = null, bob = 0 } = o;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s * (1 - bob * 0.012));
+  const paw = arms(armR, armL); if (held) held(paw[0], paw[1]);
+  ctx.restore();
+}
+const blink = t => ((t + 0.7) % 3.6) < 0.13;
+const amtAt = t => ENV[Math.min(ENV.length - 1, Math.max(0, Math.round(t * FPS)))] || 0;
+const speaking = t => SUBS.some(l => t >= l.t0 && t < l.t1 - 0.25);
+
+// ---------- props ----------
+function card(cx, cy, w, h, label, icon, rot = 0) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  shadowRect(-w / 2, -h / 2, w, h, 6); fs(RR(-w / 2, -h / 2, w, h, 6), P.fill, 3.5);
+  tape(0, -h / 2, 70, -0.08);
+  if (icon) icon(0, -18);
+  txt(label, 0, h / 2 - 26, 34, { align: 'center' });
+  ctx.restore();
+}
+const icons = {
+  find: (x, y) => { fs(E(x - 8, y - 8, 26, 26), P.fill, 5); ctx.save(); ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.strokeStyle = P.ink; ctx.beginPath(); ctx.moveTo(x + 12, y + 12); ctx.lineTo(x + 32, y + 32); ctx.stroke(); ctx.restore(); },
+  code: (x, y) => { txt('</>', x, y + 16, 50, { f: 'JB', w: 500, align: 'center' }); },
+  term: (x, y) => { fs(RR(x - 40, y - 28, 80, 58, 8), P.ink, 0); txt('>_', x - 26, y + 12, 30, { f: 'JB', w: 500, col: P.fill }); },
+};
+function slipNote(cx, cy, w, h, rot, lines) {   // the tool-call slip: white paper, a red id line
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  shadowRect(-w / 2, -h / 2, w, h, 4); fs(RR(-w / 2, -h / 2, w, h, 4), P.fill, 3.5);
+  ctx.fillStyle = P.red; ctx.fillRect(-w / 2 + 3, -h / 2 + 3, 8, h - 6);
+  lines.forEach(([s, size, o], i) => txt(s, -w / 2 + 28, -h / 2 + 44 + i * (size + 14), size, o || {}));
+  ctx.restore();
+}
+function miniPaper(cx, cy, rot, red = false) {   // a small message slip in the history stack
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  fs(RR(-90, -26, 180, 52, 4), P.fill, 3);
+  ctx.fillStyle = red ? P.red : P.ink; ctx.globalAlpha *= 0.55;
+  ctx.fillRect(-70, -8, 110, 6); ctx.fillRect(-70, 6, 70, 6); ctx.restore();
+}
+
+// ---------- paper, chrome, subtitles ----------
+let PAPER = null;
+function makePaper() {
+  PAPER = document.createElement('canvas'); PAPER.width = W; PAPER.height = H; const g = PAPER.getContext('2d');
+  g.fillStyle = P.paper; g.fillRect(0, 0, W, H);
+  let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 7000; i++) { g.fillStyle = `rgba(110,90,60,${0.015 + r() * 0.03})`; g.fillRect(r() * W, r() * H, 1.2 + r() * 2, 1.2 + r() * 2); }
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(70,55,35,0.20)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+function chrome(t) {
+  const [ch] = chapterAt(t), a = eo(prog(t, ch[0], .4));
+  txt('02', 56, 76, 46, { f: 'JB', w: 500, col: P.red });
+  ctx.save(); ctx.globalAlpha = 0.35 + 0.65 * a; txt(ch[2], 124, 72, 30, { w: 700 }); ctx.restore();
+  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 300, 56, 9, 0, TAU); ctx.fill();
+  txt('S1 · 第 2 节', W - 280, 66, 30, { w: 700, col: '#2f2c28' });
+  txt('熊猫小课 · 第一季', W - 300, 108, 22, { w: 500, col: P.grey });
+}
+function subtitle(t) {
+  // progress line
+  ctx.fillStyle = 'rgba(29,27,31,0.08)'; ctx.fillRect(0, H - 6, W, 6); ctx.fillStyle = P.red; ctx.fillRect(0, H - 6, W * clamp(t / DUR), 6);
+  let L = null, Lt1 = 0;
+  for (let i = 0; i < SUBS.length; i++) { const l = SUBS[i], t1 = Math.min(l.t1, SUBS[i + 1] ? SUBS[i + 1].t0 : 1e9); if (t >= l.t0 && t < t1) { L = l; Lt1 = t1; break; } }
+  if (!L) return;
+  const s = L.text, red = new Array(s.length).fill(false);
+  [...L.keys].sort((a, b) => b.length - a.length).forEach(k => { const i = s.indexOf(k); if (i >= 0 && !red.slice(i, i + k.length).some(Boolean)) for (let j = i; j < i + k.length; j++) red[j] = true; });
+  // how many characters have been spoken (spread across the line's speaking time)
+  const lit = (t - L.t0) / Math.max(0.3, (L.t1 - 0.3) - L.t0) * s.length;
+  ctx.save(); ctx.font = `700 44px ${SANS}`; const w = ctx.measureText(s).width;
+  const a = clamp((t - L.t0) / 0.12), x0 = W / 2 - w / 2 - 34, y0 = 952 + (1 - eo((t - L.t0) / 0.2)) * 6;
+  ctx.globalAlpha = a;
+  shadowRect(x0, y0, w + 68, 76, 4); ctx.fillStyle = P.fill; ctx.fill(RR(x0, y0, w + 68, 76, 4));
+  tape(x0 + 24, y0 + 2, 70, -0.35);
+  let cx = W / 2 - w / 2;
+  for (let i = 0; i < s.length; i++) {
+    const on = clamp(lit - i + 1);
+    ctx.fillStyle = red[i] ? (on ? P.red : '#efb6ad') : (on ? P.ink : '#b9b2a7');
+    ctx.fillText(s[i], cx, y0 + 54); cx += ctx.measureText(s[i]).width;
+  }
+  ctx.restore();
+}
+
+function roleTag(s, x, y, dark) {
+  ctx.save(); ctx.font = `500 24px JB`; const w = ctx.measureText(s).width + 28; ctx.restore();
+  fs(RR(x, y, w, 38, 19), dark ? P.ink : P.fill, 2.5); txt(s, x + 14, y + 27, 24, { f: 'JB', w: 500, col: dark ? P.fill : P.ink });
+}
+function stamp(label, cx, cy, t0, t, rot) {
+  if (t < t0) return; const k = prog(t, t0, .28), sc = lerp(1.9, 1, eo(k));
+  ctx.save(); ctx.globalAlpha *= clamp(k * 2); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(sc, sc);
+  ctx.font = `900 38px ${SANS}`; const w = ctx.measureText(label).width + 44;
+  ctx.fillStyle = 'rgba(253,252,248,0.85)'; ctx.fillRect(-w / 2, -34, w, 68);
+  ctx.strokeStyle = P.red; ctx.lineWidth = 5; ctx.strokeRect(-w / 2, -34, w, 68);
+  txt(label, 0, 14, 38, { align: 'center', col: P.red, w: 900 }); ctx.restore();
+}
+// ---------- section 02 · how a model "calls" a tool ----------
+const FJ = 'JB, "Noto Sans CJK SC"';
+function host(t, o = {}) {   // the panda's defaults: breathing, blinking, talking along with the voice
+  const talk = speaking(t);
+  setPanda({ bob: Math.sin(t * 3.2), tilt: 0.02 * Math.sin(t * 1.3), look: [1, -0.2], amt: amtAt(t),
+    eyes: blink(t) ? 'closed' : 'open', mouth: talk ? 'talk' : 'smile', ...o,
+    ...(o.eyes && blink(t) && o.eyes !== 'flat' && o.eyes !== 'happy' ? { eyes: 'closed' } : {}), ...(talk ? { mouth: 'talk' } : {}) });
+}
+function llm(x, y, t, o = {}) {   // the model: a rounded box, pencil when writing, dots when thinking
+  const { s = 1, write = false, think = false } = o;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  shadowRect(-140, -95, 280, 190, 26); fs(RR(-140, -95, 280, 190, 26), P.fill, LW);
+  txt('LLM', 0, 18, 64, { f: 'JB', w: 500, align: 'center' });
+  txt('模型', 0, 66, 28, { f: 'ZK', w: 400, align: 'center', col: P.soft });
+  if (think) for (let i = 0; i < 3; i++) { const on = Math.floor(t * 4) % 3 === i; fs(E(-30 + i * 30, -62, 7, 7), on ? P.red : P.lgrey, 0); }
+  if (write) { ctx.save(); ctx.translate(120, -90); ctx.rotate(0.7 + 0.1 * Math.sin(t * 18));
+    fs(RR(-12, -70, 24, 90, 4), P.fill, 3.5); const tip = new Path2D(); tip.moveTo(-12, 20); tip.lineTo(12, 20); tip.lineTo(0, 44); tip.closePath(); fs(tip, P.fill, 3.5);
+    ctx.fillStyle = P.ink; ctx.beginPath(); ctx.moveTo(-4, 36); ctx.lineTo(4, 36); ctx.lineTo(0, 44); ctx.fill(); ctx.restore(); }
+  ctx.restore();
+}
+// a dark code panel; rows are token lists ['kw'|'fn'|'str'|'txt'|'dim', text, …]; hl[i] in 0..1 lights a row
+function codePanel(x, y, w, rows, o = {}) {
+  const { size = 28, lh = 46, title = 'tools.json', hl = [], top = 60 } = o, h = top + rows.length * lh + 26;
+  shadowRect(x, y, w, h, 14); fs(RR(x, y, w, h, 14), P.code.bg, 3);
+  ctx.fillStyle = P.code.bar; ctx.fill(RR(x + 2, y + 2, w - 4, 42, [12, 12, 0, 0]));
+  ['#e2412f', '#e8b33c', '#7cb46b'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 26 + i * 22, y + 23, 7, 0, TAU); ctx.fill(); });
+  txt(title, x + 110, y + 31, 20, { f: 'JB', w: 500, col: P.code.dim });
+  ctx.font = `500 ${size}px ${FJ}`;
+  rows.forEach((tk, i) => {
+    const yy = y + top + 30 + i * lh, k = hl[i] || 0;
+    if (k > 0) { ctx.fillStyle = `rgba(226,65,47,${0.24 * k})`; ctx.fillRect(x + 4, yy - lh + 14, w - 8, lh); ctx.fillStyle = P.red; ctx.fillRect(x + 4, yy - lh + 14, 5, lh); }
+    let xx = x + 28; for (let j = 0; j < tk.length; j += 2) { ctx.fillStyle = P.code[tk[j]]; ctx.fillText(tk[j + 1], xx, yy); xx += ctx.measureText(tk[j + 1]).width; }
+  });
+  tape(x + 44, y, 80, -0.3);
+  return h;
+}
+function paperCard(x, y, w, h, rot = 0, redBar = false) {
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rot); ctx.translate(-w / 2, -h / 2);
+  shadowRect(0, 0, w, h, 6); fs(RR(0, 0, w, h, 6), P.fill, 3.5);
+  if (redBar) { ctx.fillStyle = P.red; ctx.fillRect(3, 3, 9, h - 6); }
+}
+const endCard = () => ctx.restore();
+function label(s, x, y, size = 30, col = P.red, align = 'left') { return txt(s, x, y, size, { f: 'ZK', w: 400, col, align }); }
+function tag(s, x, y, col = P.red) {   // a small filled pill
+  ctx.save(); ctx.font = `700 26px ${SANS}`; const w = ctx.measureText(s).width + 30; ctx.restore();
+  fs(RR(x, y - 30, w, 42, 21), col, 0); txt(s, x + 15, y, 26, { col: P.fill }); return w;
+}
+function qmarks(t, t0, t1) {
+  if (t < t0 || t > t1) return;
+  withPop(t, t0, ...atP(560, 380), () => txt('?', ...atP(560, 410), 90, { w: 900 }));
+  withPop(t, t0 + 0.15, ...atP(620, 320), () => txt('?', ...atP(620, 340), 64, { w: 900, col: P.red }));
+}
+
+// ---------- 2·1 the question ----------
+function sceneIntro(t) {
+  const G = C.g, out = 1 - prog(t, C.only - 0.5, .35);
+  if (out > 0) {
+    ctx.save(); ctx.globalAlpha *= out;
+    withPop(t, C.slip0 - 0.2, 760, 420, () => slipNote(760, 420, 390, 160, -0.05, [['调用单', 34, { f: 'ZK', w: 400 }], ['tool: list_dir', 28, { f: 'JB', w: 500 }], ['args: {"path": "."}', 26, { f: 'JB', w: 500, col: P.red }]]));
+    arrow([[970, 420], [1040, 380], [1130, 380], [1210, 420]], eo(prog(t, C.prog0 - 0.4, .45)), P.ink, 5);
+    withPop(t, C.prog0 - 0.1, 1360, 430, () => { paperCard(1230, 330, 260, 200, 0.03); icons.term(130, 80); txt('你的程序', 130, 170, 36, { align: 'center' }); endCard(); });
+    withPop(t, C.prog0 + 0.3, 1360, 600, () => label('执行工具', 1360, 610, 34, P.red, 'center'));
+    ctx.restore();
+  }
+  if (t > C.only - 0.4) {
+    withPop(t, C.only - 0.4, 820, 360, () => llm(820, 360, t, { write: t > C.only && t < C.how }));
+    // the model can only write text: a stream of characters spilling out
+    const s = '模型只会输出文字……', n = Math.floor(clamp((t - C.only) / 1.0) * s.length);
+    if (n > 0) { paperCard(1000, 300, 700, 120, -0.02); txt(s.slice(0, n), 40, 80, 50, { f: 'ZK', w: 400 }); endCard(); }
+    if (t > C.how - 0.3) {
+      withPop(t, C.how - 0.3, 1200, 620, () => {
+        ctx.save(); ctx.font = `900 84px ${SANS}`; const a = '它怎么「', b = '调用', c = '」工具？';
+        let x = 1240 - ctx.measureText(a + b + c).width / 2;
+        ctx.fillStyle = P.ink; ctx.fillText(a, x, 650); x += ctx.measureText(a).width;
+        ctx.fillStyle = P.red; ctx.fillText(b, x, 650); const bx = x + ctx.measureText(b).width / 2; x += ctx.measureText(b).width;
+        ctx.fillStyle = P.ink; ctx.fillText(c, x, 650); ctx.restore();
+        redLoop(bx, 622, 110, 62, eo(prog(t, C.how + 0.3, .5)), -0.05, 6);
+      });
+    }
+  }
+  const puzzled = t > C.how - 0.4;
+  host(t, { armR: poseAt([[0, POSE.hang], [C.slip0 - 0.3, POSE.point], [C.only - 0.5, POSE.hang], [C.how - 0.4, POSE.scratch]], t) + (puzzled ? 0.15 * Math.sin(t * 14) : 0),
+    armL: poseAt([[0, POSE.hang], [C.how - 0.4, POSE.cross]], t), tilt: puzzled ? -0.08 : 0.02 * Math.sin(t * 1.3),
+    eyes: puzzled ? 'up' : 'open', brows: puzzled ? -1 : 0, mouth: puzzled ? 'flat' : 'smile' });
+  qmarks(t, C.how - 0.2, 99);
+}
+
+// ---------- 2·2 the truth: it is only JSON ----------
+function sceneTruth(t) {
+  const G = C.g, gone = prog(t, G[3] - 0.4, .4);
+  if (gone < 1) {
+    ctx.save(); ctx.globalAlpha *= 1 - gone;
+    // the slip turns over: the back of it is plain JSON
+    const fk = prog(t, C.json - 0.7, .5), sx = Math.abs(Math.cos(fk * Math.PI)), back = fk > 0.5;
+    withPop(t, G[2] - 0.2, 1210, 430, () => {
+      ctx.save(); ctx.translate(1210, 430); ctx.scale(Math.max(0.02, sx), 1); ctx.rotate(-0.02);
+      shadowRect(-330, -170, 660, 340, 6); fs(RR(-330, -170, 660, 340, 6), back ? P.code.bg : P.fill, 3.5);
+      if (!back) { ctx.fillStyle = P.red; ctx.fillRect(-327, -167, 10, 334); txt('调用单', -270, -80, 56, { f: 'ZK', w: 400 }); txt('tool: list_dir', -270, 10, 40, { f: 'JB', w: 500 }); txt('args: {"path": "."}', -270, 80, 38, { f: 'JB', w: 500, col: P.red }); }
+      else {
+        ctx.font = `500 38px JB`;
+        [[['txt', '{']], [['fn', '  "name"', 'txt', ': ', 'str', '"list_dir"', 'txt', ',']], [['fn', '  "arguments"', 'txt', ': ']], [['str', '    "{\\"path\\": \\".\\"}"']], [['txt', '}']]].forEach(([tk], i) => {
+          let xx = -290; for (let j = 0; j < tk.length; j += 2) { ctx.fillStyle = P.code[tk[j]]; ctx.fillText(tk[j + 1], xx, -95 + i * 56); xx += ctx.measureText(tk[j + 1]).width; } });
+      }
+      ctx.restore(); tape(1000, 262, 90, -0.2);
+    });
+    stamp('没有调用', 1640, 240, C.notcall + 0.4, t, 0.12);
+    withPop(t, C.json + 0.1, 1210, 700, () => label('只是一段格式固定的 JSON', 1210, 720, 44, P.red, 'center'));
+    ctx.restore();
+  }
+  if (t > G[3] - 0.3) {
+    const s = 'Function Calling', n = Math.floor(clamp((t - C.fc + 0.2) / 0.8) * s.length);
+    txt('FUNCTION CALLING', 1220, 300, 24, { f: 'JB', w: 500, col: P.grey, ls: 8, align: 'center' });
+    ctx.save(); ctx.font = '500 104px JB'; const w = ctx.measureText(s).width; ctx.fillStyle = P.ink; ctx.fillText(s.slice(0, n), 1220 - w / 2, 470); ctx.restore();
+    withPop(t, C.gj - 0.1, 1220, 600, () => txt('工具调用', 1220, 630, 92, { w: 900, align: 'center' }));
+    ctx.save(); ctx.strokeStyle = P.red; ctx.lineWidth = 8; ctx.lineCap = 'round'; const k = eo(prog(t, C.gj + 0.3, .4));
+    ctx.beginPath(); ctx.moveTo(1040, 666); ctx.lineTo(1040 + 360 * k, 660); ctx.stroke(); ctx.restore();
+  }
+  const ah = t > C.notcall - 0.1 && t < C.json + 0.4;
+  host(t, { armR: poseAt([[0, POSE.hang], [C.notcall - 0.2, POSE.raise], [C.json + 0.2, POSE.point], [C.fc - 0.2, POSE.raise], [C.gj + 0.8, POSE.point]], t),
+    armL: poseAt([[0, POSE.hang], [C.notcall - 0.2, POSE.hip], [C.json + 0.2, POSE.hang]], t), eyes: ah ? 'big' : 'open', brows: ah ? 1 : 0, mouth: ah ? 'o' : 'smile' });
+}
+
+// ---------- 2·3 what goes out: history + the tool list ----------
+const TOOLDEF = [[['txt', '{']], [['fn', '  "name"', 'txt', ': ', 'str', '"list_dir"', 'txt', ',']], [['fn', '  "description"', 'txt', ': ', 'str', '"列出目录里的文件"', 'txt', ',']],
+  [['fn', '  "parameters"', 'txt', ': {']], [['fn', '    "path"', 'txt', ': ', 'str', '"string"']], [['txt', '  }']], [['txt', '}']]].map(r => r[0]);
+function sceneSend(t) {
+  const G = C.g, zoom = eio(prog(t, C.three3 - 0.4, .6));
+  // the request: the history stack and the tool list go off to the model together
+  ctx.save(); ctx.globalAlpha *= 1 - zoom;
+  withPop(t, G[4] - 0.35, 760, 210, () => tag('每次请求', 680, 220, P.ink));
+  for (let i = 0; i < 3; i++) withPop(t, Math.min(C.hist - 0.1, G[4] - 0.2) + i * 0.15, 760, 380 + i * 30, () => miniPaper(760 + (i % 2) * 8, 380 + i * 32, i % 2 ? 0.04 : -0.03));
+  withPop(t, C.hist + 0.3, 760, 330, () => label('对话历史', 760, 320, 32, P.soft, 'center'));
+  withPop(t, C.tl - 0.1, 780, 600, () => { ctx.save(); ctx.translate(780, 600); ctx.rotate(0.04); shadowRect(-140, -46, 280, 92, 4); fs(RR(-140, -46, 280, 92, 4), P.fill, 3.5);
+    for (let k = 0; k < 3; k++) { fs(E(-106, -18 + k * 18, 4, 4), P.ink, 0); ctx.fillStyle = P.ink; ctx.fillRect(-94, -20 + k * 18, 20, 4); } txt('工具清单', -60, 14, 38, { f: 'ZK', w: 400, col: P.red }); ctx.restore(); });
+  withPop(t, C.tl + 0.2, 770, 500, () => txt('+', 770, 520, 60, { w: 900 }));
+  arrow([[960, 480], [1060, 480], [1160, 480], [1260, 480]], eo(prog(t, C.tl + 0.4, .5)), P.ink, 5);
+  withPop(t, C.tl + 0.3, 1480, 480, () => llm(1480, 480, t, { think: t > C.tl + 0.9 }));
+  ctx.restore();
+  // the tool list, up close: three things per tool
+  if (zoom > 0) {
+    ctx.save(); ctx.globalAlpha *= zoom; const sc = lerp(0.5, 1, zoom);
+    ctx.translate(lerp(780, 1000, zoom), lerp(600, 470, zoom)); ctx.scale(sc, sc); ctx.translate(-1000, -470);
+    const hl = [0, eo(prog(t, C.nm - 0.1, .3)), eo(prog(t, C.what - 0.1, .3)), eo(prog(t, C.par - 0.1, .3)), eo(prog(t, C.par - 0.1, .3)), eo(prog(t, C.par - 0.1, .3)), 0];
+    codePanel(600, 250, 800, TOOLDEF, { title: '工具清单 · tools', size: 30, lh: 50, hl });
+    ctx.restore();
+    const lab = [[C.nm, '① 叫什么名字', 395], [C.what, '② 是干什么的', 445], [C.par, '③ 需要哪些参数', 545]];
+    lab.forEach(([t0, s, y]) => withPop(t, t0, 1460, y, () => { arrow([[1430, y - 10], [1440, y - 10], [1450, y - 10], [1470, y - 10]], 1, P.red, 4); label(s, 1490, y, 40); }));
+    withPop(t, C.three3 + 0.1, 1000, 200, () => txt('每个工具写明三件事', 1000, 200, 48, { w: 900, align: 'center' }));
+  }
+  host(t, { armR: poseAt([[0, POSE.hang], [C.hist - 0.3, POSE.point], [C.three3 - 0.3, POSE.raise], [C.nm - 0.2, POSE.point]], t),
+    armL: poseAt([[0, POSE.hang], [C.three3 - 0.3, POSE.hip]], t) });
+}
+
+// ---------- 2·4 what comes back: the slip, and its arguments are a string ----------
+function sceneReply(t) {
+  const G = C.g, writing = t > C.write - 0.3 && t < C.fname;
+  const up = 0;   // the slip lifts to make room for the parse demo
+  withPop(t, G[6], 760, 320, () => llm(760, 320, t, { write: writing, think: t < C.write - 0.3 }));
+  if (t > C.write - 0.2) {
+    const k = eo(prog(t, C.write - 0.2, .6)), y = lerp(320, 390, 0) - up * 70;
+    ctx.save(); ctx.globalAlpha *= k; ctx.translate(lerp(-180, 0, k), 0);
+    paperCard(1000, y - 180, 820, 330, -0.015, true);
+    txt('调用单', 40, 60, 40, { f: 'ZK', w: 400 }); txt('tool_call', 190, 60, 26, { f: 'JB', w: 500, col: P.grey });
+    const rows = [[C.fname, '工具名', 'name: "list_dir"'], [C.fargs, '参数', 'arguments: "{\\"path\\": \\".\\"}"'], [C.fid, '调用 ID', 'id: "call_1"']];
+    rows.forEach(([t0, lab, code], i) => { const a = eo(prog(t, t0 - 0.15, .3)); if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+      const yy = 130 + i * 70; tag(lab, 40, yy + 4); txt(code, 200, yy + 2, 32, { f: 'JB', w: 500, col: i === 1 && t > C.jstr ? P.red : P.ink }); ctx.restore(); });
+    endCard();
+    // "注意": the arguments are a string
+    if (t > C.jstr) redLoop(1500, y + 12, 310, 36, eo(prog(t, C.jstr, .45)), -0.02, 5);
+    ctx.restore();
+  }
+  if (t > C.jstr + 0.3) {
+    const y = 700;
+    withPop(t, C.jstr + 0.3, 900, y, () => { fs(RR(660, y - 52, 480, 100, 10), P.fill, 3.5); txt('"{\\"path\\": \\".\\"}"', 900, y + 14, 34, { f: 'JB', w: 500, align: 'center', col: P.red }); label('字符串', 900, y - 66, 28, P.soft, 'center'); });
+    arrow([[1160, y], [1220, y], [1280, y], [1340, y]], eo(prog(t, C.parse - 0.2, .4)), P.ink, 5);
+    withPop(t, C.parse - 0.1, 1250, y - 30, () => txt('json.loads()', 1250, y - 30, 26, { f: 'JB', w: 500, align: 'center', col: P.soft }));
+    withPop(t, C.parse + 0.3, 1560, y, () => { fs(RR(1370, y - 52, 380, 100, 10), P.fill, 3.5); txt('{"path": "."}', 1560, y + 14, 34, { f: 'JB', w: 500, align: 'center' }); label('字典', 1560, y - 66, 28, P.soft, 'center'); });
+    withPop(t, C.parse + 0.6, 1250, y + 90, () => label('你的程序自己解析', 1250, y + 100, 34, P.red, 'center'));
+  }
+  const note = t > G[8] - 0.2 && t < C.parse;
+  host(t, { armR: poseAt([[0, POSE.hang], [C.fname - 0.3, POSE.point], [G[8] - 0.2, POSE.cheeks], [C.parse, POSE.point]], t),
+    armL: poseAt([[0, POSE.hang], [G[8] - 0.2, POSE.cheeks], [C.parse, POSE.hang]], t), eyes: note ? 'big' : 'open', brows: note ? 1 : 0, mouth: note ? 'o' : 'smile' });
+  if (note) withPop(t, G[8], ...atP(580, 330), () => txt('!', ...atP(560, 390), 160, { w: 900, col: P.red }));
+}
+
+// ---------- 2·5 execute, and send the result back with the same id ----------
+function sceneExec(t) {
+  const G = C.g;
+  // left: the registry, tool name → function
+  withPop(t, G[9] - 0.1, 880, 260, () => txt('工具名 → 函数', 880, 250, 40, { w: 900, align: 'center' }));
+  const REG = [['list_dir', 'list_dir()'], ['read_file', 'read_file()'], ['run_shell', 'run_shell()']];
+  REG.forEach(([a, b], i) => withPop(t, G[9] + i * 0.12, 880, 340 + i * 90, () => {
+    const y = 300 + i * 90, hot = i === 0 && t > C.find;
+    if (hot) { ctx.fillStyle = `rgba(226,65,47,${0.16 * eo(prog(t, C.find, .3))})`; ctx.fill(RR(600, y, 560, 76, 10)); }
+    fs(RR(600, y, 560, 76, 10), null, 3, hot ? P.red : P.ink);
+    txt(a, 630, y + 50, 32, { f: 'JB', w: 500 }); txt('→', 840, y + 50, 32, { f: 'JB', w: 500, col: P.grey }); txt(b, 900, y + 50, 32, { f: 'JB', w: 500, col: hot ? P.red : P.ink });
+  }));
+  // the arguments drop into the function, and it runs
+  if (t > C.pass_ - 0.2) { const u = eio(prog(t, C.pass_ - 0.2, .6)); const x = lerp(880, 1030, u), y = lerp(620, 340, u) - Math.sin(u * Math.PI) * 80;
+    if (u < 1) { fs(RR(x - 110, y - 26, 220, 52, 8), P.fill, 3); txt('{"path": "."}', x, y + 10, 24, { f: 'JB', w: 500, align: 'center', col: P.red }); } }
+  if (t > C.run - 0.1) { withPop(t, C.run - 0.1, 880, 640, () => { fs(RR(600, 600, 560, 90, 10), P.code.bg, 3); txt('> agent.py  utils.py  test_agent.py', 624, 656, 22, { f: 'JB', w: 500, col: P.code.str }); }); }
+  // right: the history; the result is appended with the same id
+  withPop(t, G[10] - 0.3, 1500, 210, () => txt('对话历史', 1500, 230, 34, { f: 'ZK', w: 400, align: 'center', col: P.soft }));
+  const card = (y, role, dark, body, idx, t0) => { const k = eo(prog(t, t0, .45)); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= k; ctx.translate(80 * (1 - k), 0);
+    shadowRect(1230, y, 560, 160, 10); fs(RR(1230, y, 560, 160, 10), P.fill, 3); roleTag(role, 1254, y + 20, dark);
+    txt('id: call_1', 1766, y + 46, 26, { f: 'JB', w: 500, col: P.red, align: 'right' }); txt(body, 1254, y + 120, 26, { f: 'JB', w: 500 }); ctx.restore(); };
+  card(270, 'assistant', true, 'tool: list_dir', 0, G[10] - 0.3);
+  card(470, 'tool', false, 'agent.py  utils.py  test_agent.py', 1, C.app - 0.2);
+  if (t > C.res - 0.2 && t < C.app) { const u = eio(prog(t, C.res - 0.2, C.app - C.res)); slipNote(lerp(1000, 1500, u), lerp(640, 550, u) - Math.sin(u * Math.PI) * 120, 180, 70, -0.1 + u * 0.2, [['结果', 26]]); }
+  withPop(t, C.app + 0.2, 1510, 690, () => label('追加回历史', 1510, 700, 36, P.red, 'center'));
+  redLoop(1690, 306, 96, 26, eo(prog(t, C.sameid, .4)), -0.04, 4.5);
+  redLoop(1690, 506, 96, 26, eo(prog(t, C.sameid + 0.3, .4)), 0.03, 4.5);
+  if (t > C.match - 0.2) { ctx.save(); ctx.strokeStyle = P.red; ctx.lineWidth = 4.5; ctx.setLineDash([10, 8]); const k = eo(prog(t, C.match - 0.2, .4));
+    ctx.beginPath(); ctx.moveTo(1800, 318); ctx.bezierCurveTo(1850, 360, 1850, 450, 1800 + 0 * k, 318 + 176 * k); ctx.stroke(); ctx.restore();
+    withPop(t, C.match + 0.2, 1500, 780, () => label('哪个结果 ↔ 哪张调用单', 1500, 790, 36, P.red, 'center')); }
+  host(t, { armR: poseAt([[0, POSE.hang], [G[9] - 0.2, POSE.point], [C.run - 0.2, POSE.raise], [C.run + 0.8, POSE.point]], t) });
+}
+
+// ---------- 2·6 several slips at once ----------
+function sceneMulti(t) {
+  const G = C.g;
+  withPop(t, G[12] - 0.1, 760, 330, () => llm(760, 330, t, { write: t < C.three + 0.8 }));
+  const files = ['a.py', 'b.py', 'c.py'], back = eio(prog(t, C.back - 0.2, .7));
+  files.forEach((f, i) => {
+    const t0 = C.three - 0.1 + i * 0.22; if (t < t0) return; const u = eo(prog(t, t0, .5));
+    const x = lerp(820, 1080, u), y = lerp(330, 220 + i * 190, u);
+    if (back < 1) withPop(t, t0, x, y, () => slipNote(x, y, 300, 130, (i - 1) * 0.05, [['read_file', 28, { f: 'JB', w: 500 }], [`"${f}"  id: call_${i + 1}`, 24, { f: 'JB', w: 500, col: P.red }]]));
+  });
+  withPop(t, C.multi, 760, 520, () => label('一次写好几张', 760, 530, 38, P.red, 'center'));
+  // two ways to run them: one after another, or side by side
+  const X0 = 1300, step = 170;
+  if (t > C.seq - 0.3) {
+    withPop(t, C.seq - 0.3, 1350, 200, () => label('一张张执行', 1300, 210, 34, P.ink));
+    for (let i = 0; i < 3; i++) { const k = eo(prog(t, C.seq + i * 0.35, .35)); if (k > 0) { fs(RR(X0 + i * step, 240 + i * 50, (step - 14) * k, 38, 8), P.fill, 3); } }
+  }
+  if (t > C.par2 - 0.3) {
+    withPop(t, C.par2 - 0.3, 1350, 460, () => label('并行执行', 1300, 470, 34, P.red));
+    for (let i = 0; i < 3; i++) { const k = eo(prog(t, C.par2 + 0.1, .45)); if (k > 0) fs(RR(X0, 500 + i * 50, (step - 14) * k, 38, 8), P.fill, 3, P.red); }
+    arrow([[X0, 690], [X0 + 200, 690], [X0 + 380, 690], [X0 + 520, 690]], eo(prog(t, C.par2, .5)), P.grey, 3);
+    withPop(t, C.par2 + 0.4, X0 + 520, 730, () => txt('时间', X0 + 520, 735, 26, { f: 'ZK', w: 400, col: P.grey, align: 'right' }));
+  }
+  if (back > 0 && back < 1) for (let i = 0; i < 3; i++) slipNote(lerp(X0 + 80, 900, back), lerp(520 + i * 50, 330, back) - Math.sin(back * Math.PI) * 140, 150, 60, -0.1 + i * 0.08, [['结果', 22]]);
+  withPop(t, C.back + 0.5, 760, 600, () => label('结果都交回去', 760, 610, 34, P.ink, 'center'));
+  host(t, { armR: poseAt([[0, POSE.hang], [C.three - 0.3, POSE.raise], [C.seq - 0.3, POSE.point], [C.back, POSE.give]], t),
+    armL: poseAt([[0, POSE.hang], [C.three - 0.3, POSE.raise], [C.seq - 0.3, POSE.hang]], t) });
+}
+
+// ---------- 2·7 don't trust it blindly: validate before you run ----------
+function sceneCheck(t) {
+  const G = C.g;
+  const bad = [[C.e1, '不存在', [['tool: "list_dirs"', 27, { f: 'JB', w: 500 }], ['工具名写错了', 26, { f: 'ZK', w: 400, col: P.soft }]]],
+    [C.e2, '缺字段', [['tool: "read_file"', 27, { f: 'JB', w: 500 }], ['args: {}', 27, { f: 'JB', w: 500, col: P.red }]]],
+    [C.e3, '不完整', [['args: {"path": "./', 27, { f: 'JB', w: 500, col: P.red }], ['……', 26, { f: 'ZK', w: 400, col: P.soft }]]]];
+  bad.forEach(([t0, st, lines], i) => {
+    const x = 790 + i * 390, y = 380;
+    withPop(t, G[14] + 0.2 + i * 0.15, x, y, () => slipNote(x, y, 360, 180, (i - 1) * 0.04, [['调用单', 30, { f: 'ZK', w: 400 }], ...lines]));
+    stamp(st, x + 50, y + 135, t0, t, -0.1 + i * 0.07);
+  });
+  withPop(t, C.wrong - 0.1, 1170, 220, () => txt('模型写的，就可能写错', 1170, 230, 50, { w: 900, align: 'center' }));
+  // the check: a gate in front of "run"
+  if (t > C.check - 0.3) {
+    withPop(t, C.check - 0.2, 1170, 710, () => { fs(RR(870, 660, 600, 96, 12), P.code.bg, 3); ctx.save(); ctx.font = '500 34px JB'; let x = 900;
+      for (const [c, s] of [['kw', 'if not '], ['fn', 'validate'], ['txt', '(call): '], ['kw', 'skip']]) { ctx.fillStyle = P.code[c]; ctx.fillText(s, x, 720); x += ctx.measureText(s).width; } ctx.restore(); });
+    if (t > C.nope) redLoop(1405, 708, 72, 34, eo(prog(t, C.nope, .4)), -0.04, 5);
+  }
+  const guard = t > C.check - 0.4;
+  host(t, { armR: poseAt([[0, POSE.hang], [G[14], POSE.shrug], [C.e1 - 0.2, POSE.point], [C.check - 0.4, POSE.raise]], t),
+    armL: poseAt([[0, POSE.hang], [G[14], POSE.shrug], [C.e1 - 0.2, POSE.hang], [C.check - 0.4, POSE.hip]], t),
+    brows: guard ? 1 : 0, mouth: guard ? 'smirk' : 'smile',
+    held: guard ? (ax, ay) => placard(ax - 6, ay + 6, '先校验', 0.05 * Math.sin(t * 6)) : null });
+}
+
+// ---------- 2·8 wrap-up, and the hand-off to the next section ----------
+function sceneSum(t) {
+  const G = C.g, out = 1 - prog(t, G[18] - 0.4, .4);
+  if (out > 0) {
+    ctx.save(); ctx.globalAlpha *= out;
+    withPop(t, C.model - 0.1, 900, 430, () => { llm(900, 400, t, { write: true }); label('写调用单', 900, 580, 44, P.ink, 'center'); });
+    arrow([[1080, 420], [1160, 380], [1260, 380], [1340, 420]], eo(prog(t, C.code - 0.5, .5)), P.ink, 5, [12, 9]);
+    withPop(t, C.code - 0.1, 1500, 430, () => { paperCard(1370, 300, 260, 200, 0.03); icons.term(130, 80); txt('你的代码', 130, 170, 36, { align: 'center' }); endCard(); label('校验 + 执行', 1500, 580, 44, P.red, 'center'); });
+    ctx.restore();
+  }
+  if (t > G[18] - 0.3) {
+    withPop(t, G[18], 980, 300, () => { fs(RR(880, 268, 200, 60, 30), P.red, 0); txt('下一节', 980, 310, 32, { align: 'center', col: P.fill }); });
+    withPop(t, G[18] + 0.3, 1150, 450, () => txt('工具清单', 880, 470, 96, { w: 900 }));
+    withPop(t, G[18] + 0.6, 1150, 590, () => txt('到底该怎么写？', 880, 600, 84, { w: 900 }));
+  }
+  const nxt = t > G[18] - 0.4;
+  host(t, { armR: poseAt([[0, POSE.hang], [C.model - 0.2, POSE.point], [G[18] - 0.4, POSE.raise]], t), armL: poseAt([[0, POSE.hang], [G[18] - 0.4, POSE.hip]], t),
+    eyes: nxt && !speaking(t) ? 'happy' : 'open', mouth: nxt ? 'grin' : 'smile',
+    held: nxt ? (ax, ay) => placard(ax - 6, ay + 6, '下一节', 0.05 * Math.sin(t * 6)) : null });
+}
+
+function placard(ax, ay, label, sway = 0) {   // a little sign on a stick, held up in the paw
+  ctx.save(); ctx.translate(ax, ay); ctx.rotate(0.12 + sway);
+  fs(RR(-7, -250, 14, 262, 6), P.fill, 4);
+  ctx.translate(0, -300); ctx.rotate(-0.06);
+  ctx.fillStyle = 'rgba(60,50,35,0.15)'; ctx.fill(RR(-158, -64, 330, 136, 10));
+  fs(RR(-165, -70, 330, 136, 10), P.fill, 4.5); txt(label, 0, 22, 66, { align: 'center' });
+  ctx.restore();
+}
+function pointer(ax, ay, ang) {   // a bamboo pointer held in the paw
+  ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang);
+  fs(RR(-10, -7, 250, 14, 7), P.fill, 3.5);
+  ctx.lineWidth = 3; ctx.strokeStyle = P.ink; for (const k of [60, 140, 210]) { ctx.beginPath(); ctx.moveTo(k, -8); ctx.lineTo(k, 8); ctx.stroke(); }
+  fs(E(244, 0, 9, 9), P.ink, 0); ctx.restore();
+}
+function sceneOutro(t) {
+  const talk = speaking(t), smug = t < C.nxt - 0.2;
+  const armR = poseAt([[0, POSE.hang], [C.sowhat + 0.1, POSE.raise], [C.nxt - 0.3, POSE.hang], [C.nxt + 0.2, POSE.wave], [C.end - 1.5, POSE.hang]], t)
+    + (t > C.nxt + 0.2 && t < C.end - 1.5 ? 0.32 * Math.sin((t - C.nxt) * 12) : 0) + (smug && t > C.findloop - 0.3 && t < C.findloop + 0.9 ? 0.5 * Math.sin((t - C.findloop + 0.3) * 7.8) : 0);
+  setPanda({ bob: Math.sin(t * 3.2), tilt: smug ? -0.05 : 0.025 * Math.sin(t * 1.3),
+    eyes: blink(t) ? 'closed' : (smug && !talk ? 'flat' : (t > C.nxt ? 'happy' : 'open')), brows: smug ? 1 : 0,
+    mouth: talk ? 'talk' : (smug ? 'smirk' : 'grin'), amt: amtAt(t), armR,
+    held: smug && t > C.sowhat + 0.2 ? (ax, ay) => pointer(ax - 8, ay - 4, -0.9) : null });
+  // right: find the loop — the opening's while True, circled again
+  const outA = 1 - prog(t, C.nxt - 0.3, .3);
+  if (outA > 0 && t > C.sowhat) {
+    ctx.save(); ctx.globalAlpha = outA;
+    withPop(t, C.sowhat + 0.3, 1100, 360, () => txt('先找到它的', 880, 380, 56, { f: 'ZK', w: 400 }));
+    withPop(t, C.findloop - 0.3, 1130, 560, () => { ctx.save(); ctx.font = '500 92px JB'; ctx.fillStyle = P.red; ctx.fillText('while', 880, 590); ctx.fillStyle = P.ink; ctx.fillText(' True:', 880 + ctx.measureText('while').width, 590); ctx.restore(); });
+    redLoop(1140, 562, 300, 86, eo(prog(t, C.findloop + 0.2, .6)), -0.04, 7);
+    ctx.restore();
+  }
+  // next time
+  if (t > C.nxt - 0.1) {
+    withPop(t, C.nxt, 980, 300, () => { fs(RR(880, 268, 200, 60, 30), P.red, 0); txt('下期预告', 980, 310, 32, { align: 'center', col: P.fill }); });
+    withPop(t, C.nxt + 0.3, 1150, 440, () => txt('模型到底怎么', 880, 460, 84, { w: 900 }));
+    withPop(t, C.nxt + 0.5, 1100, 570, () => txt('调用工具？', 880, 580, 84, { w: 900 }));
+    withPop(t, C.nexttool, 1050, 660, () => txt('Function Calling', 884, 670, 36, { f: 'JB', w: 500, col: P.grey }));
+  }
+}
+
+// ---------- the stage: one floor, the panda at home, scenes change around it ----------
+const HOME = { x: 290, y: 880, s: 0.68 };
+// map a point drawn for a full-size panda standing at (360, 880) onto the panda's real home
+const atP = (x, y) => [HOME.x + (x - 360) * HOME.s, HOME.y + (y - 880) * HOME.s];
+let PSLOT = null, FRONTS = [];
+function setPanda(o) { PSLOT = o; }
+function setFront(fn) { FRONTS.push({ fn, m: ctx.getTransform(), a: ctx.globalAlpha }); }
+function allScenes() { const G = C.g; return [
+  [0, sceneIntro, null, 0],
+  [G[2] - 0.35, sceneTruth, 'left', 0.55],
+  [G[4] - 0.4, sceneSend, 'up', 0.55],
+  [G[6] - 0.4, sceneReply, 'left', 0.55],
+  [G[9] - 0.4, sceneExec, 'whip', 0.45],
+  [G[12] - 0.4, sceneMulti, 'drop', 0.6],
+  [G[14] - 0.4, sceneCheck, 'left', 0.55],
+  [G[17] - 0.4, sceneSum, 'fade', 0.55],
+]; }
+function runScene(fn, t, tf, alpha = 1) { PSLOT = null; ctx.save(); ctx.globalAlpha = alpha; tf(); fn(t); ctx.restore(); return PSLOT; }
+const angOf = a => typeof a === 'string' ? POSE[a] : (a ?? POSE.hang);
+function blendP(a, b, k) {
+  if (!a) return b; if (!b) return a;
+  const o = { ...(k < 0.5 ? a : b) };
+  for (const f of ['armR', 'armL']) o[f] = lerp(angOf(a[f]), angOf(b[f]), eio(k));
+  o.tilt = lerp(a.tilt || 0, b.tilt || 0, k);
+  return o;
+}
+const CHAPTERS = () => { const G = C.g; return [[0, '02', '它怎么调用工具？', '调用'], [G[2] - 0.2, '02', '只是一段 JSON', 'JSON'], [G[4] - 0.2, '02', '发出去：工具清单', '清单'],
+  [G[6] - 0.2, '02', '收回来：调用单', '调用单'], [G[9] - 0.2, '02', '执行，再交回去', 'ID'], [G[12] - 0.2, '02', '一次好几张', '并行'], [G[14] - 0.2, '02', '先校验', '校验'], [G[17] - 0.2, '02', '小结', '分工']]; };
+function chapterAt(t) { const L = CHAPTERS(); let i = 0; while (i < L.length - 1 && t >= L[i + 1][0]) i++; return [L[i], i > 0 ? L[i - 1] : null]; }
+function watermark(t) {   // one huge pale keyword per chapter, behind everything
+  const [cur, prev] = chapterAt(t), k = prog(t, cur[0], .6);
+  const draw = (w, a) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a * 0.055; ctx.font = `900 ${w.length > 3 ? 300 : 380}px ${w.match(/^[A-Za-z]/) ? 'JB' : SANS}`;
+    ctx.fillStyle = P.ink; ctx.textAlign = 'center'; ctx.fillText(w, 1230, 660); ctx.restore(); };
+  if (prev && k < 1) draw(prev[3], 1 - k);
+  draw(cur[3], k);
+}
+function floor() {
+  ctx.save(); ctx.strokeStyle = 'rgba(29,27,31,0.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 882); ctx.lineTo(W, 882); ctx.stroke();
+  ctx.setLineDash([10, 10]); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(29,27,31,0.3)'; ctx.beginPath(); ctx.moveTo(0, 900); ctx.lineTo(W, 900); ctx.stroke(); ctx.restore();
+}
+window.render = function (t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  ctx.drawImage(PAPER, 0, 0);
+  watermark(t); floor();
+  FRONTS = [];
+  const S = allScenes(); let i = 0; while (i < S.length - 1 && t >= S[i + 1][0]) i++;
+  const [t0, fn, kind, D] = S[i], k = i > 0 ? eio(prog(t, t0, D)) : 1;
+  let pa = null, pb = null;
+  if (k < 1) {
+    const prev = S[i - 1][1];
+    if (kind === 'deskin') { pa = runScene(prev, t, () => {}, clamp(1 - 2.2 * k)); pb = runScene(fn, t, () => ctx.translate(W * (1 - k), 0)); }
+    else if (kind === 'left' || kind === 'whip') { pa = runScene(prev, t, () => ctx.translate(-W * k, 0)); pb = runScene(fn, t, () => ctx.translate(W * (1 - k), 0)); }
+    else if (kind === 'up') { pa = runScene(prev, t, () => ctx.translate(0, -H * k)); pb = runScene(fn, t, () => ctx.translate(0, H * (1 - k))); }
+    else if (kind === 'drop') { pa = runScene(prev, t, () => ctx.translate(0, 300 * k), 1 - k); pb = runScene(fn, t, () => ctx.translate(0, -120 * (1 - k)), k); }
+    else { pa = runScene(prev, t, () => {}, 1 - k); pb = runScene(fn, t, () => {}, k); }
+  } else pb = runScene(fn, t, () => {});
+  const po = blendP(pa, pb, k);
+  if (po) {
+    const o = { ...po, ...HOME }, armsFront = FRONTS.length > 0 && po.armsFront;
+    panda({ ...o, noArms: armsFront });
+    for (const f of FRONTS) { ctx.save(); ctx.setTransform(f.m); ctx.globalAlpha = f.a; f.fn(); ctx.restore(); }
+    if (armsFront) pandaArms(o);
+  }
+  chrome(t);
+  subtitle(t);
+  if (t > DUR - 0.5) { ctx.fillStyle = `rgba(241,237,228,${clamp((t - DUR + 0.5) / 0.5)})`; ctx.fillRect(0, 0, W, H); }
+};
+(async () => {
+  const cj = await (await fetch('cues.json')).json(); C = cj.cues; DUR = cj.dur; window.DUR = DUR;
+  SUBS = await (await fetch('subs.json')).json(); ENV = await (await fetch('env.json')).json();
+  await Promise.all([document.fonts.load('40px ZK', '熊猫'), document.fonts.load('30px JB', 'a'), document.fonts.load(`700 40px ${SANS}`, '熊猫'), document.fonts.load(`900 40px ${SANS}`, '熊猫')]);
+  makePaper();
+  window.render(0); window.READY = true;
+})();
+</script></body></html>

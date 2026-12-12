@@ -3,7 +3,11 @@ import json, subprocess
 import numpy as np
 
 SUBS = json.load(open('take_subs.json'))
-segs = [dict(t0=s['time_begin'] / 1000, t1=s['time_end'] / 1000, text=s['text'].replace('list dir', 'list_dir')) for s in SUBS]
+from narration import SPOKEN
+def shown(x):
+    for k, v in SPOKEN.items(): x = x.replace(v, k)
+    return x.replace('list dir', 'list_dir')
+segs = [dict(t0=s['time_begin'] / 1000, t1=s['time_end'] / 1000, text=shown(s['text'])) for s in SUBS]
 DUR = round(segs[-1]['t1'] + 1.8, 1)   # the whole episode
 
 def at(i, phrase, frac=0.0):

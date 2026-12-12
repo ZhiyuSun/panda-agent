@@ -36,4 +36,5 @@ SECTIONS = [
         "那这份工具清单，到底该怎么写呢？",
     ]),
 ]
-SPOKEN = {}
+SPOKEN = {"JSON": "Jason"}
+PRON = []

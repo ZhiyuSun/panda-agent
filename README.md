@@ -1,5 +1,7 @@
 # 熊猫小课 · panda-agent
 
+主角是一只叫**黑白**的 Q 版熊猫。
+
 用一只 Q 版熊猫，把 AI Agent 开发里的核心概念讲清楚的科普短视频系列。
 
 - **给自己**：做一期视频，就把一个概念真正吃透。
@@ -17,9 +19,9 @@
 | S1-04 | 模型输出不合格怎么办 | 1:24 | [episodes/s1-04-validate-and-repair](episodes/s1-04-validate-and-repair) |
 | S1-05 | 工具出错了怎么办 | 1:27 | [episodes/s1-05-tool-errors](episodes/s1-05-tool-errors) |
 
-## 第一季合辑
+## Agent 篇 · 第 1 集
 
-见 [season1/](season1)：季开场 + 5 节 + 季结尾，约 8 分 35 秒，附 B 站分段章节。
+见 [agent-ep01/](agent-ep01)：「循环里的零件」，开场 + 5 节 + 回顾，8 分 52 秒，附 B 站分段章节。主角熊猫叫**黑白**。
 
 ## 仓库结构
 

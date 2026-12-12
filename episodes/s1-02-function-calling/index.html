@@ -215,12 +215,22 @@ function chrome(t) {
   txt('02', 56, 76, 46, { f: 'JB', w: 500, col: P.red });
   ctx.save(); ctx.globalAlpha = 0.35 + 0.65 * a; txt(ch[2], 124, 72, 30, { w: 700 }); ctx.restore();
   ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 300, 56, 9, 0, TAU); ctx.fill();
-  txt('S1 · 第 2 节', W - 280, 66, 30, { w: 700, col: '#2f2c28' });
-  txt('熊猫小课 · 第一季', W - 300, 108, 22, { w: 500, col: P.grey });
+  txt('Agent 篇 · 第 1 集', W - 280, 66, 30, { w: 700, col: '#2f2c28' });
+  txt('熊猫小课 · 第 2 节', W - 300, 108, 22, { w: 500, col: P.grey });
+}
+let SEASON = null;
+function seasonBar(t) {   // top-right: which section of the episode this is (B站 chapters handle navigation)
+  if (!SEASON) { ctx.fillStyle = 'rgba(29,27,31,0.08)'; ctx.fillRect(0, H - 6, W, 6); ctx.fillStyle = P.red; ctx.fillRect(0, H - 6, W * clamp(t / DUR), 6); return; }
+  const n = 5, p = SEASON.part;
+  for (let i = 1; i <= n; i++) {
+    const x = W - 296 + (i - 1) * 24, y = 138, done = i < p || p > n, cur = i === p;
+    if (cur) { fs(E(x, y, 8, 8), P.red, 0); }
+    else if (done) { fs(E(x, y, 6.5, 6.5), '#3a363a', 0); }
+    else { fs(E(x, y, 6, 6), null, 2.5, '#a59e92'); }
+  }
 }
 function subtitle(t) {
   // progress line
-  ctx.fillStyle = 'rgba(29,27,31,0.08)'; ctx.fillRect(0, H - 6, W, 6); ctx.fillStyle = P.red; ctx.fillRect(0, H - 6, W * clamp(t / DUR), 6);
   let L = null, Lt1 = 0;
   for (let i = 0; i < SUBS.length; i++) { const l = SUBS[i], t1 = Math.min(l.t1, SUBS[i + 1] ? SUBS[i + 1].t0 : 1e9); if (t >= l.t0 && t < t1) { L = l; Lt1 = t1; break; } }
   if (!L) return;
@@ -650,13 +660,14 @@ window.render = function (t) {
     for (const f of FRONTS) { ctx.save(); ctx.setTransform(f.m); ctx.globalAlpha = f.a; f.fn(); ctx.restore(); }
     if (armsFront) pandaArms(o);
   }
-  chrome(t);
+  chrome(t); seasonBar(t);
   subtitle(t);
   if (t > DUR - 0.5) { ctx.fillStyle = `rgba(241,237,228,${clamp((t - DUR + 0.5) / 0.5)})`; ctx.fillRect(0, 0, W, H); }
+  if (t < 0.3) { ctx.fillStyle = `rgba(241,237,228,${1 - clamp(t / 0.3)})`; ctx.fillRect(0, 0, W, H); }
 };
 (async () => {
   const cj = await (await fetch('cues.json')).json(); C = cj.cues; DUR = cj.dur; window.DUR = DUR;
-  SUBS = await (await fetch('subs.json')).json(); ENV = await (await fetch('env.json')).json();
+  SUBS = await (await fetch('subs.json')).json(); try { SEASON = await (await fetch('season.json')).json(); } catch (e) { SEASON = null; } ENV = await (await fetch('env.json')).json();
   await Promise.all([document.fonts.load('40px ZK', '熊猫'), document.fonts.load('30px JB', 'a'), document.fonts.load(`700 40px ${SANS}`, '熊猫'), document.fonts.load(`900 40px ${SANS}`, '熊猫')]);
   makePaper();
   window.render(0); window.READY = true;

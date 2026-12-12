@@ -1,7 +1,0 @@
-file 'open/out/final.mp4'
-file '../episodes/01-agent-loop/out/熊猫小课S1-01-Agent其实是一个while循环.mp4'
-file '../episodes/s1-02-function-calling/out/熊猫小课S1-02-模型是怎么调用工具的.mp4'
-file '../episodes/s1-03-tool-descriptions/out/熊猫小课S1-03-工具说明书怎么写.mp4'
-file '../episodes/s1-04-validate-and-repair/out/熊猫小课S1-04-模型输出不合格怎么办.mp4'
-file '../episodes/s1-05-tool-errors/out/熊猫小课S1-05-工具出错了怎么办.mp4'
-file 'outro/out/final.mp4'

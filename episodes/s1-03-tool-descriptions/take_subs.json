@@ -1,0 +1,192 @@
+[
+ {
+  "text": "前面说过，每次请求都要附上一份工具清单。",
+  "pronounce_text": "前面说过，每次请求都要附上一份工具清单。",
+  "time_begin": 0,
+  "time_end": 3754.5124716553287,
+  "text_begin": 0,
+  "text_end": 20,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 20
+ },
+ {
+  "text": "你可能觉得，这不就是填个函数名吗？",
+  "pronounce_text": "你可能觉得，这不就是填个函数名吗？",
+  "time_begin": 4004.5124716553287,
+  "time_end": 7387.50566893424,
+  "text_begin": 28,
+  "text_end": 45,
+  "pronounce_text_begin": 20,
+  "pronounce_text_end": 37
+ },
+ {
+  "text": "其实，模型决定用不用、用哪个工具，唯一的依据就是这份清单。",
+  "pronounce_text": "其实，模型决定用不用、用哪个工具，唯一的依据就是这份清单。",
+  "time_begin": 7837.50566893424,
+  "time_end": 13484.444444444443,
+  "text_begin": 53,
+  "text_end": 82,
+  "pronounce_text_begin": 37,
+  "pronounce_text_end": 66
+ },
+ {
+  "text": "它看不到你的代码，只能看你写的说明。",
+  "pronounce_text": "它看不到你的代码，只能看你写的说明。",
+  "time_begin": 13734.444444444443,
+  "time_end": 16780.748299319726,
+  "text_begin": 90,
+  "text_end": 108,
+  "pronounce_text_begin": 66,
+  "pronounce_text_end": 84
+ },
+ {
+  "text": "比如你写了一个工具，名字叫 search，说明写的是「搜索」。",
+  "pronounce_text": "比如你写了一个工具，名字叫search，说明写的是“搜索”。",
+  "time_begin": 17277.34693877551,
+  "time_end": 22111.5873015873,
+  "text_begin": 116,
+  "text_end": 147,
+  "pronounce_text_begin": 84,
+  "pronounce_text_end": 114
+ },
+ {
+  "text": "模型就会困惑：搜网页？搜文件？还是搜数据库？",
+  "pronounce_text": "模型就会困惑：搜网页？搜文件？还是搜数据库？",
+  "time_begin": 22361.5873015873,
+  "time_end": 27381.5873015873,
+  "text_begin": 155,
+  "text_end": 177,
+  "pronounce_text_begin": 114,
+  "pronounce_text_end": 136
+ },
+ {
+  "text": "结果就是该用的时候不用，不该用的时候乱用。",
+  "pronounce_text": "结果就是该用的时候不用，不该用的时候乱用。",
+  "time_begin": 27631.5873015873,
+  "time_end": 31386.09977324263,
+  "text_begin": 185,
+  "text_end": 206,
+  "pronounce_text_begin": 136,
+  "pronounce_text_end": 157
+ },
+ {
+  "text": "好的说明，要写清楚三件事。",
+  "pronounce_text": "好的说明，要写清楚三件事。",
+  "time_begin": 31836.09977324263,
+  "time_end": 34359.95464852608,
+  "text_begin": 214,
+  "text_end": 227,
+  "pronounce_text_begin": 157,
+  "pronounce_text_end": 170
+ },
+ {
+  "text": "第一，它是干什么的，什么时候该用。",
+  "pronounce_text": "第一，它是干什么的，什么时候该用。",
+  "time_begin": 34657.755102040814,
+  "time_end": 37669.229024943306,
+  "text_begin": 235,
+  "text_end": 252,
+  "pronounce_text_begin": 170,
+  "pronounce_text_end": 187
+ },
+ {
+  "text": "第二，什么时候不该用，应该改用哪个工具。",
+  "pronounce_text": "第二，什么时候不该用，应该改用哪个工具。",
+  "time_begin": 37919.229024943306,
+  "time_end": 42080.09070294784,
+  "text_begin": 260,
+  "text_end": 280,
+  "pronounce_text_begin": 187,
+  "pronounce_text_end": 207
+ },
+ {
+  "text": "第三，每个参数是什么意思，最好给个例子。",
+  "pronounce_text": "第三，每个参数是什么意思，最好给个例子。",
+  "time_begin": 42330.09070294784,
+  "time_end": 46230.09070294784,
+  "text_begin": 288,
+  "text_end": 308,
+  "pronounce_text_begin": 207,
+  "pronounce_text_end": 227
+ },
+ {
+  "text": "参数能用枚举就用枚举，比如排序方式只能是「按时间」或「按大小」。",
+  "pronounce_text": "参数能用枚举就用枚举，比如排序方式只能是“按时间”或“按大小”。",
+  "time_begin": 46717.3469387755,
+  "time_end": 52886.734693877544,
+  "text_begin": 316,
+  "text_end": 348,
+  "pronounce_text_begin": 227,
+  "pronounce_text_end": 259
+ },
+ {
+  "text": "能写范围就写范围，比如最多返回五十条。",
+  "pronounce_text": "能写范围就写范围，比如最多返回五十条。",
+  "time_begin": 53136.734693877544,
+  "time_end": 57042.17687074829,
+  "text_begin": 356,
+  "text_end": 375,
+  "pronounce_text_begin": 259,
+  "pronounce_text_end": 278
+ },
+ {
+  "text": "选项越少，模型越不容易写错。",
+  "pronounce_text": "选项越少，模型越不容易写错。",
+  "time_begin": 57292.17687074829,
+  "time_end": 60268.820861677996,
+  "text_begin": 383,
+  "text_end": 397,
+  "pronounce_text_begin": 278,
+  "pronounce_text_end": 292
+ },
+ {
+  "text": "工具也不是越多越好。",
+  "pronounce_text": "工具也不是越多越好。",
+  "time_begin": 60718.820861677996,
+  "time_end": 62546.07709750566,
+  "text_begin": 405,
+  "text_end": 415,
+  "pronounce_text_begin": 292,
+  "pronounce_text_end": 302
+ },
+ {
+  "text": "两个工具功能重叠，模型就会犹豫；几十个工具全塞进去，还会占满上下文。",
+  "pronounce_text": "两个工具功能重叠，模型就会犹豫;几十个工具全塞进去，还会占满上下文。",
+  "time_begin": 62843.8775510204,
+  "time_end": 69082.92517006802,
+  "text_begin": 423,
+  "text_end": 457,
+  "pronounce_text_begin": 302,
+  "pronounce_text_end": 336
+ },
+ {
+  "text": "宁可少而清楚，也不要多而模糊。",
+  "pronounce_text": "宁可少而清楚，也不要多而模糊。",
+  "time_begin": 69332.92517006802,
+  "time_end": 72646.25850340135,
+  "text_begin": 465,
+  "text_end": 480,
+  "pronounce_text_begin": 336,
+  "pronounce_text_end": 351
+ },
+ {
+  "text": "记住：你写说明书时，读者是模型，不是同事。",
+  "pronounce_text": "记住：你写说明书时，读者是模型，不是同事。",
+  "time_begin": 73096.25850340135,
+  "time_end": 76955.26077097504,
+  "text_begin": 488,
+  "text_end": 509,
+  "pronounce_text_begin": 351,
+  "pronounce_text_end": 372
+ },
+ {
+  "text": "说完工具，再来看模型的输出不合格时，该怎么办。",
+  "pronounce_text": "说完工具，再来看模型的输出不合格时，该怎么办。",
+  "time_begin": 77237.3469387755,
+  "time_end": 81467.86848072562,
+  "text_begin": 517,
+  "text_end": 540,
+  "pronounce_text_begin": 372,
+  "pronounce_text_end": 395
+ }
+]

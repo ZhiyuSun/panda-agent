@@ -1,0 +1,182 @@
+[
+ {
+  "text": "很多时候，我们需要模型输出固定格式的数据，比如一份 JSON。",
+  "pronounce_text": "很多时候，我们需要模型输出固定格式的数据，比如一份JSON。",
+  "time_begin": 0,
+  "time_end": 5612.108843537415,
+  "text_begin": 0,
+  "text_end": 31,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 30
+ },
+ {
+  "text": "但模型偶尔会写错，少个括号，漏个字段，或者内容根本不对。",
+  "pronounce_text": "但模型偶尔会写错，ㄕㄠˇㄍㄜˋㄎㄨㄛˋㄏㄠˋ，漏个字段，或者内容根本不对。",
+  "time_begin": 5862.108843537415,
+  "time_end": 11509.047619047618,
+  "text_begin": 39,
+  "text_end": 67,
+  "pronounce_text_begin": 30,
+  "pronounce_text_end": 67
+ },
+ {
+  "text": "所以拿到输出，要分三层检查。",
+  "pronounce_text": "所以拿到输出，要分三层检查。",
+  "time_begin": 11959.047619047618,
+  "time_end": 15086.621315192744,
+  "text_begin": 75,
+  "text_end": 89,
+  "pronounce_text_begin": 67,
+  "pronounce_text_end": 81
+ },
+ {
+  "text": "第一层，语法：它是不是合法的 JSON。",
+  "pronounce_text": "第一层，语法：它是不是合法的JSON。",
+  "time_begin": 15336.621315192744,
+  "time_end": 18568.684807256235,
+  "text_begin": 97,
+  "text_end": 117,
+  "pronounce_text_begin": 81,
+  "pronounce_text_end": 100
+ },
+ {
+  "text": "第二层，结构：该有的字段有没有，类型对不对。",
+  "pronounce_text": "第二层，结构：该有的字段有没有，类型对不对。",
+  "time_begin": 18853.673469387755,
+  "time_end": 23351.224489795917,
+  "text_begin": 125,
+  "text_end": 147,
+  "pronounce_text_begin": 100,
+  "pronounce_text_end": 122
+ },
+ {
+  "text": "第三层，业务：内容合不合理，比如三段时长加起来，是不是正好二十秒。",
+  "pronounce_text": "第三层，业务：内容合不合理，比如三段时长加起来，是不是正好二十秒。",
+  "time_begin": 23601.224489795917,
+  "time_end": 30246.621315192744,
+  "text_begin": 155,
+  "text_end": 188,
+  "pronounce_text_begin": 122,
+  "pronounce_text_end": 155
+ },
+ {
+  "text": "前一层不过，后面就不用查了。",
+  "pronounce_text": "前一层不过，后面就不用查了。",
+  "time_begin": 30496.621315192744,
+  "time_end": 33473.26530612245,
+  "text_begin": 196,
+  "text_end": 210,
+  "pronounce_text_begin": 155,
+  "pronounce_text_end": 169
+ },
+ {
+  "text": "发现错了，别直接丢掉重来。",
+  "pronounce_text": "发现错了，别直接丢掉重来。",
+  "time_begin": 33923.26530612245,
+  "time_end": 36783.80952380953,
+  "text_begin": 218,
+  "text_end": 231,
+  "pronounce_text_begin": 169,
+  "pronounce_text_end": 182
+ },
+ {
+  "text": "把具体错在哪里写清楚，比如「第二段时长写成了负数」，作为新的一条消息发回给模型。",
+  "pronounce_text": "把具体错在哪里写清楚，比如“第二段时长写成了负数”，作为新的一条消息发回给模型。",
+  "time_begin": 37061.02040816327,
+  "time_end": 44761.02040816327,
+  "text_begin": 239,
+  "text_end": 279,
+  "pronounce_text_begin": 182,
+  "pronounce_text_end": 222
+ },
+ {
+  "text": "模型看到错误说明，大多能改对，这比从头重写省得多。",
+  "pronounce_text": "模型看到错误说明，大多能改对，这比从头重写省得多。",
+  "time_begin": 45011.02040816327,
+  "time_end": 50031.02040816327,
+  "text_begin": 287,
+  "text_end": 312,
+  "pronounce_text_begin": 222,
+  "pronounce_text_end": 247
+ },
+ {
+  "text": "但修复也要有上限，比如最多改两次。",
+  "pronounce_text": "但修复也要有上限，比如最多改两次。",
+  "time_begin": 50481.02040816327,
+  "time_end": 54490.95238095238,
+  "text_begin": 320,
+  "text_end": 337,
+  "pronounce_text_begin": 247,
+  "pronounce_text_end": 264
+ },
+ {
+  "text": "还不行，就明确报错，告诉调用方失败了。",
+  "pronounce_text": "还不行，就明确报错，告诉调用方失败了。",
+  "time_begin": 54772.04081632654,
+  "time_end": 58491.723356009075,
+  "text_begin": 345,
+  "text_end": 364,
+  "pronounce_text_begin": 264,
+  "pronounce_text_end": 283
+ },
+ {
+  "text": "千万别偷偷补个默认值糊弄过去。",
+  "pronounce_text": "千万别偷偷补个默认值糊弄过去。",
+  "time_begin": 58941.723356009075,
+  "time_end": 61802.267573696154,
+  "text_begin": 372,
+  "text_end": 387,
+  "pronounce_text_begin": 283,
+  "pronounce_text_end": 298
+ },
+ {
+  "text": "那样错误会被藏起来，到后面才爆出更难查的问题。",
+  "pronounce_text": "那样错误会被藏起来，到后面才爆出更难查的问题。",
+  "time_begin": 62052.267573696154,
+  "time_end": 66468.54875283447,
+  "text_begin": 395,
+  "text_end": 418,
+  "pronounce_text_begin": 298,
+  "pronounce_text_end": 321
+ },
+ {
+  "text": "有些接口提供严格的 JSON 模式，能保证格式正确。",
+  "pronounce_text": "有些接口提供严格的JSON模式，能保证格式正确。",
+  "time_begin": 66918.54875283447,
+  "time_end": 70742.72108843538,
+  "text_begin": 426,
+  "text_end": 452,
+  "pronounce_text_begin": 321,
+  "pronounce_text_end": 345
+ },
+ {
+  "text": "但它管不了业务规则，第三层校验还是要自己写。",
+  "pronounce_text": "但它管不了业务规则，第三层校验还是要自己写。",
+  "time_begin": 71020.20408163266,
+  "time_end": 75111.40589569163,
+  "text_begin": 460,
+  "text_end": 482,
+  "pronounce_text_begin": 345,
+  "pronounce_text_end": 367
+ },
+ {
+  "text": "总结一下：三层校验，错误回喂，有限次数，失败就明说。",
+  "pronounce_text": "总结一下：三层校验，错误回喂，有限次数，失败就明说。",
+  "time_begin": 75561.40589569163,
+  "time_end": 81394.10430839003,
+  "text_begin": 490,
+  "text_end": 516,
+  "pronounce_text_begin": 367,
+  "pronounce_text_end": 393
+ },
+ {
+  "text": "反过来，如果是工具执行出错了呢？",
+  "pronounce_text": "反过来，如果是工具执行出错了呢？",
+  "time_begin": 81644.10430839003,
+  "time_end": 84690.40816326531,
+  "text_begin": 524,
+  "text_end": 540,
+  "pronounce_text_begin": 393,
+  "pronounce_text_end": 409
+ }
+]

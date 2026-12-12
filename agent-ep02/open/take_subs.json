@@ -1,0 +1,52 @@
+[
+ {
+  "text": "有人对他的出差助手说：帮我订下周去上海的出差，查航班、订酒店、付款，再把行程发给我老板。",
+  "pronounce_text": "有人对他的出差助手说：帮我订下周去上海的出差，查航班、订酒店、付款，再把行程发给我老板。",
+  "time_begin": 0,
+  "time_end": 8352.063492063493,
+  "text_begin": 0,
+  "text_end": 44,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 44
+ },
+ {
+  "text": "结果呢？机票订了两张，钱扣了两次，还把他的身份证号，发给了一个陌生邮箱。",
+  "pronounce_text": "结果呢？机票订了两张，钱扣了两次，还把他的身份证号，发给了一个陌生邮箱。",
+  "time_begin": 8602.063492063493,
+  "time_end": 15839.569160997733,
+  "text_begin": 52,
+  "text_end": 88,
+  "pronounce_text_begin": 44,
+  "pronounce_text_end": 80
+ },
+ {
+  "text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "pronounce_text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "time_begin": 16136.938775510203,
+  "time_end": 19369.002267573695,
+  "text_begin": 96,
+  "text_end": 114,
+  "pronounce_text_begin": 80,
+  "pronounce_text_end": 98
+ },
+ {
+  "text": "上一集，我们拼出了一个能跑的最小 Agent。",
+  "pronounce_text": "上一集，我们拼出了一个能跑的最小Agent。",
+  "time_begin": 19619.002267573695,
+  "time_end": 23559.274376417234,
+  "text_begin": 122,
+  "text_end": 145,
+  "pronounce_text_begin": 98,
+  "pronounce_text_end": 120
+ },
+ {
+  "text": "这一集，我们给它装上五道保险，让它跑得稳、停得住、不闯祸。",
+  "pronounce_text": "这一集，我们给它装上五道保险，让它跑得稳、停得住、不闯祸。",
+  "time_begin": 23809.274376417234,
+  "time_end": 28968.59410430839,
+  "text_begin": 153,
+  "text_end": 182,
+  "pronounce_text_begin": 120,
+  "pronounce_text_end": 149
+ }
+]

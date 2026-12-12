@@ -1,0 +1,22 @@
+"""Assemble an episode-2 page: template page + common.js + this part's scenes."""
+import json, re, sys, urllib.request, urllib.parse
+d, part, num, scene_list, chapters = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+s = open('/home/claude/panda-ep05/index.html').read()
+a = s.index('// ---------- section 05'); b = s.index('function placard(')
+s = s[:a] + open('/home/claude/ep2/common.js').read() + '\n' + open(f'/home/claude/ep2/{d}/scenes.js').read() + '\n' + s[b:]
+a = s.index('function allScenes()'); b = s.index('function runScene(')
+s = s[:a] + f"function allScenes() {{ const G = C.g; return {scene_list}; }}\n" + s[b:]
+a = s.index('const CHAPTERS = () =>'); b = s.index('function chapterAt(')
+s = s[:a] + f"const CHAPTERS = () => {{ const G = C.g; return {chapters}; }};\n" + s[b:]
+s = s.replace("txt('05', 56, 76, 46", f"txt({json.dumps(num)}, 56, 76, 46")
+if not re.match(r'^\d', num): s = s.replace("txt(ch[2], 124, 72, 30, { w: 700 })", "txt(ch[2], 150, 72, 30, { w: 700 })")
+s = s.replace("'Agent 篇 · 第 1 集'", "'Agent 篇 · 第 2 集'")
+sub = {0: '开场', 6: '回顾'}.get(part, f'第 {part} 节')
+s = re.sub(r"txt\('熊猫小课 · [^']*', W - 300, 108", f"txt('熊猫小课 · {sub}', W - 300, 108", s)
+s = s.replace("// 熊猫小课 · 第一季 第 5 节 · 工具出错了怎么办", f"// 熊猫小课 · Agent 篇 第 2 集 · {d}")
+open(f'/home/claude/ep2/{d}/index.html', 'w').write(s)
+json.dump({'part': part}, open(f'/home/claude/ep2/{d}/season.json', 'w'))
+chars = ''.join(sorted(set(c for c in s if ord(c) > 127)))
+css = urllib.request.urlopen(urllib.request.Request('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&text=' + urllib.parse.quote(chars), headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read().decode()
+open(f'/home/claude/ep2/{d}/fonts/ZK.ttf', 'wb').write(urllib.request.urlopen(re.search(r'url\((.*?)\)', css).group(1), timeout=30).read())
+print('built', d)

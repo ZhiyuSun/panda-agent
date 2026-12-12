@@ -1,0 +1,112 @@
+[
+ {
+  "text": "先看第一件事：查航班的时候，网络超时了。",
+  "pronounce_text": "先看第一件事：查航班的时候，网络超时了。",
+  "time_begin": 0,
+  "time_end": 3719.6825396825398,
+  "text_begin": 0,
+  "text_end": 20,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 20
+ },
+ {
+  "text": "这种错，过一会儿再试，很可能就好了，所以应该重试，而且由你的代码自动去做，不用麻烦模型。",
+  "pronounce_text": "这种错，过一会儿再试，很可能就好了，所以应该重试，而且由你的代码自动去做，不用麻烦模型。",
+  "time_begin": 3969.6825396825398,
+  "time_end": 11543.877551020409,
+  "text_begin": 28,
+  "text_end": 72,
+  "pronounce_text_begin": 20,
+  "pronounce_text_end": 64
+ },
+ {
+  "text": "但重试也有讲究：每次多等一会儿，比如等一秒、两秒、四秒，最多试三次。",
+  "pronounce_text": "但重试也有讲究：每次多等一会儿，比如等一秒、两秒、四秒，最多试三次。",
+  "time_begin": 11826.73469387755,
+  "time_end": 19626.73469387755,
+  "text_begin": 80,
+  "text_end": 114,
+  "pronounce_text_begin": 64,
+  "pronounce_text_end": 98
+ },
+ {
+  "text": "不然所有请求一起疯狂重试，服务只会更堵。",
+  "pronounce_text": "不然所有请求一起疯狂重试，服务只会更堵。",
+  "time_begin": 19876.73469387755,
+  "time_end": 24293.015873015873,
+  "text_begin": 122,
+  "text_end": 142,
+  "pronounce_text_begin": 98,
+  "pronounce_text_end": 118
+ },
+ {
+  "text": "再看付款。付款请求发出去了，等了半天没有回音，超时了。",
+  "pronounce_text": "再看付款。付款请求发出去了，等了半天没有回音，超时了。",
+  "time_begin": 24543.015873015873,
+  "time_end": 30004.19501133787,
+  "text_begin": 150,
+  "text_end": 177,
+  "pronounce_text_begin": 118,
+  "pronounce_text_end": 145
+ },
+ {
+  "text": "这时候能直接再付一次吗？不能。",
+  "pronounce_text": "这时候能直接再付一次吗？不能。",
+  "time_begin": 30295.30612244898,
+  "time_end": 33271.95011337868,
+  "text_begin": 185,
+  "text_end": 200,
+  "pronounce_text_begin": 145,
+  "pronounce_text_end": 160
+ },
+ {
+  "text": "超时不代表失败，钱可能已经扣了，只是回音没到。",
+  "pronounce_text": "超时不代表失败，钱可能已经扣了，只是回音没到。",
+  "time_begin": 33521.95011337868,
+  "time_end": 38541.95011337868,
+  "text_begin": 208,
+  "text_end": 231,
+  "pronounce_text_begin": 160,
+  "pronounce_text_end": 183
+ },
+ {
+  "text": "正确的做法是：每笔付款带一个订单号，重试时用同一个订单号。",
+  "pronounce_text": "正确的做法是：每笔付款带一个订单号，重试时用同一个订单号。",
+  "time_begin": 38791.95011337868,
+  "time_end": 44694.30839002268,
+  "text_begin": 239,
+  "text_end": 268,
+  "pronounce_text_begin": 183,
+  "pronounce_text_end": 212
+ },
+ {
+  "text": "支付系统看到同一个订单号，就知道是同一笔，不会再扣一次。",
+  "pronounce_text": "支付系统看到同一个订单号，就知道是同一笔，不会再扣一次。",
+  "time_begin": 44976.12244897959,
+  "time_end": 50170.272108843536,
+  "text_begin": 276,
+  "text_end": 304,
+  "pronounce_text_begin": 212,
+  "pronounce_text_end": 240
+ },
+ {
+  "text": "这叫幂等：同一个操作，做一次和做很多次，结果一样。",
+  "pronounce_text": "这叫幂等：同一个操作，做一次和做很多次，结果一样。",
+  "time_begin": 50420.272108843536,
+  "time_end": 56032.380952380954,
+  "text_begin": 312,
+  "text_end": 337,
+  "pronounce_text_begin": 240,
+  "pronounce_text_end": 265
+ },
+ {
+  "text": "记住：能重试的才重试，花钱的先认订单号。",
+  "pronounce_text": "记住：能重试的才重试，花钱的先认订单号。",
+  "time_begin": 56282.380952380954,
+  "time_end": 60663.83219954649,
+  "text_begin": 345,
+  "text_end": 365,
+  "pronounce_text_begin": 265,
+  "pronounce_text_end": 285
+ }
+]

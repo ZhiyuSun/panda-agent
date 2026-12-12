@@ -1,0 +1,92 @@
+[
+ {
+  "text": "第四件事：Agent 要付款了，两千三百八十元。",
+  "pronounce_text": "第四件事：Agent要付款了，两千三百八十元。",
+  "time_begin": 0,
+  "time_end": 4752.97052154195,
+  "text_begin": 0,
+  "text_end": 24,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 23
+ },
+ {
+  "text": "要不要让它自己直接付？",
+  "pronounce_text": "要不要让它自己直接付？",
+  "time_begin": 5002.97052154195,
+  "time_end": 6899.886621315192,
+  "text_begin": 32,
+  "text_end": 43,
+  "pronounce_text_begin": 23,
+  "pronounce_text_end": 34
+ },
+ {
+  "text": "我们先给工具分个级。",
+  "pronounce_text": "我们先给工具分个级。",
+  "time_begin": 7149.886621315192,
+  "time_end": 8791.383219954649,
+  "text_begin": 51,
+  "text_end": 61,
+  "pronounce_text_begin": 34,
+  "pronounce_text_end": 44
+ },
+ {
+  "text": "查航班、查酒店这种只读的，随便用，直接放行。",
+  "pronounce_text": "查航班、查酒店这种只读的，随便用，直接放行。",
+  "time_begin": 9041.383219954649,
+  "time_end": 13724.69387755102,
+  "text_begin": 69,
+  "text_end": 91,
+  "pronounce_text_begin": 44,
+  "pronounce_text_end": 66
+ },
+ {
+  "text": "付款、发邮件、删文件这种做了就收不回来的，执行之前先停下来，问用户：确定吗？",
+  "pronounce_text": "付款、发邮件、删文件这种做了就收不回来的，执行之前先停下来，问用户：确定吗？",
+  "time_begin": 14021.020408163266,
+  "time_end": 21850.63492063492,
+  "text_begin": 99,
+  "text_end": 137,
+  "pronounce_text_begin": 66,
+  "pronounce_text_end": 104
+ },
+ {
+  "text": "再加一道预算上限，比如这趟出差最多花三千元，超过了就直接拦下。",
+  "pronounce_text": "再加一道预算上限，比如这趟出差最多花三千元，超过了就直接拦下。",
+  "time_begin": 22100.63492063492,
+  "time_end": 28409.342403628118,
+  "text_begin": 145,
+  "text_end": 176,
+  "pronounce_text_begin": 104,
+  "pronounce_text_end": 135
+ },
+ {
+  "text": "这些检查都要写在你的代码里，而不是写在提示词里，求模型自觉。",
+  "pronounce_text": "这些检查都要写在你的代码里，而不是写在提示词里，求模型自觉。",
+  "time_begin": 28701.836734693876,
+  "time_end": 34720.294784580496,
+  "text_begin": 184,
+  "text_end": 214,
+  "pronounce_text_begin": 135,
+  "pronounce_text_end": 165
+ },
+ {
+  "text": "因为模型可能理解错，也可能被人骗，下一节就讲它是怎么被骗的。",
+  "pronounce_text": "因为模型可能理解错，也可能被人骗，下一节就讲它是怎么被骗的。",
+  "time_begin": 34970.294784580496,
+  "time_end": 40431.47392290249,
+  "text_begin": 222,
+  "text_end": 252,
+  "pronounce_text_begin": 165,
+  "pronounce_text_end": 195
+ },
+ {
+  "text": "记住：看的随便看，动的要确认，花钱有上限。",
+  "pronounce_text": "记住：看的随便看，动的要确认，花钱有上限。",
+  "time_begin": 40681.47392290249,
+  "time_end": 45281.47392290249,
+  "text_begin": 260,
+  "text_end": 281,
+  "pronounce_text_begin": 195,
+  "pronounce_text_end": 216
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "text": "第三件事：Agent 在查航班，查到了，又查一遍，又查一遍。",
+  "pronounce_text": "第三件事：Agent在查航班，查到了，又查一遍，又查一遍。",
+  "time_begin": 0,
+  "time_end": 5902.358276643991,
+  "text_begin": 0,
+  "text_end": 30,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 29
+ },
+ {
+  "text": "上一集说过，可以设一个最大轮数兜底，比如二十轮。",
+  "pronounce_text": "上一集说过，可以设一个最大轮数兜底，比如二十轮。",
+  "time_begin": 6152.358276643991,
+  "time_end": 10719.569160997733,
+  "text_begin": 38,
+  "text_end": 62,
+  "pronounce_text_begin": 29,
+  "pronounce_text_end": 53
+ },
+ {
+  "text": "但二十轮转完，时间和钱都已经花出去了。",
+  "pronounce_text": "但二十轮转完，时间和钱都已经花出去了。",
+  "time_begin": 10969.569160997733,
+  "time_end": 15014.331065759638,
+  "text_begin": 70,
+  "text_end": 89,
+  "pronounce_text_begin": 53,
+  "pronounce_text_end": 72
+ },
+ {
+  "text": "更早的办法是盯住重复：如果连续三次，调用的都是同一个工具、同样的参数，就说明它卡住了。",
+  "pronounce_text": "更早的办法是盯住重复：如果连续三次，调用的都是同一个工具、同样的参数，就说明它卡住了。",
+  "time_begin": 15301.020408163266,
+  "time_end": 23281.56462585034,
+  "text_begin": 97,
+  "text_end": 140,
+  "pronounce_text_begin": 72,
+  "pronounce_text_end": 115
+ },
+ {
+  "text": "这时候可以提醒模型换个思路，或者直接停下来问用户。",
+  "pronounce_text": "这时候可以提醒模型换个思路，或者直接停下来问用户。",
+  "time_begin": 23531.56462585034,
+  "time_end": 28400.63492063492,
+  "text_begin": 148,
+  "text_end": 173,
+  "pronounce_text_begin": 115,
+  "pronounce_text_end": 140
+ },
+ {
+  "text": "打转还有一个根本原因：它不知道什么才算做完。",
+  "pronounce_text": "打转还有一个根本原因：它不知道什么才算做完。",
+  "time_begin": 28650.63492063492,
+  "time_end": 32695.396825396823,
+  "text_begin": 181,
+  "text_end": 203,
+  "pronounce_text_begin": 140,
+  "pronounce_text_end": 162
+ },
+ {
+  "text": "所以开始之前就要说清楚：拿到机票订单号、酒店订单号，并把行程发出去，才算完成。",
+  "pronounce_text": "所以开始之前就要说清楚：拿到机票订单号、酒店订单号，并把行程发出去，才算完成。",
+  "time_begin": 32985.91836734694,
+  "time_end": 40594.943310657596,
+  "text_begin": 211,
+  "text_end": 250,
+  "pronounce_text_begin": 162,
+  "pronounce_text_end": 201
+ },
+ {
+  "text": "模型说做完了，代码就对照这张清单检查一遍：没做完，就告诉它还差什么。",
+  "pronounce_text": "模型说做完了，代码就对照这张清单检查一遍：没做完，就告诉它还差什么。",
+  "time_begin": 40844.943310657596,
+  "time_end": 47792.19954648526,
+  "text_begin": 258,
+  "text_end": 292,
+  "pronounce_text_begin": 201,
+  "pronounce_text_end": 235
+ },
+ {
+  "text": "记住：设上限，盯重复，说清什么算做完。",
+  "pronounce_text": "记住：设上限，盯重复，说清什么算做完。",
+  "time_begin": 48084.69387755102,
+  "time_end": 52684.69387755102,
+  "text_begin": 300,
+  "text_end": 319,
+  "pronounce_text_begin": 235,
+  "pronounce_text_end": 254
+ }
+]

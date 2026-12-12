@@ -1,0 +1,102 @@
+[
+ {
+  "text": "第二件事：机票刚订好，程序重启了。",
+  "pronounce_text": "第二件事：机票刚订好，程序重启了。",
+  "time_begin": 0,
+  "time_end": 3673.2426303854877,
+  "text_begin": 0,
+  "text_end": 17,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 17
+ },
+ {
+  "text": "重启以后，Agent 什么都不记得，只能从头再来。",
+  "pronounce_text": "重启以后，Agent什么都不记得，只能从头再来。",
+  "time_begin": 3923.2426303854877,
+  "time_end": 8723.242630385488,
+  "text_begin": 25,
+  "text_end": 50,
+  "pronounce_text_begin": 17,
+  "pronounce_text_end": 41
+ },
+ {
+  "text": "从头再来，就会再订一张机票。",
+  "pronounce_text": "从头再来，就会再订一张机票。",
+  "time_begin": 8973.242630385488,
+  "time_end": 11578.367346938776,
+  "text_begin": 58,
+  "text_end": 72,
+  "pronounce_text_begin": 41,
+  "pronounce_text_end": 55
+ },
+ {
+  "text": "解决办法是记账：每做完一步，先把结果写进一个账本，存在硬盘或者数据库里。",
+  "pronounce_text": "解决办法是记账：每做完一步，先把结果写进一个账本，存在硬盘或者数据库里。",
+  "time_begin": 11878.979591836734,
+  "time_end": 18826.235827664397,
+  "text_begin": 80,
+  "text_end": 116,
+  "pronounce_text_begin": 55,
+  "pronounce_text_end": 91
+ },
+ {
+  "text": "比如：查航班，完成；订机票，完成，订单号是多少。",
+  "pronounce_text": "比如：查航班，完成;订机票，完成，订单号是多少。",
+  "time_begin": 19076.235827664397,
+  "time_end": 24537.414965986394,
+  "text_begin": 124,
+  "text_end": 148,
+  "pronounce_text_begin": 91,
+  "pronounce_text_end": 115
+ },
+ {
+  "text": "重启以后先翻账本，发现机票已经订好了，就直接从订酒店接着做。",
+  "pronounce_text": "重启以后先翻账本，发现机票已经订好了，就直接从订酒店接着做。",
+  "time_begin": 24835.714285714286,
+  "time_end": 30958.662131519275,
+  "text_begin": 156,
+  "text_end": 186,
+  "pronounce_text_begin": 115,
+  "pronounce_text_end": 145
+ },
+ {
+  "text": "还有一个细节：要是钱刚付完、还没来得及记账，程序就断了呢？",
+  "pronounce_text": "还有一个细节：要是钱刚付完、还没来得及记账，程序就断了呢？",
+  "time_begin": 31208.662131519275,
+  "time_end": 37076.19047619047,
+  "text_begin": 194,
+  "text_end": 223,
+  "pronounce_text_begin": 145,
+  "pronounce_text_end": 174
+ },
+ {
+  "text": "所以付款之前，先在账本里记下准备付款，以及用哪个订单号。",
+  "pronounce_text": "所以付款之前，先在账本里记下准备付款，以及用哪个订单号。",
+  "time_begin": 37326.19047619047,
+  "time_end": 42822.199546485266,
+  "text_begin": 231,
+  "text_end": 259,
+  "pronounce_text_begin": 174,
+  "pronounce_text_end": 202
+ },
+ {
+  "text": "重启以后拿着这个订单号去问支付系统，就知道这笔钱到底付没付。",
+  "pronounce_text": "重启以后拿着这个订单号去问支付系统，就知道这笔钱到底付没付。",
+  "time_begin": 43121.42857142857,
+  "time_end": 48280.748299319726,
+  "text_begin": 267,
+  "text_end": 297,
+  "pronounce_text_begin": 202,
+  "pronounce_text_end": 232
+ },
+ {
+  "text": "记住：每走一步，插一面旗。",
+  "pronounce_text": "记住：每走一步，插一面旗。",
+  "time_begin": 48530.748299319726,
+  "time_end": 51356.462585034016,
+  "text_begin": 305,
+  "text_end": 318,
+  "pronounce_text_begin": 232,
+  "pronounce_text_end": 245
+ }
+]

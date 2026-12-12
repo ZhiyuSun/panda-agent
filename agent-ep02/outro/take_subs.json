@@ -1,0 +1,102 @@
+[
+ {
+  "text": "好，回到开头那场事故，我们再来一遍。",
+  "pronounce_text": "好，回到开头那场事故，我们再来一遍。",
+  "time_begin": 0,
+  "time_end": 3533.922902494331,
+  "text_begin": 0,
+  "text_end": 18,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 18
+ },
+ {
+  "text": "查航班超时，代码等一会儿，自动重试。",
+  "pronounce_text": "查航班超时，代码等一会儿，自动重试。",
+  "time_begin": 3783.922902494331,
+  "time_end": 7132.086167800453,
+  "text_begin": 26,
+  "text_end": 44,
+  "pronounce_text_begin": 18,
+  "pronounce_text_end": 36
+ },
+ {
+  "text": "付款超时，带着同一个订单号重试，钱只扣一次。",
+  "pronounce_text": "付款超时，带着同一个订单号重试，钱只扣一次。",
+  "time_begin": 7382.086167800453,
+  "time_end": 11693.877551020407,
+  "text_begin": 52,
+  "text_end": 74,
+  "pronounce_text_begin": 36,
+  "pronounce_text_end": 58
+ },
+ {
+  "text": "程序重启，翻开账本，从订酒店接着做。",
+  "pronounce_text": "程序重启，翻开账本，从订酒店接着做。",
+  "time_begin": 11943.877551020407,
+  "time_end": 15663.560090702947,
+  "text_begin": 82,
+  "text_end": 100,
+  "pronounce_text_begin": 58,
+  "pronounce_text_end": 76
+ },
+ {
+  "text": "反复搜同一个航班，第三次就被叫停。",
+  "pronounce_text": "反复搜同一个航班，第三次就被叫停。",
+  "time_begin": 15954.08163265306,
+  "time_end": 19406.73469387755,
+  "text_begin": 108,
+  "text_end": 125,
+  "pronounce_text_begin": 76,
+  "pronounce_text_end": 93
+ },
+ {
+  "text": "付款两千三百八十元，先问你确不确定。",
+  "pronounce_text": "付款两千三百八十元，先问你确不确定。",
+  "time_begin": 19656.73469387755,
+  "time_end": 23144.21768707483,
+  "text_begin": 133,
+  "text_end": 151,
+  "pronounce_text_begin": 93,
+  "pronounce_text_end": 111
+ },
+ {
+  "text": "网页让它发身份证号，发邮件要你确认，它发不出去。",
+  "pronounce_text": "网页让它发身份证号，发邮件要你确认，它发不出去。",
+  "time_begin": 23394.21768707483,
+  "time_end": 28042.69841269841,
+  "text_begin": 159,
+  "text_end": 183,
+  "pronounce_text_begin": 111,
+  "pronounce_text_end": 135
+ },
+ {
+  "text": "五道保险：重试、记账、防打转、确认、防注入。",
+  "pronounce_text": "五道保险：重试、记账、防打转、确认、防注入。",
+  "time_begin": 28292.69841269841,
+  "time_end": 33719.04761904762,
+  "text_begin": 191,
+  "text_end": 213,
+  "pronounce_text_begin": 135,
+  "pronounce_text_end": 157
+ },
+ {
+  "text": "最后留一道思考题：如果支付接口不支持订单号，你会怎么防止重复扣款？评论区聊聊。",
+  "pronounce_text": "最后留一道思考题：如果支付接口不支持订单号，你会怎么防止重复扣款？评论区聊聊。",
+  "time_begin": 34004.69387755102,
+  "time_end": 41137.70975056689,
+  "text_begin": 221,
+  "text_end": 260,
+  "pronounce_text_begin": 157,
+  "pronounce_text_end": 196
+ },
+ {
+  "text": "下一集，我们讲 Agent 的记忆：它是怎么记住事情的，又为什么会忘。",
+  "pronounce_text": "下一集，我们讲Agent的记忆：它是怎么记住事情的，又为什么会忘。",
+  "time_begin": 41387.70975056689,
+  "time_end": 46628.29931972789,
+  "text_begin": 268,
+  "text_end": 303,
+  "pronounce_text_begin": 196,
+  "pronounce_text_end": 229
+ }
+]

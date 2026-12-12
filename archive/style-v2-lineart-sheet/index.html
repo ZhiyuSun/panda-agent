@@ -1,0 +1,255 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:ZK;src:url(fonts/ZK.ttf);font-display:block}
+@font-face{font-family:JB;src:url(fonts/JetBrainsMono.ttf);font-display:block}
+html,body{margin:0;background:#f1ede4;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// 熊猫小课 · style v2 — monochrome line art on warm paper, one red accent, a chibi panda host drawn in code.
+// view=sheet | host | code
+const W = 1920, H = 1080, TAU = Math.PI * 2;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const VIEW = new URLSearchParams(location.search).get('view') || 'sheet';
+const P = { paper: '#f1ede4', ink: '#1d1b1f', fill: '#fdfcf8', grey: '#9a958c', lgrey: '#d9d3c7', red: '#e2412f', pink: 'rgba(242,150,150,0.45)', tongue: '#f08c8c', mouth: '#7a2a2a',
+  code: { bg: '#1f2126', bar: '#2a2d33', kw: '#ff8f6b', fn: '#8fc9ff', txt: '#e9e6df', dim: '#6f6c66', str: '#b8d98a' } };
+const LW = 4.5;
+const SANS = '"Noto Sans CJK SC", sans-serif';
+
+// ---------- helpers ----------
+const E = (cx, cy, rx, ry, rot = 0) => { const p = new Path2D(); p.ellipse(cx, cy, rx, ry, rot, 0, TAU); return p; };
+const RR = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
+function fs(p, fill, lw = LW) { if (fill) { ctx.fillStyle = fill; ctx.fill(p); } if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = P.ink; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(p); } }
+function txt(s, x, y, size, o = {}) {
+  ctx.save(); ctx.font = `${o.w || 700} ${size}px ${o.f || SANS}`; ctx.fillStyle = o.col || P.ink; ctx.textAlign = o.align || 'left';
+  if (o.ls) ctx.letterSpacing = o.ls + 'px'; ctx.fillText(s, x, y); const w = ctx.measureText(s).width; ctx.restore(); return w;
+}
+// rich text: segments [[text, color]]
+function rich(segs, x, y, size, o = {}) {
+  ctx.save(); ctx.font = `${o.w || 700} ${size}px ${o.f || SANS}`;
+  const total = segs.reduce((a, [s]) => a + ctx.measureText(s).width, 0);
+  let cx = o.align === 'center' ? x - total / 2 : x;
+  for (const [s, c] of segs) { ctx.fillStyle = c || P.ink; ctx.fillText(s, cx, y); cx += ctx.measureText(s).width; }
+  ctx.restore(); return total;
+}
+let SEED = 3; const rnd = () => (SEED = (SEED * 16807) % 2147483647) / 2147483647;
+// a hand-drawn red loop around something: one and a bit turns, slightly wobbly
+function redLoop(cx, cy, rx, ry, rot = -0.08, w = 5) {
+  ctx.save(); ctx.strokeStyle = P.red; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath();
+  for (let i = 0; i <= 90; i++) { const a = -2.2 + i / 90 * TAU * 1.12, k = 1 + 0.04 * Math.sin(a * 3) + (i / 90) * 0.06;
+    const x = cx + rx * k * Math.cos(a), y = cy + ry * k * Math.sin(a);
+    const X = cx + (x - cx) * Math.cos(rot) - (y - cy) * Math.sin(rot), Y = cy + (x - cx) * Math.sin(rot) + (y - cy) * Math.cos(rot);
+    i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+  ctx.stroke(); ctx.restore();
+}
+function redArrow(pts, w = 5) {
+  ctx.save(); ctx.strokeStyle = P.red; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(...pts[0]); ctx.bezierCurveTo(...pts[1], ...pts[2], ...pts[3]); ctx.stroke();
+  const [x, y] = pts[3], [px, py] = pts[2], a = Math.atan2(y - py, x - px);
+  ctx.beginPath(); ctx.moveTo(x - 20 * Math.cos(a - 0.5), y - 20 * Math.sin(a - 0.5)); ctx.lineTo(x, y); ctx.lineTo(x - 20 * Math.cos(a + 0.5), y - 20 * Math.sin(a + 0.5)); ctx.stroke();
+  ctx.restore();
+}
+function tape(x, y, w, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = 'rgba(222,205,160,0.75)'; ctx.fillRect(-w / 2, -13, w, 26); ctx.restore(); }
+
+// ---------- the panda (chibi, line art) ----------
+// o: { x, y (feet), s, view: 'front'|'side'|'back', eyes, mouth, brows, armL, armR (radians, canvas; π/2 = hanging), pointer: bool }
+function arm(sx, sy, a, L = 78, w = 46) {
+  ctx.save(); ctx.translate(sx, sy); ctx.rotate(a);
+  fs(RR(-w / 2, -w / 2, L + w / 2, w, w / 2), P.ink, 0);
+  ctx.restore();
+}
+function pointer(sx, sy, a) {   // a bamboo pointer held in the paw: outlined stick with nodes
+  ctx.save(); ctx.translate(sx, sy); ctx.rotate(a);
+  fs(RR(0, -7, 260, 14, 7), P.fill, 3.5);
+  ctx.lineWidth = 3; ctx.strokeStyle = P.ink; for (const k of [70, 150, 220]) { ctx.beginPath(); ctx.moveTo(k, -8); ctx.lineTo(k, 8); ctx.stroke(); }
+  fs(E(262, 0, 9, 9), P.ink, 0);
+  ctx.restore();
+}
+function face(o, cx, cy, side = false) {
+  const { eyes = 'open', mouth = 'smile', brows = 0, look = [0, 0] } = o;
+  const xs = side ? [62] : [-64, 64];
+  for (const ex of xs) {
+    const sd = side ? 1 : Math.sign(ex);
+    // droopy teardrop patch: narrow at the top-inner end, round at the bottom-outer end
+    ctx.save(); ctx.translate(cx + ex, cy + 2); ctx.scale(sd * (side ? 0.8 : 1), 1); ctx.rotate(-0.5);
+    const p = new Path2D(); p.moveTo(2, -40); p.bezierCurveTo(26, -40, 36, -6, 32, 18); p.bezierCurveTo(28, 42, 6, 50, -12, 44);
+    p.bezierCurveTo(-32, 36, -32, 6, -22, -14); p.bezierCurveTo(-16, -28, -10, -40, 2, -40); fs(p, P.ink, 0);
+    ctx.restore();
+    const x = cx + ex - sd * 4, y = cy - 6;
+    if (eyes === 'happy') { ctx.save(); ctx.strokeStyle = P.fill; ctx.lineWidth = 5.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x, y + 6, 11, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); ctx.restore(); }
+    else if (eyes === 'flat') { ctx.save(); ctx.strokeStyle = P.fill; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 11, y); ctx.lineTo(x + 11, y); ctx.stroke(); ctx.restore(); }
+    else {
+      const R = eyes === 'big' ? 16 : 12.5, lx = look[0] * 4, ly = look[1] * 4 + (eyes === 'up' ? -5 : 0);
+      fs(E(x, y, R, R * 1.08), P.fill, 0); fs(E(x + lx, y + ly + 1, R * 0.62, R * 0.68), P.ink, 0);
+      fs(E(x + lx - R * 0.25, y + ly - R * 0.22, R * 0.22, R * 0.22), P.fill, 0);
+    }
+    if (brows) { ctx.save(); ctx.translate(x + sd * 4, y - 46 - (brows > 0 ? 6 : 0)); ctx.rotate(sd * (brows > 0 ? -0.15 : 0.3)); ctx.strokeStyle = P.ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-13, 0); ctx.lineTo(13, 0); ctx.stroke(); ctx.restore(); }
+    if (!side || true) fs(E(cx + ex + sd * 34, cy + 52, 19, 11), P.pink, 0);
+  }
+  const nx = side ? cx + 132 : cx, ny = cy + 40;
+  const n = new Path2D(); n.moveTo(nx - 16, ny - 6); n.bezierCurveTo(nx - 16, ny - 16, nx + 16, ny - 16, nx + 16, ny - 6); n.bezierCurveTo(nx + 16, ny + 4, nx + 4, ny + 10, nx, ny + 10); n.bezierCurveTo(nx - 4, ny + 10, nx - 16, ny + 4, nx - 16, ny - 6);
+  fs(n, P.ink, 0);
+  const mx = side ? nx - 14 : nx, my = ny + 22;
+  ctx.save(); ctx.strokeStyle = P.ink; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  if (mouth === 'smile') { ctx.beginPath(); ctx.moveTo(mx - 18, my - 4); ctx.quadraticCurveTo(mx - 9, my + 6, mx, my - 2); ctx.quadraticCurveTo(mx + 9, my + 6, mx + 18, my - 4); ctx.stroke(); }
+  else if (mouth === 'talk' || mouth === 'grin') {
+    const h = mouth === 'talk' ? 22 : 15; const m = new Path2D(); m.moveTo(mx - 20, my - 4); m.quadraticCurveTo(mx, my, mx + 20, my - 4); m.quadraticCurveTo(mx + 14, my + h, mx, my + h); m.quadraticCurveTo(mx - 14, my + h, mx - 20, my - 4);
+    fs(m, P.mouth, 4); ctx.save(); ctx.clip(m); fs(E(mx, my + h, 13, 8), P.tongue, 0); ctx.restore();
+  } else if (mouth === 'o') fs(E(mx, my + 8, 9, 12), P.mouth, 4);
+  else if (mouth === 'flat') { ctx.beginPath(); ctx.moveTo(mx - 14, my + 2); ctx.lineTo(mx + 14, my + 2); ctx.stroke(); }
+  else if (mouth === 'smirk') { ctx.beginPath(); ctx.moveTo(mx - 16, my); ctx.quadraticCurveTo(mx + 4, my + 8, mx + 20, my - 6); ctx.stroke(); }
+  ctx.restore();
+}
+function panda(o) {
+  const { x, y, s = 1, view = 'front', armL = Math.PI / 2 + 0.35, armR = Math.PI / 2 - 0.35, ptr = false } = o;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  fs(E(0, 4, 120, 14), 'rgba(80,70,55,0.13)', 0);
+  const HX = 0, HY = -318, HR = 152, HRY = 140;
+  if (view === 'side') {
+    fs(E(-28, -8, 40, 18), P.ink, 0); fs(E(34, -10, 38, 18), P.ink, 0);
+    const b = new Path2D(); b.moveTo(-66, -205); b.bezierCurveTo(-114, -110, -100, -10, -40, -6); b.lineTo(50, -6); b.bezierCurveTo(100, -10, 100, -110, 62, -205); b.closePath(); fs(b, P.fill);
+    fs(E(-84, -30, 16, 14), P.fill, LW);   // tail
+    fs(E(-34, HY - 128, 40, 38), P.ink, 0);   // near ear (back of head)
+    fs(E(HX, HY, HR - 6, HRY), P.fill);
+    face(o, HX - 6, HY, true);
+    // the nose bump at the front edge
+    arm(24, -150, armR, 70, 44);
+    if (ptr) pointer(24 + 70 * Math.cos(armR), -150 + 70 * Math.sin(armR), armR - 0.9);
+  } else {
+    fs(E(-44, -8, 38, 18), P.ink, 0); fs(E(44, -8, 38, 18), P.ink, 0);
+    const b = new Path2D(); b.moveTo(-70, -205); b.bezierCurveTo(-122, -120, -104, -8, -40, -6); b.lineTo(40, -6); b.bezierCurveTo(104, -8, 122, -120, 70, -205); b.closePath(); fs(b, P.fill);
+    if (view === 'back') fs(E(0, -40, 18, 15), P.fill, LW);
+    // ears behind the head
+    fs(E(HX - 108, HY - 110, 44, 42), P.ink, 0); fs(E(HX + 108, HY - 110, 44, 42), P.ink, 0);
+    // arms
+    arm(-78, -150, armL); arm(78, -150, armR);
+    if (ptr) pointer(78 + 78 * Math.cos(armR), -150 + 78 * Math.sin(armR), armR + 0.25);
+    fs(E(HX, HY, HR, HRY), P.fill);
+    if (view === 'front') face(o, HX, HY);
+  }
+  ctx.restore();
+}
+
+// ---------- frame chrome ----------
+function paper() {
+  ctx.fillStyle = P.paper; ctx.fillRect(0, 0, W, H);
+  SEED = 11; for (let i = 0; i < 7000; i++) { ctx.fillStyle = `rgba(110,90,60,${0.015 + rnd() * 0.03})`; ctx.fillRect(rnd() * W, rnd() * H, 1.2 + rnd() * 2, 1.2 + rnd() * 2); }
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(70,55,35,0.20)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function chrome(section, round) {
+  txt(section, 56, 66, 28, { w: 500, col: '#4a463f' });
+  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 330, 56, 9, 0, TAU); ctx.fill();
+  txt(`round ${round}`, W - 310, 66, 28, { f: 'JB', w: 500, col: '#2f2c28' });
+}
+function subtitle(segs) {
+  ctx.save(); ctx.font = `700 44px ${SANS}`; const w = segs.reduce((a, [s]) => a + ctx.measureText(s).width, 0); ctx.restore();
+  const x0 = W / 2 - w / 2 - 34, y0 = 958;
+  ctx.fillStyle = 'rgba(60,50,35,0.12)'; ctx.fill(RR(x0 + 4, y0 + 5, w + 68, 76, 4));
+  ctx.fillStyle = P.fill; ctx.fill(RR(x0, y0, w + 68, 76, 4));
+  tape(x0 + 24, y0 + 2, 70, -0.35);
+  rich(segs, W / 2, y0 + 54, 44, { align: 'center' });
+}
+
+// ---------- views ----------
+function sheet() {
+  paper();
+  txt('熊猫小课 · 主角设定', 70, 96, 50);
+  redLoop(172, 82, 118, 40, -0.03, 4);
+  txt('MODEL SHEET', 72, 140, 22, { f: 'JB', w: 500, col: P.grey, ls: 6 });
+  // three views on one ground line
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(70, 760); ctx.lineTo(1060, 760); ctx.stroke();
+  panda({ x: 230, y: 760, s: 0.95, view: 'front' }); txt('正面', 230, 820, 32, { align: 'center', f: 'ZK', w: 400 });
+  panda({ x: 560, y: 760, s: 0.95, view: 'side', armR: Math.PI / 2 - 0.1 }); txt('侧面', 560, 820, 32, { align: 'center', f: 'ZK', w: 400 });
+  panda({ x: 900, y: 760, s: 0.95, view: 'back' }); txt('背面', 900, 820, 32, { align: 'center', f: 'ZK', w: 400 });
+  // expressions
+  const ex = [['说话', { mouth: 'talk' }], ['开心', { eyes: 'happy', mouth: 'grin' }], ['惊讶', { eyes: 'big', mouth: 'o', brows: 1 }],
+              ['思考', { eyes: 'up', look: [0.6, -0.5], mouth: 'flat', brows: -1 }], ['得意', { eyes: 'flat', mouth: 'smirk', brows: 1 }], ['无语', { eyes: 'flat', mouth: 'flat' }]];
+  ex.forEach(([n, o], i) => {
+    const cx = 1240 + (i % 3) * 230, cy = 300 + Math.floor(i / 3) * 300;
+    ctx.save(); ctx.beginPath(); ctx.rect(cx - 110, cy - 190, 220, 230); ctx.clip();
+    panda({ x: cx, y: cy + 120, s: 0.62, ...o }); ctx.restore();
+    ctx.strokeStyle = P.lgrey; ctx.lineWidth = 2; ctx.strokeRect(cx - 110, cy - 190, 220, 230);
+    txt(n, cx, cy + 82, 30, { align: 'center', f: 'ZK', w: 400 });
+  });
+  txt('EXPRESSIONS', 1132, 92, 22, { f: 'JB', w: 500, col: P.grey, ls: 6 });
+  // rules
+  const rules = ['黑线白底，强调色只有红', '熊猫黑白本色，腮红一点粉', '教鞭是一根竹子', '代码屏是全片唯一的深色块'];
+  rules.forEach((r, i) => { txt('·', 90, 900 + i * 44, 30); txt(r, 116, 900 + i * 44, 28, { w: 500, col: '#3b3832' }); });
+  [['墨黑', P.ink], ['纸白', P.paper], ['强调红', P.red], ['腮红', '#f2a0a0'], ['代码屏', P.code.bg]].forEach(([n, c], i) => {
+    const x = 700 + i * 150; fs(RR(x, 890, 110, 70, 10), c, 2.5); txt(n, x + 55, 1000, 26, { align: 'center', f: 'ZK', w: 400 });
+  });
+}
+
+function host() {
+  paper(); chrome('第 1 课 · Agent Loop', '1/20');
+  // a pale circle behind the host
+  fs(E(560, 520, 330, 330), 'rgba(218,208,190,0.45)', 3);
+  panda({ x: 560, y: 830, s: 1.25, mouth: 'talk', eyes: 'open', brows: 1, armL: Math.PI / 2 + 0.3, armR: -0.9 });
+  // title card on the right
+  txt('CHAPTER 01', 1060, 260, 24, { f: 'JB', w: 500, col: P.grey, ls: 8 });
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(1060, 292); ctx.lineTo(1800, 292); ctx.stroke();
+  txt('Agent', 1060, 420, 120, { w: 900 });
+  txt('到底是什么？', 1060, 560, 110, { w: 900 });
+  redLoop(1222, 380, 190, 78, -0.05, 6);
+  ctx.beginPath(); ctx.moveTo(1060, 640); ctx.lineTo(1800, 640); ctx.stroke();
+  txt('拆开看，只有一个循环', 1060, 712, 40, { f: 'ZK', w: 400, col: '#3b3832' });
+  subtitle([['今天我们把 Agent ', null], ['拆开', P.red], ['看看', null]]);
+}
+
+const CODE = [
+  ['kw', 'while ', 'kw', 'True', 'txt', ':'],
+  ['txt', '    reply = ', 'fn', 'llm', 'txt', '(messages, tools)'],
+  ['txt', '    messages.', 'fn', 'append', 'txt', '(reply)'],
+  ['kw', '    if not ', 'txt', 'reply.tool_calls:'],
+  ['kw', '        return ', 'txt', 'reply.content'],
+  ['kw', '    for ', 'txt', 'call ', 'kw', 'in ', 'txt', 'reply.tool_calls:'],
+  ['txt', '        result = ', 'fn', 'run_tool', 'txt', '(call)'],
+  ['txt', '        messages.', 'fn', 'append', 'txt', '(result)'],
+];
+function code() {
+  paper(); chrome('第 1 课 · 谁动手', '2/20');
+  // editor card, slightly tilted, taped
+  ctx.save(); ctx.translate(840, 470); ctx.rotate(-0.015);
+  const w = 1080, h = 560, x = -w / 2, y = -h / 2;
+  ctx.fillStyle = 'rgba(60,50,35,0.16)'; ctx.fill(RR(x + 10, y + 14, w, h, 18));
+  fs(RR(x, y, w, h, 18), P.code.bg, 3);
+  ctx.fillStyle = P.code.bar; ctx.fill(RR(x + 2, y + 2, w - 4, 56, [16, 16, 0, 0]));
+  ['#e2412f', '#e8b33c', '#7cb46b'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 36 + i * 30, y + 30, 9, 0, TAU); ctx.fill(); });
+  txt('agent.py', x + 140, y + 40, 24, { f: 'JB', w: 500, col: P.code.dim });
+  ctx.font = `500 34px JB`;
+  CODE.forEach((t, i) => {
+    const yy = y + 122 + i * 54;
+    if (i === 6) { ctx.fillStyle = 'rgba(226,65,47,0.16)'; ctx.fillRect(x + 6, yy - 38, w - 12, 52); ctx.fillStyle = P.red; ctx.fillRect(x + 6, yy - 38, 6, 52); }
+    ctx.fillStyle = P.code.dim; ctx.fillText(String(i + 1), x + 34, yy);
+    let xx = x + 96; for (let k = 0; k < t.length; k += 2) { ctx.fillStyle = P.code[t[k]]; ctx.fillText(t[k + 1], xx, yy); xx += ctx.measureText(t[k + 1]).width; }
+  });
+  ctx.restore();
+  tape(390, 196, 120, -0.25); tape(1290, 196, 120, 0.2);
+  // the hand-drawn red loop around run_tool(call) + note
+  redLoop(880, 626, 158, 40, -0.02, 5);
+  redArrow([[1330, 770], [1270, 720], [1140, 660], [1060, 640]], 5);
+  txt('真正动手的是这里', 1340, 800, 40, { f: 'ZK', w: 400 });
+  // the tool-call slip, white paper taped, pinned beside the card
+  ctx.save(); ctx.translate(1600, 380); ctx.rotate(0.06);
+  ctx.fillStyle = 'rgba(60,50,35,0.14)'; ctx.fill(RR(-150 + 6, -100 + 8, 300, 200, 4));
+  fs(RR(-150, -100, 300, 200, 4), P.fill, 3);
+  txt('调用单', -122, -46, 34, { f: 'ZK', w: 400 });
+  txt('tool: list_dir', -122, 8, 28, { f: 'JB', w: 500 });
+  txt('id:   call_1', -122, 52, 28, { f: 'JB', w: 500, col: P.red });
+  ctx.restore(); tape(1600, 285, 90, -0.1);
+  txt('模型写的', 1580, 530, 32, { f: 'ZK', w: 400, col: '#3b3832', align: 'center' });
+  // panda, smaller, bottom-left, pointing at the code with its bamboo pointer
+  panda({ x: 140, y: 930, s: 0.6, mouth: 'talk', eyes: 'open', look: [1, -0.4], armR: -0.6, ptr: true });
+  subtitle([['模型只写调用单，真正执行的是', null], ['你的代码', P.red]]);
+}
+
+window.DUR = 1;
+window.render = () => ({ sheet, host, code })[VIEW]();
+(async () => {
+  await Promise.all([document.fonts.load('40px ZK', '熊猫'), document.fonts.load('30px JB', 'a'), document.fonts.load(`700 40px ${SANS}`, '熊猫')]);
+  window.render(0); window.READY = true;
+})();
+</script></body></html>

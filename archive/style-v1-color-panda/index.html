@@ -1,0 +1,286 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:ZK;src:url(fonts/ZK.ttf);font-display:block}
+@font-face{font-family:JB;src:url(fonts/JetBrainsMono.ttf);font-display:block}
+html,body{margin:0;background:#f6f0e3;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Style exploration: an original cartoon panda presenter (drawn in code) + a code screen.
+// view=sheet  → character model sheet;  view=frame → a style frame from an episode.
+const W = 1920, H = 1080, TAU = Math.PI * 2;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const VIEW = new URLSearchParams(location.search).get('view') || 'sheet';
+
+// ---------- palette ----------
+const P = {
+  paper: '#f6f0e3', paper2: '#efe6d3', ink: '#2a2630', black: '#2c2a33', white: '#fffdf8', fur2: '#ece6da',
+  bamboo: '#6fb36a', bamboo2: '#4f9452', blush: 'rgba(240,128,128,0.28)', iris: '#3b2b25',
+  screen: '#253040', screen2: '#2f3c50', yellow: '#ffcf3f', yellow2: '#f2a900', red: '#ef6f5e',
+  code: { kw: '#ff9e64', fn: '#7dcfff', str: '#9ece6a', txt: '#e6e9f0', dim: '#7c869a', num: '#e0af68' },
+};
+const LW = 6;   // outline weight at scale 1
+
+// ---------- shape helpers ----------
+function ellPath(cx, cy, rx, ry, rot = 0) { const p = new Path2D(); p.ellipse(cx, cy, rx, ry, rot, 0, TAU); return p; }
+function fillStroke(path, fill, lw = LW, stroke = P.ink) {
+  if (fill) { ctx.fillStyle = fill; ctx.fill(path); }
+  if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(path); }
+}
+function rr(x, y, w, h, r) { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; }
+// a soft drop shadow on the floor / screen
+function shadow(cx, cy, rx, ry, a = 0.14) { ctx.save(); ctx.fillStyle = `rgba(60,45,30,${a})`; ctx.fill(ellPath(cx, cy, rx, ry)); ctx.restore(); }
+// head: a soft egg, a little wider at the cheeks than at the crown
+function headPath(rx, ry) {
+  const p = new Path2D(), k = 0.5523;
+  p.moveTo(0, -ry);
+  p.bezierCurveTo(rx * 0.78, -ry, rx, -ry * 0.48, rx, ry * 0.08);
+  p.bezierCurveTo(rx, ry * 0.62, rx * 0.62, ry, 0, ry);
+  p.bezierCurveTo(-rx * 0.62, ry, -rx, ry * 0.62, -rx, ry * 0.08);
+  p.bezierCurveTo(-rx, -ry * 0.48, -rx * 0.78, -ry, 0, -ry);
+  return p;
+}
+// a teardrop eye patch: round at the bottom-outer end, narrower at the top-inner end
+function patchPath(side) {
+  const p = new Path2D();
+  p.moveTo(0, -44);
+  p.bezierCurveTo(22, -44, 38, -8, 34, 18);
+  p.bezierCurveTo(30, 44, 8, 54, -12, 48);
+  p.bezierCurveTo(-34, 40, -34, 8, -24, -14);
+  p.bezierCurveTo(-18, -30, -12, -44, 0, -44);
+  return p;
+}
+// arm: a fat capsule from the shoulder along angle a (radians, canvas), length L
+function arm(sx, sy, a, L, w, paw) {
+  ctx.save(); ctx.translate(sx, sy); ctx.rotate(a);
+  const p = new Path2D(); p.roundRect(-w / 2, -w / 2, L + w / 2, w, w / 2);
+  fillStroke(p, P.black, LW, P.ink);
+  if (paw === 'point') {   // a small raised "finger" pad
+    fillStroke(ellPath(L + 4, -w * 0.18, 13, 9, 0), P.black, LW * 0.8, P.ink);
+  }
+  // paw pad hint
+  ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fill(ellPath(L - 6, w * 0.1, 10, 7));
+  ctx.restore();
+}
+
+// ---------- the panda ----------
+// o: { x, y, s, turn (-1..1), eyes: 'open'|'happy'|'big'|'up', look:[dx,dy], mouth: 'smile'|'talk'|'o'|'grin',
+//      brows: 0 | 1 (raised) | -1 (worried), armL, armR: angle (rad) or null for hanging, pawR: 'point'|null, prop }
+function panda(o) {
+  const { x, y, s = 1, turn = 0, eyes = 'open', look = [0, 0], mouth = 'smile', brows = 0, armL = 1.9, armR = 1.25, pawR = null, prop = null, blush = true } = o;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const tx = turn * 40;   // how far the face features slide when the head turns
+  shadow(0, 8, 150, 22);
+  // legs
+  fillStroke(rr(-104, -44, 82, 60, 30), P.black); fillStroke(rr(22, -44, 82, 60, 30), P.black);
+  fillStroke(ellPath(-64, 6, 36, 14), '#3a3742', LW * 0.6);
+  fillStroke(ellPath(64, 6, 36, 14), '#3a3742', LW * 0.6);
+  // body: white pear, black shoulder band
+  const body = new Path2D();
+  body.moveTo(-84, -250); body.bezierCurveTo(-150, -200, -150, -40, -110, -20);
+  body.bezierCurveTo(-60, 2, 60, 2, 110, -20); body.bezierCurveTo(150, -40, 150, -200, 84, -250); body.closePath();
+  fillStroke(body, P.white);
+  ctx.save(); ctx.clip(body);
+  const band = new Path2D(); band.moveTo(-170, -270); band.lineTo(170, -270); band.lineTo(170, -168);
+  band.bezierCurveTo(70, -150, 40, -128, 0, -128); band.bezierCurveTo(-40, -128, -70, -150, -170, -168); band.closePath();
+  ctx.fillStyle = P.black; ctx.fill(band);
+  ctx.fillStyle = P.fur2; ctx.fill(ellPath(0, -60, 62, 58));   // belly tone
+  ctx.restore();
+  ctx.lineWidth = LW; ctx.strokeStyle = P.ink; ctx.stroke(body);
+  // arms (drawn over the body)
+  arm(-112, -196, armL, 112, 58, null);
+  arm(112, -196, armR, 112, 58, pawR);
+  if (prop) prop();
+  // head
+  ctx.save(); ctx.translate(0, -330);
+  const hrx = 138, hry = 124;
+  // ears, the far one a little smaller when turned
+  fillStroke(ellPath(-98 + tx * 0.4, -96, 40 - turn * 6, 38), P.black);
+  fillStroke(ellPath(98 + tx * 0.4, -96, 40 + turn * 6, 38), P.black);
+  fillStroke(headPath(hrx, hry), P.white);
+  // muzzle tone
+  ctx.fillStyle = P.fur2; ctx.fill(ellPath(tx * 1.2, 46, 66, 44));
+  // eye patches + eyes
+  for (const sd of [-1, 1]) {
+    const far = (sd === -1 && turn > 0) || (sd === 1 && turn < 0) ? Math.abs(turn) : 0;
+    const px = sd * 60 + tx * (1 - 0.2 * sd * Math.sign(turn || 1) * 0), py = -6;
+    ctx.save(); ctx.translate(px + tx * 0.2, py); ctx.scale(sd * (1 - 0.28 * far), 1); ctx.rotate(-0.42);
+    fillStroke(patchPath(), P.black, 0);
+    ctx.restore();
+    // the eye sits in the upper inner part of the patch
+    const ex = px + tx * 0.2 + sd * -6 * (1 - far * 0.4) + look[0] * 0, ey = py - 6;
+    ctx.save(); ctx.translate(ex, ey); ctx.scale(1 - 0.28 * far, 1);
+    if (eyes === 'happy') {
+      ctx.lineWidth = 6; ctx.strokeStyle = P.white; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, 6, 13, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+    } else {
+      const R = eyes === 'big' ? 21 : 17, r = eyes === 'big' ? 11 : 11.5;
+      ctx.fillStyle = P.white; ctx.fill(ellPath(0, 0, R, R * 1.06));
+      const lx = look[0] * 5, ly = look[1] * 5 + (eyes === 'up' ? -6 : 0);
+      ctx.fillStyle = P.iris; ctx.fill(ellPath(lx, ly + 1, r, r * 1.08));
+      ctx.fillStyle = '#16121a'; ctx.fill(ellPath(lx, ly + 1, r * 0.55, r * 0.6));
+      ctx.fillStyle = P.white; ctx.fill(ellPath(lx - 4, ly - 4, 4.2, 4.2)); ctx.fill(ellPath(lx + 4, ly + 5, 1.8, 1.8));
+    }
+    ctx.restore();
+    // brows: a short dark stroke above the patch (only when acting)
+    if (brows) {
+      ctx.save(); ctx.translate(px + tx * 0.2, py - 58 - (brows > 0 ? 8 : 0)); ctx.rotate(sd * (brows > 0 ? -0.18 : 0.28));
+      ctx.lineWidth = 7; ctx.strokeStyle = P.black; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(16, 0); ctx.stroke(); ctx.restore();
+    }
+  }
+  if (blush) { ctx.fillStyle = P.blush; ctx.fill(ellPath(-96 + tx, 52, 22, 13)); ctx.fill(ellPath(96 + tx, 52, 22, 13)); }
+  // nose
+  const nx = tx * 1.3, ny = 30;
+  const nose = new Path2D(); nose.moveTo(nx - 22, ny - 8); nose.bezierCurveTo(nx - 22, ny - 22, nx + 22, ny - 22, nx + 22, ny - 8);
+  nose.bezierCurveTo(nx + 22, ny + 6, nx + 6, ny + 14, nx, ny + 14); nose.bezierCurveTo(nx - 6, ny + 14, nx - 22, ny + 6, nx - 22, ny - 8);
+  fillStroke(nose, P.black, 0); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill(ellPath(nx - 7, ny - 10, 6, 3.5));
+  // mouth
+  ctx.lineWidth = 4.5; ctx.strokeStyle = P.ink; ctx.lineCap = 'round';
+  const my = 70;
+  if (mouth === 'smile') {
+    ctx.beginPath(); ctx.moveTo(nx - 46, my - 4); ctx.quadraticCurveTo(nx, my + 12, nx + 48, my - 8); ctx.stroke();
+  } else if (mouth === 'talk' || mouth === 'grin') {
+    const h = mouth === 'talk' ? 26 : 18;
+    const m = new Path2D(); m.moveTo(nx - 34, my - 6); m.quadraticCurveTo(nx, my + 2, nx + 34, my - 8);
+    m.quadraticCurveTo(nx + 20, my + h + 6, nx, my + h + 6); m.quadraticCurveTo(nx - 20, my + h + 6, nx - 34, my - 6);
+    fillStroke(m, '#5a2b33', 4.5);
+    ctx.save(); ctx.clip(m); ctx.fillStyle = '#f08a8a'; ctx.fill(ellPath(nx + 4, my + h + 4, 18, 10)); ctx.restore();
+  } else if (mouth === 'o') {
+    fillStroke(ellPath(nx, my + 6, 13, 16), '#5a2b33', 4.5);
+  } else if (mouth === 'flat') {
+    ctx.beginPath(); ctx.moveTo(nx - 22, my); ctx.lineTo(nx + 20, my - 2); ctx.stroke();
+  }
+  ctx.restore();   // head
+  ctx.restore();
+}
+
+// ---------- props ----------
+function slip(cx, cy, w, h, rot = 0) {   // the tool-call slip: yellow note with a folded corner
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  const x = -w / 2, y = -h / 2, f = h * 0.3;
+  const p = new Path2D(); p.moveTo(x, y); p.lineTo(x + w - f, y); p.lineTo(x + w, y + f); p.lineTo(x + w, y + h); p.lineTo(x, y + h); p.closePath();
+  ctx.fillStyle = 'rgba(60,45,30,0.15)'; ctx.translate(5, 6); ctx.fill(p); ctx.translate(-5, -6);
+  fillStroke(p, P.yellow, 5);
+  const c = new Path2D(); c.moveTo(x + w - f, y); c.lineTo(x + w - f, y + f); c.lineTo(x + w, y + f);
+  fillStroke(c, P.yellow2, 4);
+  ctx.font = `${Math.round(h * 0.26)}px JB`; ctx.fillStyle = P.ink;
+  ctx.fillText('list_dir', x + 14, y + h * 0.48); ctx.fillStyle = '#6b5a2a'; ctx.fillText('call_1', x + 14, y + h * 0.8);
+  ctx.restore();
+}
+function bambooCorner(x, y, s, flip = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * flip, s);
+  ctx.lineCap = 'round';
+  for (const [dx, h, a] of [[0, 420, 0.04], [46, 330, -0.06]]) {
+    ctx.save(); ctx.translate(dx, 0); ctx.rotate(a);
+    ctx.fillStyle = P.bamboo; ctx.strokeStyle = P.bamboo2; ctx.lineWidth = 4;
+    const p = rr(-11, -h, 22, h, 10); ctx.fill(p); ctx.stroke(p);
+    for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-12, -h * k / 4); ctx.lineTo(12, -h * k / 4); ctx.stroke(); }
+    ctx.restore();
+  }
+  for (const [lx, ly, a] of [[14, -300, -0.6], [18, -250, 0.5], [58, -230, -0.8], [-8, -360, 2.6]]) {
+    ctx.save(); ctx.translate(lx, ly); ctx.rotate(a);
+    const l = new Path2D(); l.moveTo(0, 0); l.quadraticCurveTo(40, -16, 88, 0); l.quadraticCurveTo(40, 14, 0, 0);
+    ctx.fillStyle = P.bamboo; ctx.fill(l); ctx.strokeStyle = P.bamboo2; ctx.lineWidth = 3; ctx.stroke(l); ctx.restore();
+  }
+  ctx.restore();
+}
+function paper() {
+  ctx.fillStyle = P.paper; ctx.fillRect(0, 0, W, H);
+  // soft paper grain, seeded
+  let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 9000; i++) { ctx.fillStyle = `rgba(120,95,60,${0.02 + R() * 0.03})`; ctx.fillRect(R() * W, R() * H, 1.5 + R() * 2, 1.5 + R() * 2); }
+}
+function label(s, x, y, size = 30, col = P.ink, align = 'center') { ctx.font = `${size}px ZK`; ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(s, x, y); ctx.textAlign = 'left'; }
+
+// ---------- views ----------
+function drawSheet() {
+  paper();
+  label('熊猫小课 · 角色设定图', 70, 86, 52, P.ink, 'left');
+  ctx.fillStyle = P.bamboo; ctx.fillRect(70, 104, 150, 8);
+  // turnaround
+  panda({ x: 300, y: 690, s: 1.0, mouth: 'smile' }); label('正面', 300, 760, 34);
+  panda({ x: 720, y: 690, s: 1.0, turn: 0.75, mouth: 'smile', look: [0.6, 0] }); label('四分之三侧', 720, 760, 34);
+  // expressions (head-and-shoulders, smaller)
+  const ex = [['说话', { mouth: 'talk' }], ['惊讶', { eyes: 'big', mouth: 'o', brows: 1 }], ['开心', { eyes: 'happy', mouth: 'grin' }], ['思考', { eyes: 'up', look: [0.6, -0.6], mouth: 'flat', brows: -1, turn: 0.3 }]];
+  ex.forEach(([n, o], i) => {
+    const cx = 1130 + (i % 2) * 340, cy = 440 + Math.floor(i / 2) * 362;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 150, cy - 290, 300, 300, 30); ctx.fillStyle = P.paper2; ctx.fill(); ctx.clip();
+    panda({ x: cx, y: cy + 118, s: 0.8, ...o, blush: true }); ctx.restore();
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(42,38,48,0.25)'; ctx.beginPath(); ctx.roundRect(cx - 150, cy - 290, 300, 300, 30); ctx.stroke();
+    label(n, cx, cy + 44, 30);
+  });
+  // poses
+  label('姿势', 1790, 160, 34);
+  panda({ x: 1790, y: 520, s: 0.55, armR: -0.45, pawR: 'point', mouth: 'talk' }); label('指向', 1790, 556, 28);
+  panda({ x: 1790, y: 930, s: 0.55, armL: 0.55, armR: 2.6, mouth: 'smile', prop: () => slip(-8, -150, 150, 100, -0.08) }); label('递单子', 1790, 966, 28);
+  // palette
+  const sw = [['墨黑', P.black], ['奶油纸', P.paper2], ['竹绿', P.bamboo], ['调用单', P.yellow], ['代码屏', P.screen]];
+  sw.forEach(([n, c], i) => { const x = 90 + i * 150; ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x, 880, 110, 80, 16); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = P.ink; ctx.stroke(); label(n, x + 55, 1000, 26); });
+  label('配色', 90, 860, 30, P.ink, 'left');
+}
+
+const CODE = [
+  ['kw', 'while ', 'kw', 'True', 'txt', ':'],
+  ['txt', '    reply = ', 'fn', 'llm', 'txt', '(messages, tools)'],
+  ['txt', '    messages.', 'fn', 'append', 'txt', '(reply)'],
+  ['kw', '    if not ', 'txt', 'reply.tool_calls:'],
+  ['kw', '        return ', 'txt', 'reply.content'],
+  ['kw', '    for ', 'txt', 'call ', 'kw', 'in ', 'txt', 'reply.tool_calls:'],
+  ['txt', '        result = ', 'fn', 'run_tool', 'txt', '(call)'],
+  ['txt', '        messages.', 'fn', 'append', 'txt', '(result)'],
+];
+function drawFrame() {
+  paper();
+  // floor
+  ctx.fillStyle = P.paper2; ctx.fillRect(0, 900, W, 180);
+  ctx.strokeStyle = 'rgba(42,38,48,0.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 900); ctx.lineTo(W, 900); ctx.stroke();
+  bambooCorner(70, 900, 1.0); bambooCorner(1880, 900, 0.8, -1);
+  // series tag
+  ctx.fillStyle = P.bamboo; ctx.beginPath(); ctx.roundRect(60, 40, 250, 58, 29); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = P.ink; ctx.stroke();
+  label('熊猫小课 01', 185, 82, 34, P.white);
+  // code screen on a stand
+  const sx = 820, sy = 150, sw = 980, sh = 600;
+  ctx.fillStyle = '#6b5a48'; ctx.fillRect(sx + sw / 2 - 14, sy + sh, 28, 150);
+  fillStroke(rr(sx + sw / 2 - 120, 880, 240, 26, 12), '#6b5a48', 4);
+  ctx.fillStyle = 'rgba(60,45,30,0.18)'; ctx.fill(rr(sx + 12, sy + 16, sw, sh, 34));
+  fillStroke(rr(sx, sy, sw, sh, 34), P.screen, 7);
+  fillStroke(rr(sx, sy, sw, 64, [34, 34, 0, 0]), P.screen2, 0);
+  [P.red, P.yellow, P.bamboo].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(sx + 44 + i * 34, sy + 32, 10, 0, TAU); ctx.fill(); });
+  ctx.font = '26px JB'; ctx.fillStyle = P.code.dim; ctx.fillText('agent.py', sx + 160, sy + 41);
+  // code lines; line 4-5 highlighted (the exit), the rest typed out
+  ctx.font = '34px JB';
+  CODE.forEach((toks, i) => {
+    const y = sy + 130 + i * 56;
+    if (i === 5 || i === 6 || i === 7) { ctx.fillStyle = 'rgba(255,207,63,0.13)'; ctx.fillRect(sx + 14, y - 38, sw - 28, 54); ctx.fillStyle = P.yellow; ctx.fillRect(sx + 14, y - 38, 7, 54); }
+    ctx.fillStyle = P.code.dim; ctx.fillText(String(i + 1).padStart(2, ' '), sx + 34, y);
+    let x = sx + 110;
+    for (let k = 0; k < toks.length; k += 2) { ctx.fillStyle = P.code[toks[k]]; ctx.fillText(toks[k + 1], x, y); x += ctx.measureText(toks[k + 1]).width; }
+  });
+  // typing caret at the end of the last line
+  ctx.fillStyle = P.yellow; ctx.fillRect(sx + 110 + ctx.measureText('        messages.append(result)').width + 6, sy + 130 + 7 * 56 - 30, 16, 36);
+  // the slip flies from the code (run_tool line) to the panda's paw: dashed arc + speed lines
+  ctx.save(); ctx.setLineDash([14, 14]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(42,38,48,0.45)';
+  ctx.beginPath(); ctx.moveTo(sx + 40, sy + 470); ctx.bezierCurveTo(sx - 60, sy + 300, sx - 180, sy + 220, 650, 330); ctx.stroke(); ctx.restore();
+  slip(sx - 120, sy + 250, 190, 124, -0.22);
+  // the panda points at the screen, talking
+  panda({ x: 430, y: 900, s: 1.12, turn: 0.45, look: [1, -0.2], mouth: 'talk', brows: 1, armR: -0.55, pawR: 'point', armL: 1.95 });
+  // speech tag
+  fillStroke(rr(170, 150, 420, 100, 30), P.white, 5);
+  const tail = new Path2D(); tail.moveTo(380, 248); tail.lineTo(420, 300); tail.lineTo(440, 248); fillStroke(tail, P.white, 0);
+  ctx.lineWidth = 5; ctx.strokeStyle = P.ink; ctx.beginPath(); ctx.moveTo(380, 250); ctx.lineTo(420, 300); ctx.lineTo(440, 250); ctx.stroke();
+  label('调用单交给你的代码！', 380, 214, 38);
+  // subtitle bar
+  ctx.fillStyle = 'rgba(42,38,48,0.86)'; ctx.beginPath(); ctx.roundRect(W / 2 - 430, 966, 860, 76, 38); ctx.fill();
+  label('模型只写调用单，真正执行的是你的代码', W / 2, 1017, 40, P.white);
+}
+
+window.DUR = 1;
+window.render = () => { VIEW === 'frame' ? drawFrame() : drawSheet(); };
+(async () => {
+  await Promise.all([document.fonts.load('40px ZK', '熊猫'), document.fonts.load('30px JB', 'a')]);
+  window.render(0); window.READY = true;
+})();
+</script></body></html>

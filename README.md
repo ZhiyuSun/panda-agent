@@ -15,6 +15,7 @@
 | S1-02 | 模型是怎么「调用」工具的？ | 1:37 | [episodes/s1-02-function-calling](episodes/s1-02-function-calling) |
 | S1-03 | 工具说明书怎么写 | 1:24 | [episodes/s1-03-tool-descriptions](episodes/s1-03-tool-descriptions) |
 | S1-04 | 模型输出不合格怎么办 | 1:24 | [episodes/s1-04-validate-and-repair](episodes/s1-04-validate-and-repair) |
+| S1-05 | 工具出错了怎么办 | 1:24 | [episodes/s1-05-tool-errors](episodes/s1-05-tool-errors) |
 
 ## 仓库结构
 

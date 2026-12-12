@@ -336,8 +336,8 @@ const camAt = t => { const K = CAMK(); let x = K[0][1];
 function parcel(x, y, s, state, rows) {   // the model's output, a JSON card; state: 'ink' | 'red' | 'green'
   const col = state === 'red' ? P.red : state === 'green' ? '#3f8f4e' : P.ink;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  shadowRect(-150, -95, 300, 190, 8); fs(RR(-150, -95, 300, 190, 8), P.fill, 5, col);
-  (rows || ['{ "shots": [', '  {"sec": 8},', '  {"sec": -5},', '  {"sec": 7} ] }']).forEach((r, i) => txt(r, -128, -48 + i * 40, 26, { f: 'JB', w: 500, col: r.includes('-5') && state === 'red' ? P.red : P.ink }));
+  shadowRect(-165, -95, 330, 190, 8); fs(RR(-165, -95, 330, 190, 8), P.fill, 5, col);
+  (rows || ['{', '  "name": "小明",', '  "age": -3', '}']).forEach((r, i) => txt(r, -140, -48 + i * 40, 28, { f: FJ, w: 500, col: r.includes('-3') && state === 'red' ? P.red : P.ink }));
   if (state === 'green') { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(100, -100); ctx.lineTo(125, -75); ctx.lineTo(170, -130); ctx.stroke(); ctx.restore(); }
   ctx.restore();
 }
@@ -385,8 +385,8 @@ function sceneWorld(t) {
     gate(2000, 1, '语法', L1, t); gate(2400, 2, '结构', L2, t); gate(2800, 3, '业务', L3, t);
     withPop(t, C.syn - 0.1, 2000, 330, () => label('合法的 JSON？', 2000, 330, 30, P.soft, 'center'));
     withPop(t, C.has - 0.1, 2400, 330, () => label('字段有没有 · 类型对不对', 2400, 330, 30, P.soft, 'center'));
-    if (t > C.biz - 0.2 && t < G[6] - 0.2) withPop(t, C.biz - 0.2, 2800, 210, () => { paperCard(2590, 120, 420, 180, 0.02); txt('8 + (-5) + 7', 210, 80, 40, { f: 'JB', w: 500, align: 'center' });
-      txt('= 10', 210, 140, 44, { f: 'JB', w: 500, align: 'center', col: t > C.sum20 ? P.red : P.ink }); if (t > C.sum20) txt('≠ 20', 330, 140, 44, { f: 'JB', w: 500, col: P.red }); endCard(); });
+    if (t > C.biz - 0.2 && t < G[6] - 0.2) withPop(t, C.biz - 0.2, 2800, 210, () => { paperCard(2590, 120, 420, 180, 0.02); txt('age = -3', 210, 80, 44, { f: 'JB', w: 500, align: 'center' });
+      txt('年龄是正数？', 210, 144, 40, { align: 'center', col: t > C.sum20 ? P.red : P.ink }); if (t > C.sum20) txt('✗', 390, 144, 48, { w: 900, col: P.red }); endCard(); });
   }
   // ---- C: don't toss it — send the error back ----
   if (cam > 2600 && cam < 5600) { ctx.save(); ctx.translate(300, 0);
@@ -398,8 +398,8 @@ function sceneWorld(t) {
     // the error note: written, then posted to the model
     const fly = eio(prog(t, C.send, .8));
     if (t > C.say - 0.3 && fly < 1) withPop(t, C.say - 0.3, 4100, 620, () => slipNote(lerp(4120, 4520, fly), lerp(760, 420, fly) - Math.sin(fly * Math.PI) * 120, 470, 120, -0.04 + fly * 0.2,
-      [['错误说明', 28, { f: 'ZK', w: 400 }], ['第二段时长写成了负数', 32, { col: P.red }]]));
-    if (t < C.fix + 0.3) withPop(t, C.fix - 0.2, 4900, 640, () => parcel(4900, 650, 0.85, 'green', ['{ "shots": [', '  {"sec": 8},', '  {"sec": 5},', '  {"sec": 7} ] }']));
+      [['错误说明', 28, { f: 'ZK', w: 400 }], ['年龄写成了负数', 36, { col: P.red }]]));
+    if (t < C.fix + 0.3) withPop(t, C.fix - 0.2, 4900, 640, () => parcel(4900, 650, 0.85, 'green', ['{', '  "name": "小明",', '  "age": 25', '}']));
     withPop(t, C.cheap - 0.1, 4300, 790, () => { txt('从头重写', 3990, 800, 28, { f: 'ZK', w: 400 }); ctx.fillStyle = P.lgrey; ctx.fillRect(4130, 778, 520, 26);
       txt('改一处', 3990, 846, 28, { f: 'ZK', w: 400, col: P.red }); ctx.fillStyle = P.red; ctx.fillRect(4130, 824, 120 * eo(prog(t, C.cheap, .4)), 26); });
   ctx.restore(); }
@@ -408,7 +408,7 @@ function sceneWorld(t) {
     withPop(t, C.cap - 0.2, 5000, 300, () => { txt('修复次数', 5000, 290, 40, { w: 900, align: 'center' });
       [0, 1].forEach(i => { const on = t > C.two - 0.3 + i * 0.4; fs(RR(4880 + i * 130, 320, 110, 110, 14), on ? P.red : P.fill, 4.5, P.red); txt(String(i + 1), 4935 + i * 130, 395, 56, { f: 'JB', w: 500, align: 'center', col: on ? P.fill : P.red }); });
       label('最多 2 次', 5000, 480, 34, P.red, 'center'); });
-    if (t > C.fail - 0.3) withPop(t, C.fail - 0.3, 5350, 650, () => { fs(RR(5080, 590, 560, 120, 10), P.code.bg, 3); txt('✗ 失败：shots[1].sec 必须 > 0', 5110, 662, 30, { f: FJ, w: 500, col: '#ff8f6b' }); });
+    if (t > C.fail - 0.3) withPop(t, C.fail - 0.3, 5350, 650, () => { fs(RR(5080, 590, 560, 120, 10), P.code.bg, 3); txt('✗ 失败：age 必须是正数', 5110, 662, 32, { f: FJ, w: 500, col: '#ff8f6b' }); });
     arrow([[5650, 650], [5700, 650], [5750, 650], [5800, 650]], eo(prog(t, C.caller - 0.3, .3)), P.red, 6);
     withPop(t, C.caller, 5930, 650, () => { paperCard(5820, 580, 220, 140, 0.03); txt('调用方', 110, 82, 38, { align: 'center' }); endCard(); });
   ctx.restore(); }

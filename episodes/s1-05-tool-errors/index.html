@@ -381,23 +381,24 @@ function sceneFeed(t) {
   const G = C.g;
   shadowRect(560, 130, 1240, 742, 8); fs(RR(560, 130, 1240, 742, 8), 'rgba(253,252,248,0.6)', 3);
   tape(620, 132, 90, -0.2); tape(1740, 132, 90, 0.2); txt('messages', 590, 176, 26, { f: 'JB', w: 500, col: P.grey });
-  const row = (i, t0, draw, red) => { const k = eo(prog(t, t0, .4)); if (k <= 0) return; const x = 590, y = 200 + i * 172, w = 1180, h = 150;
+  const row = (i, t0, draw, red) => { const k = eo(prog(t, t0, .4)); if (k <= 0) return; const x = 590, y = 190 + i * 166, w = 1180, h = 146;
     ctx.save(); ctx.globalAlpha *= k; ctx.translate(60 * (1 - k), 0); shadowRect(x, y, w, h, 10); fs(RR(x, y, w, h, 10), P.fill, red ? 4 : 3, red ? P.red : P.ink); draw(x, y, w); ctx.restore(); };
-  row(0, G[4] - 0.1, (x, y) => { roleTag('assistant', x + 24, y + 22, true); txt('调用单', x + 200, y + 50, 30, { f: 'ZK', w: 400, col: P.red });
-    const s = 'read_file("main.py")', n = Math.floor(clamp((t - C.readm + 0.2) / 0.6) * s.length); txt(s.slice(0, Math.max(n, t > C.readm + 0.5 ? s.length : n)), x + 24, y + 116, 34, { f: 'JB', w: 500 }); });
-  row(1, C.notex - 0.2, (x, y) => { roleTag('tool', x + 24, y + 22, false); txt('不是异常，是一条结果', x + 130, y + 50, 28, { f: 'ZK', w: 400, col: P.red }); if (t > C.asres) { ctx.fillStyle = P.red; ctx.fillRect(x + 130, y + 60, 270 * eo(prog(t, C.asres, .4)), 4); }
-    if (t > C.tell - 0.2) txt('错误：找不到 main.py', x + 24, y + 104, 34, { col: P.red });
-    if (t > C.have - 0.2) txt('当前目录有：agent.py、utils.py', x + 440, y + 104, 32, { f: FJ, w: 500 }); }, true);
-  row(2, C.reada - 0.4, (x, y) => { roleTag('assistant', x + 24, y + 22, true); txt('下一轮，自己改了', x + 200, y + 50, 28, { f: 'ZK', w: 400, col: P.red });
-    txt('read_file("agent.py")', x + 24, y + 116, 34, { f: 'JB', w: 500 }); if (t > C.reada + 0.6) txt('✓', x + 1120, y + 110, 64, { w: 900, col: '#3f8f4e', align: 'right' }); });
-  host(t, { armR: poseAt([[0, POSE.hang], [G[4] - 0.3, POSE.raise], [C.readm - 0.3, POSE.point], [C.reada + 0.4, POSE.raise], [C.reada + 1.4, POSE.point]], t),
+  row(0, Math.min(G[4] - 0.1, C.user - 0.3), (x, y) => { roleTag('user', x + 24, y + 22, false); txt('帮我总结一下这个项目的入口代码', x + 24, y + 110, 36); });
+  row(1, C.readm - 0.3, (x, y) => { roleTag('assistant', x + 24, y + 22, true); txt('调用单', x + 200, y + 50, 30, { f: 'ZK', w: 400, col: P.red });
+    const s = 'read_file("main.py")', n = Math.floor(clamp((t - C.readm + 0.2) / 0.6) * s.length); txt(s.slice(0, Math.max(n, t > C.readm + 0.5 ? s.length : n)), x + 24, y + 112, 34, { f: 'JB', w: 500 }); txt('（猜入口是 main.py）', x + 1150, y + 50, 26, { f: 'ZK', w: 400, col: P.soft, align: 'right' }); });
+  row(2, C.notex - 0.2, (x, y) => { roleTag('tool', x + 24, y + 22, false); txt('不是异常，是一条结果', x + 130, y + 50, 28, { f: 'ZK', w: 400, col: P.red }); if (t > C.asres) { ctx.fillStyle = P.red; ctx.fillRect(x + 130, y + 60, 270 * eo(prog(t, C.asres, .4)), 4); }
+    if (t > C.tell - 0.2) txt('错误：找不到 main.py', x + 24, y + 108, 34, { col: P.red });
+    if (t > C.have - 0.2) txt('当前目录有：agent.py、utils.py', x + 440, y + 108, 32, { f: FJ, w: 500 }); }, true);
+  row(3, C.reada - 0.4, (x, y) => { roleTag('assistant', x + 24, y + 22, true); txt('下一轮，自己改了', x + 200, y + 50, 28, { f: 'ZK', w: 400, col: P.red });
+    txt('read_file("agent.py")', x + 24, y + 112, 34, { f: 'JB', w: 500 }); if (t > C.reada + 0.6) txt('✓', x + 1120, y + 106, 64, { w: 900, col: '#3f8f4e', align: 'right' }); });
+  host(t, { armR: poseAt([[0, POSE.hang], [G[4] - 0.3, POSE.raise], [C.user - 0.3, POSE.point], [C.reada + 0.4, POSE.raise], [C.reada + 1.4, POSE.point]], t),
     armL: poseAt([[0, POSE.hang], [G[4] - 0.3, POSE.hip], [C.readm - 0.3, POSE.hang]], t), eyes: t > C.reada + 0.6 && !speaking(t) ? 'happy' : 'open' });
 }
 
 // ---------- 5·4 write the error for the model ----------
 function sceneMsg(t) {
   const G = C.g;
-  withPop(t, C.forM - 0.2, 1300, 400, () => toolCard(780, 230, 1040, [
+  withPop(t, C.g[8] - 0.1, 1300, 400, () => toolCard(780, 230, 1040, [
     ['', '错误：找不到 main.py', { x: 60, size: 38, col: P.red, a: eo(prog(t, C.where - 0.2, .3)) }],
     ['', '当前目录有：agent.py、utils.py', { x: 60, size: 34, f: FJ, w: 500, a: eo(prog(t, C.opts - 0.2, .3)) }],
     ['', '可以先用 list_dir 查看目录', { x: 60, size: 34, f: FJ, w: 500, a: eo(prog(t, C.next_ - 0.2, .3)) }],

@@ -18,7 +18,7 @@ def at(i, phrase, frac=0.0):
 C = dict(
     nf=at(1, '文件可能不存在'), to=at(1, '命令可能超时'), net=at(1, '网络可能断掉'),
     exc=at(2, '抛个异常'), halt=at(2, '整个程序停下来'), small=at(3, '一个小错误'), lost=at(3, '前功尽弃'),
-    asres=at(4, '当成工具的结果'), back=at(4, '交回给模型'), readm=at(5, '要读 main.py'), notex=at(5, '文件不存在'),
+    asres=at(4, '当成工具的结果'), back=at(4, '交回给模型'), user=at(5, '总结项目的入口代码'), readm=at(5, '猜是 main.py'), notex=at(5, '文件不存在'),
     tell=at(6, '找不到这个文件'), have=at(6, '当前目录里有'), self_=at(7, '下一轮自己'), reada=at(7, '改成去读'),
     forM=at(8, '写给模型看'), where=at(8, '错在哪'), opts=at(8, '有哪些可选项'), next_=at(8, '下一步可以怎么做'), oops=at(9, '「出错了」'), guess=at(9, '瞎猜'),
     notall=at(10, '不是所有错误'), key=at(11, '密钥失效'), bal=at(11, '余额不足'), useless=at(11, '再怎么重试也没用'), stop=at(11, '直接停下来'),

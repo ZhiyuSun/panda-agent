@@ -57,7 +57,7 @@ def thump(v=1.0):
     d = .25; x = np.sin(2 * np.pi * 70 * t_(d)) * np.exp(-t_(d) * 22) + .4 * bp(noise(d), 200, 1200) * np.exp(-t_(d) * 40)
     return norm(x) * v
 pops = [.2, C['nf'] - .2, C['to'] - .2, C['net'] - .2, G[2] - .1, C['exc'] - .2, C['lost'] + .3,
-        G[4] - .1, C['notex'] - .2, C['tell'] - .2, C['have'] - .2, C['reada'] - .4, C['forM'] - .2, C['where'], C['opts'], C['next_'], C['oops'] - .3, C['guess'] - .3, C['guess'] - .1,
+        G[4] - .1, C['user'] - .3, C['readm'] - .3, C['notex'] - .2, C['tell'] - .2, C['have'] - .2, C['reada'] - .4, C['forM'] - .2, C['where'], C['opts'], C['next_'], C['oops'] - .3, C['guess'] - .3, C['guess'] - .1,
         G[10], G[10] + .4, C['key'] - .2, C['bug'] - .2, C['useless'] - .1, C['wrap'], G[13], G[15], C['burst'] - .4, C['told'] - .3, C['fixable'] - .2, C['human'] - .2, C['human'] + 1.2]
 for i, p in enumerate(pops): add(fx, pop(.8), p, .28, (-.3, .3)[i % 2])
 for t in (C['nf'] + .5, C['to'] + .5, C['net'] + .5, C['halt'] - .1): add(fx, thump(), t + .12, .38, 0)

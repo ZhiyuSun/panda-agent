@@ -22,6 +22,7 @@ cd $EP && MINIMAX_API_KEY=... python3 tts_take.py   # → take.mp3 + take_subs.j
 - **整条一次合成**，比逐句合成语气连贯得多。
 - 句间停顿 `<#0.15#>`，章节间停顿 `<#0.35#>`。
 - 开启 `subtitle_enable` 后接口会返回每句的时间戳。注意它按「。」切分，段数可能和句数不一致，所以按文字去匹配，不要按序号一一对应。
+- 多音字读错时，在 `narration.py` 里加 `PRON = ["少而清楚/(shao3)(er2)(qing1)(chu3)"]`，会作为 MiniMax 的 `pronunciation_dict` 传过去。写词组而不是单字，避免把别处的同一个字也改掉。
 - API Key 只放环境变量，**不要提交进仓库**。
 
 ## 3. 时间点：`build_data.py`

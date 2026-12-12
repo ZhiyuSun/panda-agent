@@ -21,6 +21,7 @@ docs/
   PANDA.md      熊猫形象设定（个人 IP）：比例、配色、动作库、道具
   PIPELINE.md   制作流程：脚本 → 配音 → 时间点 → 页面 → 渲染 → 混音 → 合成
   DECISIONS.md  风格是怎么定下来的：试过什么、为什么放弃
+  ROADMAP.md    20 期规划
 episodes/
   01-agent-loop/  第一期全部源文件和成片
 assets/          设定参考图

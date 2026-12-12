@@ -1,0 +1,6 @@
+.mmkey
+.env
+*.wav
+stills/
+episodes/*/out/video*.mp4
+__pycache__/

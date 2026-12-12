@@ -1,0 +1,34 @@
+# 熊猫小课 · panda-agent
+
+用一只 Q 版熊猫，把 AI Agent 开发里的核心概念讲清楚的科普短视频系列。
+
+- **给自己**：做一期视频，就把一个概念真正吃透。
+- **给别人**：帮正在学 AI Agent 开发的同学少走弯路。
+
+整个系列的画面全部用代码绘制（Canvas 2D），配音用 MiniMax，配乐和音效用代码合成。
+
+## 已完成
+
+| 期 | 主题 | 时长 | 目录 |
+|---|---|---|---|
+| 01 | Agent 其实是一个 while 循环 | 1:56 | [episodes/01-agent-loop](episodes/01-agent-loop) |
+
+## 仓库结构
+
+```
+docs/
+  STYLE.md      画面风格：配色、版式、固定舞台、字幕、章节
+  PANDA.md      熊猫形象设定（个人 IP）：比例、配色、动作库、道具
+  PIPELINE.md   制作流程：脚本 → 配音 → 时间点 → 页面 → 渲染 → 混音 → 合成
+  DECISIONS.md  风格是怎么定下来的：试过什么、为什么放弃
+episodes/
+  01-agent-loop/  第一期全部源文件和成片
+assets/          设定参考图
+```
+
+## 新的一期从哪开始
+
+1. 读 `docs/PIPELINE.md`，复制 `episodes/01-agent-loop` 作为模板。
+2. 改 `narration.py`（脚本），跑 `tts_take.py` 出整条配音。
+3. 改 `build_data.py` 里的时间点，改 `index.html` 里的场景。
+4. 渲染、混音、合成。

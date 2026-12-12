@@ -1,4 +1,4 @@
-"""Score + foley + narration → mix.wav (48 kHz stereo). Run from the lemo-opuscar root: python mix.py <episode dir>."""
+"""Score + foley + narration for the 1-minute sample → mix.wav (48 kHz stereo). Run from the library root."""
 import sys, json, subprocess
 sys.path.insert(0, '.')
 import numpy as np, soundfile as sf

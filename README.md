@@ -11,11 +11,15 @@
 
 | 节 | 主题 | 时长 | 目录 |
 |---|---|---|---|
-| S1-01 | Agent 其实是一个 while 循环 | 1:56 | [episodes/01-agent-loop](episodes/01-agent-loop) |
+| S1-01 | Agent 其实是一个 while 循环 | 1:54 | [episodes/01-agent-loop](episodes/01-agent-loop) |
 | S1-02 | 模型是怎么「调用」工具的？ | 1:37 | [episodes/s1-02-function-calling](episodes/s1-02-function-calling) |
 | S1-03 | 工具说明书怎么写 | 1:24 | [episodes/s1-03-tool-descriptions](episodes/s1-03-tool-descriptions) |
 | S1-04 | 模型输出不合格怎么办 | 1:24 | [episodes/s1-04-validate-and-repair](episodes/s1-04-validate-and-repair) |
 | S1-05 | 工具出错了怎么办 | 1:27 | [episodes/s1-05-tool-errors](episodes/s1-05-tool-errors) |
+
+## 第一季合辑
+
+见 [season1/](season1)：季开场 + 5 节 + 季结尾，约 8 分 35 秒，附 B 站分段章节。
 
 ## 仓库结构
 

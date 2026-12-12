@@ -1,0 +1,42 @@
+[
+ {
+  "text": "大家好，这里是熊猫小课。",
+  "pronounce_text": "大家好，这里是熊猫小课。",
+  "time_begin": 0,
+  "time_end": 2523.8548752834467,
+  "text_begin": 0,
+  "text_end": 12,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 12
+ },
+ {
+  "text": "这一季，我们把 Agent 拆开，看看里面到底有哪些零件。",
+  "pronounce_text": "这一季，我们把Agent拆开，看看里面到底有哪些零件。",
+  "time_begin": 2773.8548752834467,
+  "time_end": 6934.716553287983,
+  "text_begin": 20,
+  "text_end": 49,
+  "pronounce_text_begin": 12,
+  "pronounce_text_end": 39
+ },
+ {
+  "text": "一共五节：循环本身、工具调用、工具说明书、输出校验，还有出错处理。",
+  "pronounce_text": "一共五节：循环本身、工具调用、工具说明书、输出校验，还有出错处理。",
+  "time_begin": 7184.716553287983,
+  "time_end": 13830.113378684808,
+  "text_begin": 57,
+  "text_end": 90,
+  "pronounce_text_begin": 39,
+  "pronounce_text_end": 72
+ },
+ {
+  "text": "看完这一季，你就能自己写出一个最小的 Agent。",
+  "pronounce_text": "看完这一季，你就能自己写出一个最小的Agent。",
+  "time_begin": 14125.510204081633,
+  "time_end": 17880.02267573696,
+  "text_begin": 98,
+  "text_end": 123,
+  "pronounce_text_begin": 72,
+  "pronounce_text_end": 96
+ }
+]

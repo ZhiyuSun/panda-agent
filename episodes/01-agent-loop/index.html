@@ -145,10 +145,12 @@ function hardhat(cx, cy) {   // a white hard hat with a red band
   fs(RR(cx - 10, cy - 196, 20, 60, 8), P.fill, 3.5);
 }
 function panda(o) {
-  const { x, y, s = 1, armR = 'hang', armL = 'hang', wig = 0, bob = 0, tilt = 0, hat = false, held = null } = o;
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s * (1 - bob * 0.012));
-  fs(E(0, 4, 120, 14), 'rgba(80,70,55,0.13)', 0);
-  fs(E(-44, -8, 38, 18), P.ink, 0); fs(E(44, -8, 38, 18), P.ink, 0);
+  const { x, y, s = 1, armR = 'hang', armL = 'hang', wig = 0, bob = 0, tilt = 0, hat = false, held = null, sq = 0, step = 0, lift = 0 } = o;
+  ctx.save(); ctx.translate(x, y); fs(E(0, 4, 120 * s * (1 - lift / 200), 14 * s), 'rgba(80,70,55,0.13)', 0);
+  ctx.translate(0, -lift); ctx.scale(s * (1 + sq), s * (1 - bob * 0.012) * (1 - sq));
+  const fl = step ? Math.max(0, Math.sin(step)) * 16 : 0, fr = step ? Math.max(0, -Math.sin(step)) * 16 : 0;
+  if (step) ctx.translate(0, -Math.abs(Math.sin(step)) * 8);
+  fs(E(-44, -8 - fl, 38, 18), P.ink, 0); fs(E(44, -8 - fr, 38, 18), P.ink, 0);
   const b = new Path2D(); b.moveTo(-70, -205); b.bezierCurveTo(-122, -120, -104, -8, -40, -6); b.lineTo(40, -6); b.bezierCurveTo(104, -8, 122, -120, 70, -205); b.closePath(); fs(b, P.fill);
   ctx.save(); ctx.translate(0, -318 + 150); ctx.rotate(tilt); ctx.translate(0, 318 - 150);
   fs(E(-108, -428, 44, 42), P.ink, 0); fs(E(108, -428, 44, 42), P.ink, 0);
@@ -163,8 +165,8 @@ function panda(o) {
   ctx.restore();
 }
 function pandaArms(o) {   // the arms alone, in the panda's own frame (to draw them over a desk)
-  const { x, y, s = 1, armR = 'hang', armL = 'hang', wig = 0, held = null, bob = 0 } = o;
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s * (1 - bob * 0.012));
+  const { x, y, s = 1, armR = 'hang', armL = 'hang', wig = 0, held = null, bob = 0, sq = 0, step = 0, lift = 0 } = o;
+  ctx.save(); ctx.translate(x, y - lift); ctx.scale(s * (1 + sq), s * (1 - bob * 0.012) * (1 - sq)); if (step) ctx.translate(0, -Math.abs(Math.sin(step)) * 8);
   const paw = arms(armR, armL); if (held) held(paw[0], paw[1]);
   ctx.restore();
 }
@@ -224,14 +226,11 @@ function roundAt(t) {   // [label, time of the last change]
 }
 function chrome(t) {
   const [ch] = chapterAt(t), a = eo(prog(t, ch[0], .4));
-  ctx.save(); ctx.globalAlpha = 0.35 + 0.65 * a;
-  txt(ch[1], 56, 76, 46, { f: 'JB', w: 500, col: P.red });
-  txt(ch[2], 124, 72, 30, { w: 700 });
-  ctx.restore();
-  txt('熊猫小课 · 第 1 期', W - 330, 112, 22, { w: 500, col: P.grey });
-  const [lab, tc] = roundAt(t), flash = 1 - prog(t, tc, .7), hot = flash > 0.05 || lab === '20/20';
-  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 330, 56, 9 + 4 * flash, 0, TAU); ctx.fill();
-  txt(`round ${lab}`, W - 310, 66, 28 + 4 * flash, { f: 'JB', w: 500, col: hot ? P.red : '#2f2c28' });
+  txt('01', 56, 76, 46, { f: 'JB', w: 500, col: P.red });
+  ctx.save(); ctx.globalAlpha = 0.35 + 0.65 * a; txt(ch[2], 124, 72, 30, { w: 700 }); ctx.restore();
+  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 300, 56, 9, 0, TAU); ctx.fill();
+  txt('S1 · 第 1 节', W - 280, 66, 30, { w: 700, col: '#2f2c28' });
+  txt('熊猫小课 · 第一季', W - 300, 108, 22, { w: 500, col: P.grey });
 }
 function subtitle(t) {
   // progress line
@@ -663,12 +662,12 @@ function pointer(ax, ay, ang) {   // a bamboo pointer held in the paw
 }
 function sceneOutro(t) {
   const talk = speaking(t), smug = t < C.nxt - 0.2;
-  const armR = poseAt([[0, POSE.hang], [C.sowhat + 0.1, POSE.raise], [C.nxt - 0.3, POSE.hang], [C.nxt + 0.2, POSE.wave], [C.end - 1.5, POSE.hang]], t)
-    + (t > C.nxt + 0.2 && t < C.end - 1.5 ? 0.32 * Math.sin((t - C.nxt) * 12) : 0) + (smug && t > C.findloop - 0.3 && t < C.findloop + 0.9 ? 0.5 * Math.sin((t - C.findloop + 0.3) * 7.8) : 0);
+  const armR = poseAt([[0, POSE.hang], [C.sowhat + 0.1, POSE.raise], [C.nxt - 0.3, POSE.raise]], t)
+    + (smug && t > C.findloop - 0.3 && t < C.findloop + 0.9 ? 0.5 * Math.sin((t - C.findloop + 0.3) * 7.8) : 0);
   setPanda({ bob: Math.sin(t * 3.2), tilt: smug ? -0.05 : 0.025 * Math.sin(t * 1.3),
     eyes: blink(t) ? 'closed' : (smug && !talk ? 'flat' : (t > C.nxt ? 'happy' : 'open')), brows: smug ? 1 : 0,
-    mouth: talk ? 'talk' : (smug ? 'smirk' : 'grin'), amt: amtAt(t), armR,
-    held: smug && t > C.sowhat + 0.2 ? (ax, ay) => pointer(ax - 8, ay - 4, -0.9) : null });
+    mouth: talk ? 'talk' : (smug ? 'smirk' : 'grin'), amt: amtAt(t), armR, armL: poseAt([[0, POSE.hang], [C.nxt - 0.3, POSE.hip]], t),
+    held: smug && t > C.sowhat + 0.2 ? (ax, ay) => pointer(ax - 8, ay - 4, -0.9) : (t > C.nxt - 0.3 ? (ax, ay) => placard(ax - 6, ay + 6, '下一节', 0.05 * Math.sin(t * 6)) : null) });
   // right: find the loop — the opening's while True, circled again
   const outA = 1 - prog(t, C.nxt - 0.3, .3);
   if (outA > 0 && t > C.sowhat) {
@@ -680,10 +679,10 @@ function sceneOutro(t) {
   }
   // next time
   if (t > C.nxt - 0.1) {
-    withPop(t, C.nxt, 980, 300, () => { fs(RR(880, 268, 200, 60, 30), P.red, 0); txt('下期预告', 980, 310, 32, { align: 'center', col: P.fill }); });
+    withPop(t, C.nxt, 980, 300, () => { fs(RR(880, 268, 200, 60, 30), P.red, 0); txt('下一节', 980, 310, 32, { align: 'center', col: P.fill }); });
     withPop(t, C.nxt + 0.3, 1150, 440, () => txt('模型到底怎么', 880, 460, 84, { w: 900 }));
     withPop(t, C.nxt + 0.5, 1100, 570, () => txt('调用工具？', 880, 580, 84, { w: 900 }));
-    withPop(t, C.nexttool, 1050, 660, () => txt('Function Calling', 884, 670, 36, { f: 'JB', w: 500, col: P.grey }));
+    
   }
 }
 
@@ -710,7 +709,7 @@ function blendP(a, b, k) {
   if (!a) return b; if (!b) return a;
   const o = { ...(k < 0.5 ? a : b) };
   for (const f of ['armR', 'armL']) o[f] = lerp(angOf(a[f]), angOf(b[f]), eio(k));
-  o.tilt = lerp(a.tilt || 0, b.tilt || 0, k);
+  o.tilt = lerp(a.tilt || 0, b.tilt || 0, k); o.dx = lerp(a.dx || 0, b.dx || 0, eio(k));
   return o;
 }
 const CHAPTERS = () => [[0, '01', 'Agent Loop', '循环'], [C.slide1 + 0.2, '02', '像一个 worker', 'worker'], [C.push + 0.3, '03', '四步', '四步'],
@@ -746,7 +745,14 @@ window.render = function (t) {
   } else pb = runScene(fn, t, () => {});
   const po = blendP(pa, pb, k);
   if (po) {
-    const o = { ...po, ...HOME }, armsFront = FRONTS.length > 0 && po.armsFront;
+    const amt = amtAt(t), talk = speaking(t);
+    const hk = i > 0 ? (t - t0 + 0.1) / 0.5 : 9, lift = hk > 0 && hk < 1 ? 46 * Math.sin(Math.PI * hk) : 0;
+    const land = hk >= 1 && hk < 1.9 ? 0.07 * Math.exp(-(hk - 1) * 5) * Math.cos((hk - 1) * 12) : (hk > 0 && hk < 1 ? -0.04 * Math.sin(Math.PI * hk) : 0);
+    const sway = Math.sin(t * 0.9), gR = talk ? amt * 0.24 * Math.sin(t * 6.3) : 0, gL = talk ? amt * 0.16 * Math.sin(t * 5.1 + 1.3) : 0;
+    const keepL = po.held || angOf(po.armL) === POSE.cheeks || angOf(po.armL) === POSE.cross || angOf(po.armL) === POSE.type;
+    const keepR = po.held || angOf(po.armR) === POSE.type;
+    const o = { ...po, ...HOME, x: HOME.x + (po.dx || 0) + 7 * sway, lift, sq: land, tilt: (po.tilt || 0) + 0.018 * sway + (talk ? amt * 0.03 * Math.sin(t * 4.2) : 0),
+      armR: angOf(po.armR) + (keepR ? 0 : gR), armL: angOf(po.armL) + (keepL ? 0 : gL) }, armsFront = FRONTS.length > 0 && po.armsFront;
     panda({ ...o, noArms: armsFront });
     for (const f of FRONTS) { ctx.save(); ctx.setTransform(f.m); ctx.globalAlpha = f.a; f.fn(); ctx.restore(); }
     if (armsFront) pandaArms(o);

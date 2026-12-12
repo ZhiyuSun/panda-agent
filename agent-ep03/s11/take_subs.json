@@ -1,0 +1,92 @@
+[
+ {
+  "text": "先说一个很多人不知道的事实：模型自己没有记忆。",
+  "pronounce_text": "先说一个很多人不知道的事实：模型自己没有记忆。",
+  "time_begin": 0,
+  "time_end": 4230.521541950114,
+  "text_begin": 0,
+  "text_end": 23,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 23
+ },
+ {
+  "text": "你和它聊了二十轮，它并不记得前十九轮说过什么。",
+  "pronounce_text": "你和它聊了二十轮，它并不记得前十九轮说过什么。",
+  "time_begin": 4480.521541950114,
+  "time_end": 8711.043083900227,
+  "text_begin": 31,
+  "text_end": 54,
+  "pronounce_text_begin": 23,
+  "pronounce_text_end": 46
+ },
+ {
+  "text": "是你的代码，每一轮都把整段对话历史，重新发给它一遍。",
+  "pronounce_text": "是你的代码，每一轮都把整段对话历史，重新发给它一遍。",
+  "time_begin": 8961.043083900227,
+  "time_end": 13644.3537414966,
+  "text_begin": 62,
+  "text_end": 88,
+  "pronounce_text_begin": 46,
+  "pronounce_text_end": 72
+ },
+ {
+  "text": "这一整段发过去的内容，叫上下文。",
+  "pronounce_text": "这一整段发过去的内容，叫上下文。",
+  "time_begin": 13894.3537414966,
+  "time_end": 16870.997732426305,
+  "text_begin": 96,
+  "text_end": 112,
+  "pronounce_text_begin": 72,
+  "pronounce_text_end": 88
+ },
+ {
+  "text": "你可以把它想成模型的工作台：桌上摆着什么，它这一轮就能看到什么。",
+  "pronounce_text": "你可以把它想成模型的工作台：桌上摆着什么，它这一轮就能看到什么。",
+  "time_begin": 17155.714285714286,
+  "time_end": 22907.14285714286,
+  "text_begin": 120,
+  "text_end": 152,
+  "pronounce_text_begin": 88,
+  "pronounce_text_end": 120
+ },
+ {
+  "text": "但这张桌子有大小限制，叫上下文窗口。",
+  "pronounce_text": "但这张桌子有大小限制，叫上下文窗口。",
+  "time_begin": 23157.14285714286,
+  "time_end": 26725.895691609978,
+  "text_begin": 160,
+  "text_end": 178,
+  "pronounce_text_begin": 120,
+  "pronounce_text_end": 138
+ },
+ {
+  "text": "它不按字数算，而是按 token 算，token 可以理解成模型读文字的最小单位，一个汉字大约算一个 token，不同模型的算法不太一样。",
+  "pronounce_text": "它不按字数算，而是按token算，token可以理解成模型读文字的最小单位，一个汉字大约算一个token，不同模型的算法不太一样。",
+  "time_begin": 27003.877551020407,
+  "time_end": 37654.71655328798,
+  "text_begin": 186,
+  "text_end": 255,
+  "pronounce_text_begin": 138,
+  "pronounce_text_end": 203
+ },
+ {
+  "text": "工具结果、网页、文件，全都要摆上这张桌子，所以 Agent 的桌子，总是满得特别快。",
+  "pronounce_text": "工具结果、网页、文件，全都要摆上这张桌子，所以Agent的桌子，总是满得特别快。",
+  "time_begin": 37949.183673469386,
+  "time_end": 45117.02947845805,
+  "text_begin": 263,
+  "text_end": 305,
+  "pronounce_text_begin": 203,
+  "pronounce_text_end": 243
+ },
+ {
+  "text": "记住：模型不记事，记事的是你发过去的上下文。",
+  "pronounce_text": "记住：模型不记事，记事的是你发过去的上下文。",
+  "time_begin": 45367.02947845805,
+  "time_end": 50154.82993197279,
+  "text_begin": 313,
+  "text_end": 335,
+  "pronounce_text_begin": 243,
+  "pronounce_text_end": 265
+ }
+]

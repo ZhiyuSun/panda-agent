@@ -1,0 +1,82 @@
+[
+ {
+  "text": "好，回到开头那场事故，再来一遍。",
+  "pronounce_text": "好，回到开头那场事故，再来一遍。",
+  "time_begin": 0,
+  "time_end": 2941.814058956916,
+  "text_begin": 0,
+  "text_end": 16,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 16
+ },
+ {
+  "text": "只坐靠窗，存进了长期记忆，换了一天它也记得。",
+  "pronounce_text": "只坐靠窗，存进了长期记忆，换了一天它也记得。",
+  "time_begin": 3191.814058956916,
+  "time_end": 7352.675736961452,
+  "text_begin": 24,
+  "text_end": 46,
+  "pronounce_text_begin": 16,
+  "pronounce_text_end": 38
+ },
+ {
+  "text": "报销标准，先去制度库里查，住宿没超标，还标出了是哪一条。",
+  "pronounce_text": "报销标准，先去制度库里查，住宿没超标，还标出了是哪一条。",
+  "time_begin": 7602.675736961452,
+  "time_end": 13435.374149659863,
+  "text_begin": 54,
+  "text_end": 82,
+  "pronounce_text_begin": 38,
+  "pronounce_text_end": 66
+ },
+ {
+  "text": "对话太长，旧的部分做了摘要，要紧的约束单独留着。",
+  "pronounce_text": "对话太长，旧的部分做了摘要，要紧的约束单独留着。",
+  "time_begin": 13733.673469387755,
+  "time_end": 18486.643990929704,
+  "text_begin": 90,
+  "text_end": 114,
+  "pronounce_text_begin": 66,
+  "pronounce_text_end": 90
+ },
+ {
+  "text": "固定的说明放在最前面走缓存，账单降了下来。",
+  "pronounce_text": "固定的说明放在最前面走缓存，账单降了下来。",
+  "time_begin": 18736.643990929704,
+  "time_end": 22897.505668934242,
+  "text_begin": 122,
+  "text_end": 143,
+  "pronounce_text_begin": 90,
+  "pronounce_text_end": 111
+ },
+ {
+  "text": "这一集讲了五件事：上下文窗口、收拾上下文、长期记忆、R A G、还有成本。",
+  "pronounce_text": "这一集讲了五件事：上下文窗口、收拾上下文、长期记忆、R A G、还有成本。",
+  "time_begin": 23147.505668934242,
+  "time_end": 30535.9410430839,
+  "text_begin": 151,
+  "text_end": 188,
+  "pronounce_text_begin": 111,
+  "pronounce_text_end": 148
+ },
+ {
+  "text": "最后留一道思考题：用户说以后都别给我订早上的航班，这句话该不该存进长期记忆？要存的话，存成什么样？评论区聊聊。",
+  "pronounce_text": "最后留一道思考题：用户说以后都别给我订早上的航班，这句话该不该存进长期记忆？要存的话，存成什么样？评论区聊聊。",
+  "time_begin": 30817.755102040814,
+  "time_end": 41549.863945578225,
+  "text_begin": 196,
+  "text_end": 251,
+  "pronounce_text_begin": 148,
+  "pronounce_text_end": 203
+ },
+ {
+  "text": "下一集，我们讲 Agent 怎么连接外面的世界：MCP、Skills，还有多个 Agent 怎么分工。",
+  "pronounce_text": "下一集，我们讲Agent怎么连接外面的世界：MCP、Skills，还有多个Agent怎么分工。",
+  "time_begin": 41841.428571428565,
+  "time_end": 48672.5850340136,
+  "text_begin": 259,
+  "text_end": 310,
+  "pronounce_text_begin": 203,
+  "pronounce_text_end": 250
+ }
+]

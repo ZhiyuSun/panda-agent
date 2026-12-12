@@ -1,0 +1,82 @@
+[
+ {
+  "text": "再看报销标准。公司的差旅制度有五十页，总不能每次都整本塞进上下文。",
+  "pronounce_text": "再看报销标准。公司的差旅制度有五十页，总不能每次都整本塞进上下文。",
+  "time_begin": 0,
+  "time_end": 6389.977324263038,
+  "text_begin": 0,
+  "text_end": 33,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 33
+ },
+ {
+  "text": "更好的做法叫 R A G，意思是先检索，再生成。",
+  "pronounce_text": "更好的做法叫R A G，意思是先检索，再生成。",
+  "time_begin": 6639.977324263038,
+  "time_end": 11939.977324263038,
+  "text_begin": 41,
+  "text_end": 65,
+  "pronounce_text_begin": 33,
+  "pronounce_text_end": 56
+ },
+ {
+  "text": "第一步，提前把制度切成一小段一小段，存进一个能搜索的库里。",
+  "pronounce_text": "第一步，提前把制度切成一小段一小段，存进一个能搜索的库里。",
+  "time_begin": 12189.977324263038,
+  "time_end": 18022.67573696145,
+  "text_begin": 73,
+  "text_end": 102,
+  "pronounce_text_begin": 56,
+  "pronounce_text_end": 85
+ },
+ {
+  "text": "第二步，用户要订酒店时，先拿问题去库里搜，找出最相关的几段，比如上海住宿每晚的上限。",
+  "pronounce_text": "第二步，用户要订酒店时，先拿问题去库里搜，找出最相关的几段，比如上海住宿每晚的上限。",
+  "time_begin": 18305.102040816328,
+  "time_end": 27400.204081632655,
+  "text_begin": 110,
+  "text_end": 152,
+  "pronounce_text_begin": 85,
+  "pronounce_text_end": 127
+ },
+ {
+  "text": "第三步，把这几段放进上下文，让模型照着回答，并且说明出自哪一条。",
+  "pronounce_text": "第三步，把这几段放进上下文，让模型照着回答，并且说明出自哪一条。",
+  "time_begin": 27650.204081632655,
+  "time_end": 33738.32199546485,
+  "text_begin": 160,
+  "text_end": 192,
+  "pronounce_text_begin": 127,
+  "pronounce_text_end": 159
+ },
+ {
+  "text": "这样模型不用背下整本制度，也能答对，而且你能核对它的依据。",
+  "pronounce_text": "这样模型不用背下整本制度，也能答对，而且你能核对它的依据。",
+  "time_begin": 34030.816326530614,
+  "time_end": 39747.4149659864,
+  "text_begin": 200,
+  "text_end": 229,
+  "pronounce_text_begin": 159,
+  "pronounce_text_end": 188
+ },
+ {
+  "text": "要注意：搜错了，它就会照着错的资料答，所以检索的质量，决定了回答的上限。",
+  "pronounce_text": "要注意：搜错了，它就会照着错的资料答，所以检索的质量，决定了回答的上限。",
+  "time_begin": 39997.4149659864,
+  "time_end": 47455.510204081635,
+  "text_begin": 237,
+  "text_end": 273,
+  "pronounce_text_begin": 188,
+  "pronounce_text_end": 224
+ },
+ {
+  "text": "记住：不会就先查，查到了要标出处。",
+  "pronounce_text": "记住：不会就先查，查到了要标出处。",
+  "time_begin": 47705.510204081635,
+  "time_end": 51378.75283446712,
+  "text_begin": 281,
+  "text_end": 298,
+  "pronounce_text_begin": 224,
+  "pronounce_text_end": 241
+ }
+]

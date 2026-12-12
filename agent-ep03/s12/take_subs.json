@@ -1,0 +1,72 @@
+[
+ {
+  "text": "桌子快满了，最简单的办法是截断：把最早的对话直接扔掉。",
+  "pronounce_text": "桌子快满了，最简单的办法是截断：把最早的对话直接扔掉。",
+  "time_begin": 0,
+  "time_end": 5600,
+  "text_begin": 0,
+  "text_end": 27,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 27
+ },
+ {
+  "text": "但第一天那句只坐靠窗，可能就这样被扔掉了。",
+  "pronounce_text": "但第一天那句只坐靠窗，可能就这样被扔掉了。",
+  "time_begin": 5850,
+  "time_end": 9604.51247165533,
+  "text_begin": 35,
+  "text_end": 56,
+  "pronounce_text_begin": 27,
+  "pronounce_text_end": 48
+ },
+ {
+  "text": "第二个办法是摘要：让模型把旧对话压缩成一小段笔记，再接着聊。",
+  "pronounce_text": "第二个办法是摘要：让模型把旧对话压缩成一小段笔记，再接着聊。",
+  "time_begin": 9854.51247165533,
+  "time_end": 15536.281179138323,
+  "text_begin": 64,
+  "text_end": 94,
+  "pronounce_text_begin": 48,
+  "pronounce_text_end": 78
+ },
+ {
+  "text": "省了地方，但细节可能在压缩里丢掉，所以重要的约束，要单独留着，别指望摘要记得住。",
+  "pronounce_text": "省了地方，但细节可能在压缩里丢掉，所以重要的约束，要单独留着，别指望摘要记得住。",
+  "time_begin": 15823.469387755102,
+  "time_end": 24071.043083900226,
+  "text_begin": 102,
+  "text_end": 142,
+  "pronounce_text_begin": 78,
+  "pronounce_text_end": 118
+ },
+ {
+  "text": "第三个办法是压缩工具结果：网页、日志只留下有用的几行，而不是整页塞进去。",
+  "pronounce_text": "第三个办法是压缩工具结果：网页、日志只留下有用的几行，而不是整页塞进去。",
+  "time_begin": 24321.043083900226,
+  "time_end": 30966.43990929705,
+  "text_begin": 150,
+  "text_end": 186,
+  "pronounce_text_begin": 118,
+  "pronounce_text_end": 154
+ },
+ {
+  "text": "还有一点：就算桌子没满，东西太多也会让模型看漏，所以上下文不是越长越好。",
+  "pronounce_text": "还有一点：就算桌子没满，东西太多也会让模型看漏，所以上下文不是越长越好。",
+  "time_begin": 31261.836734693876,
+  "time_end": 38615.44217687075,
+  "text_begin": 194,
+  "text_end": 230,
+  "pronounce_text_begin": 154,
+  "pronounce_text_end": 190
+ },
+ {
+  "text": "记住：桌子要常收拾，要紧的东西放手边。",
+  "pronounce_text": "记住：桌子要常收拾，要紧的东西放手边。",
+  "time_begin": 38865.44217687075,
+  "time_end": 42910.20408163265,
+  "text_begin": 238,
+  "text_end": 257,
+  "pronounce_text_begin": 190,
+  "pronounce_text_end": 209
+ }
+]

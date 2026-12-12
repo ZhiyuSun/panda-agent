@@ -1,0 +1,72 @@
+[
+ {
+  "text": "出差助手用了一个星期。",
+  "pronounce_text": "出差助手用了一个星期。",
+  "time_begin": 0,
+  "time_end": 2082.675736961451,
+  "text_begin": 0,
+  "text_end": 11,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 11
+ },
+ {
+  "text": "第一天你就说过，只坐靠窗的位置，结果今天，它给你订了一个中间座。",
+  "pronounce_text": "第一天你就说过，只坐靠窗的位置，结果今天，它给你订了一个中间座。",
+  "time_begin": 2332.675736961451,
+  "time_end": 8049.274376417234,
+  "text_begin": 19,
+  "text_end": 51,
+  "pronounce_text_begin": 11,
+  "pronounce_text_end": 43
+ },
+ {
+  "text": "它订的酒店，超出了公司的报销标准，因为它根本不知道公司有这个规定。",
+  "pronounce_text": "它订的酒店，超出了公司的报销标准，因为它根本不知道公司有这个规定。",
+  "time_begin": 8299.274376417234,
+  "time_end": 14387.392290249434,
+  "text_begin": 59,
+  "text_end": 92,
+  "pronounce_text_begin": 43,
+  "pronounce_text_end": 76
+ },
+ {
+  "text": "月底一看账单，模型调用费，比上个月翻了好几倍。",
+  "pronounce_text": "月底一看账单，模型调用费，比上个月翻了好几倍。",
+  "time_begin": 14674.081632653062,
+  "time_end": 18834.943310657596,
+  "text_begin": 100,
+  "text_end": 123,
+  "pronounce_text_begin": 76,
+  "pronounce_text_end": 99
+ },
+ {
+  "text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "pronounce_text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "time_begin": 19084.943310657596,
+  "time_end": 22502.766439909297,
+  "text_begin": 131,
+  "text_end": 149,
+  "pronounce_text_begin": 99,
+  "pronounce_text_end": 117
+ },
+ {
+  "text": "上一集，我们给 Agent 装上了五道保险。",
+  "pronounce_text": "上一集，我们给Agent装上了五道保险。",
+  "time_begin": 22752.766439909297,
+  "time_end": 25915.17006802721,
+  "text_begin": 157,
+  "text_end": 179,
+  "pronounce_text_begin": 117,
+  "pronounce_text_end": 137
+ },
+ {
+  "text": "这一集，我们来解决它的记性问题：记不住、不知道、还特别费钱。",
+  "pronounce_text": "这一集，我们来解决它的记性问题：记不住、不知道、还特别费钱。",
+  "time_begin": 26194.081632653062,
+  "time_end": 32294.081632653062,
+  "text_begin": 187,
+  "text_end": 217,
+  "pronounce_text_begin": 137,
+  "pronounce_text_end": 167
+ }
+]

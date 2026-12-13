@@ -28,13 +28,13 @@ function sceneLong(t) {
   const W1 = ST[1][0];
   withPop(t, C.bg - 0.2, W1 + 500, 520, () => { server(W1 + 500, 520, { blink: t, label: '服务器 · 后台任务' }); miniPanda(W1 + 500, 400, 0.22, { armR: POSE.raise, armL: POSE.raise }); });
   if (t > C.free - 0.3) withPop(t, C.free - 0.2, W1 + 950, 560, () => { person(W1 + 950, 520, '你', { col: '#f6c9a8' }); txt('该干嘛干嘛 ☕', W1 + 950, 650, 28, { f: 'ZK', w: 400, align: 'center', col: '#2f6b3b' }); });
-  if (t > G[4] - 0.1) withPop(t, G[4], W1 + 750, 240, () => { txt('后台任务的四件事', W1 + 750, 250, 36, { w: 900, align: 'center' }); ['记账', '边界', '通知', '查进度 · 取消'].forEach((s, i) => chip(W1 + 470 + i * 190 + (i === 3 ? 40 : 0), 320, s, P.ink)); });
+  if (t > G[4] - 0.1) withPop(t, G[4], W1 + 750, 200, () => { txt('后台任务的四件事', W1 + 750, 180, 36, { w: 900, align: 'center' }); ['记账', '边界', '通知', '查进度 · 取消'].forEach((s, i) => chip(W1 + 470 + i * 190 + (i === 3 ? 40 : 0), 240, s, P.ink)); });
   // --- 2: 2 a.m.: ledger + restart; limits
   const W2 = ST[2][0], boot = t > C.reboot - 0.1 && t < C.reboot + 0.5;
-  withPop(t, G[5], W2 + 450, 520, () => { ctx.save(); if (boot) ctx.globalAlpha *= 0.3 + 0.7 * Math.abs(Math.sin(t * 30)); server(W2 + 450, 520, { blink: t }); ctx.restore(); if (t > C.reboot) txt(t < C.resume ? '重启了…' : '从账本接着跑 ✓', W2 + 450, 750, 26, { f: 'ZK', w: 400, align: 'center', col: t < C.resume ? P.red : '#2f6b3b' }); });
-  if (t > C.ledger - 0.2) withPop(t, C.ledger - 0.1, W2 + 820, 420, () => checklist(W2 + 680, 260, 340, [['查价 #1 ￥980', 'done'], ['查价 #2 ￥960', 'done'], ['查价 #3 ￥910', 'done'], ['……', '']], { title: '账本', size: 24, lh: 50 }));
-  if (t > C.f2 - 0.2) withPop(t, C.f2 - 0.1, W2 + 1250, 430, () => { fs(RR(W2 + 1100, 300, 300, 230, 12), '#fff3c4', 4); txt('边界', W2 + 1250, 350, 30, { w: 900, align: 'center' });
-    if (t > C.tlim - 0.1) txt('最多跑 24 小时', W2 + 1250, 410, 26, { align: 'center' }); if (t > C.mlim - 0.1) txt('最多花 ￥50', W2 + 1250, 460, 26, { align: 'center' }); if (t > C.halt - 0.1) txt('到了就停', W2 + 1250, 505, 24, { align: 'center', col: P.red }); });
+  withPop(t, G[5], W2 + 360, 520, () => { ctx.save(); if (boot) ctx.globalAlpha *= 0.3 + 0.7 * Math.abs(Math.sin(t * 30)); server(W2 + 360, 520, { blink: t }); ctx.restore(); if (t > C.reboot) txt(t < C.resume ? '重启了…' : '从账本接着跑 ✓', W2 + 360, 750, 26, { f: 'ZK', w: 400, align: 'center', col: t < C.resume ? P.red : '#2f6b3b' }); });
+  if (t > C.ledger - 0.2) withPop(t, C.ledger - 0.1, W2 + 690, 420, () => checklist(W2 + 540, 260, 320, [['查价 #1 ￥980', 'done'], ['查价 #2 ￥960', 'done'], ['查价 #3 ￥910', 'done'], ['……', '']], { title: '账本', size: 24, lh: 50 }));
+  if (t > C.f2 - 0.2) withPop(t, C.f2 - 0.1, W2 + 1060, 430, () => { fs(RR(W2 + 910, 300, 300, 230, 12), '#fff3c4', 4); txt('边界', W2 + 1060, 350, 30, { w: 900, align: 'center' });
+    if (t > C.tlim - 0.1) txt('最多跑 24 小时', W2 + 1060, 410, 26, { align: 'center' }); if (t > C.mlim - 0.1) txt('最多花 ￥50', W2 + 1060, 460, 26, { align: 'center' }); if (t > C.halt - 0.1) txt('到了就停', W2 + 1060, 505, 24, { align: 'center', col: P.red }); });
   // --- 3: next morning: notifications, progress, cancel
   const W3 = ST[3][0];
   withPop(t, C.f3 - 0.2, W3 + 400, 470, () => phone(W3 + 400, 470, '机票 ￥780\n已买好\n附：行程单', { rot: -0.04 }));

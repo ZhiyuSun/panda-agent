@@ -8,6 +8,7 @@
 | 第 2 集 · 五道保险 | [ep02-five-safeguards](ep02-five-safeguards) | 出差助手 + 假的订票/支付/邮件：重试与幂等、记账续跑、防打转、确认与预算、防注入；附思考题答案 |
 | 第 3 集 · 记性 | [ep03-memory](ep03-memory) | 同一段对话两种做法对比：token 计数、截断/摘要/压缩、长期记忆文件、无依赖小 RAG、计费器；附思考题答案 |
 | 第 4 集 · 连接 | [ep04-connect](ep04-connect) | MCP 式迷你服务器与客户端、工具分组与按需搜索、Skill 加载、沙箱里跑代码、假联网搜索；附思考题答案 |
+| 第 5 集 · 分工 | [ep05-teamwork](ep05-teamwork) | 工作流 vs Agent、规划与重新规划、主 Agent 派子 Agent 并行、停下来问再接着做、后台任务记账与通知；附思考题答案 |
 
 ## 第 1 集：最小 Agent
 

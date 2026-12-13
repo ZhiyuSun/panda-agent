@@ -16,7 +16,7 @@ ffmpeg -f concat -safe 0 -i list.txt -c copy -movflags +faststart "熊猫小课 
 02:16 03 Agent 的记忆
 03:15 04 RAG：先查再答
 04:10 05 Token 和成本
-05:11 事故重演与下集预告
+05:10 事故重演与下集预告
 ```
 
 ## 结构

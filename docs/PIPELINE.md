@@ -73,3 +73,5 @@ cd $EP && ./mux.sh out/video.mp4 mix.wav out/final.mp4
 - [ ] 新增汉字是否在 ZK 字体子集里；英文没有用 ZK
 - [ ] 字幕和配音对得上
 - [ ] 成片响度 −14 LUFS
+
+- 第 3 集读音修正：「越长越好」用 PRON 锁成 chang2；RAG 不拆字母，SPOKEN 写成 `'RAG': 'Rag'`，让它整词读，字幕里再换回 RAG。

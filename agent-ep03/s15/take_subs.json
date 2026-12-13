@@ -3,7 +3,7 @@
   "text": "最后说钱。模型按 token 收费，你发过去的上下文要算钱，它写出来的回答也要算钱。",
   "pronounce_text": "最后说钱。模型按token收费，你发过去的上下文要算钱，它写出来的回答也要算钱。",
   "time_begin": 0,
-  "time_end": 7574.195011337869,
+  "time_end": 7388.43537414966,
   "text_begin": 0,
   "text_end": 42,
   "pronounce_text_begin": 0,
@@ -12,8 +12,8 @@
  {
   "text": "Agent 的麻烦在于：每一轮，都要把前面所有的历史再发一遍。",
   "pronounce_text": "Agent的麻烦在于：每一轮，都要把前面所有的历史再发一遍。",
-  "time_begin": 7824.195011337869,
-  "time_end": 12693.265306122448,
+  "time_begin": 7638.43537414966,
+  "time_end": 13389.863945578232,
   "text_begin": 50,
   "text_end": 81,
   "pronounce_text_begin": 40,
@@ -22,8 +22,8 @@
  {
   "text": "第一轮发一千个 token，到第二十轮，可能一次就要发两万个，前面的内容被一遍遍重复付费。",
   "pronounce_text": "第一轮发一千个token，到第二十轮，可能一次就要发两万个，前面的内容被一遍遍重复付费。",
-  "time_begin": 12976.122448979591,
-  "time_end": 20770.907029478458,
+  "time_begin": 13681.428571428572,
+  "time_end": 20849.274376417234,
   "text_begin": 89,
   "text_end": 134,
   "pronounce_text_begin": 70,
@@ -32,8 +32,8 @@
  {
   "text": "所以对话越长，每一轮越贵，总账涨得比你想的快得多。",
   "pronounce_text": "所以对话越长，每一轮越贵，总账涨得比你想的快得多。",
-  "time_begin": 21020.907029478458,
-  "time_end": 26261.496598639453,
+  "time_begin": 21099.274376417234,
+  "time_end": 26746.213151927437,
   "text_begin": 142,
   "text_end": 167,
   "pronounce_text_begin": 114,
@@ -42,8 +42,8 @@
  {
   "text": "怎么省？",
   "pronounce_text": "怎么省？",
-  "time_begin": 26511.496598639453,
-  "time_end": 27293.854875283447,
+  "time_begin": 26996.213151927437,
+  "time_end": 27859.84126984127,
   "text_begin": 175,
   "text_end": 179,
   "pronounce_text_begin": 139,
@@ -52,51 +52,51 @@
  {
   "text": "第一，用第二节的办法，控制历史的长度。",
   "pronounce_text": "第一，用第二节的办法，控制历史的长度。",
-  "time_begin": 27428.571428571428,
-  "time_end": 31228.571428571428,
+  "time_begin": 28003.26530612245,
+  "time_end": 31537.18820861678,
   "text_begin": 179,
   "text_end": 198,
   "pronounce_text_begin": 143,
   "pronounce_text_end": 162
  },
  {
-  "text": "第二，用 R A G 只取相关的几段，而不是整本资料。",
-  "pronounce_text": "第二，用R A G只取相关的几段，而不是整本资料。",
-  "time_begin": 31478.571428571428,
-  "time_end": 36266.37188208617,
+  "text": "第二，用 Rag 只取相关的几段，而不是整本资料。",
+  "pronounce_text": "第二，用Rag只取相关的几段，而不是整本资料。",
+  "time_begin": 31787.18820861678,
+  "time_end": 35692.63038548753,
   "text_begin": 206,
-  "text_end": 233,
+  "text_end": 231,
   "pronounce_text_begin": 162,
-  "pronounce_text_end": 187
+  "pronounce_text_end": 185
  },
  {
   "text": "第三，很多模型服务支持提示缓存：每轮开头不变的那部分，重复发送时收费便宜很多，所以要把固定的内容放在最前面。",
   "pronounce_text": "第三，很多模型服务支持提示缓存：每轮开头不变的那部分，重复发送时收费便宜很多，所以要把固定的内容放在最前面。",
-  "time_begin": 36564.69387755102,
-  "time_end": 47668.32199546485,
-  "text_begin": 241,
-  "text_end": 295,
-  "pronounce_text_begin": 187,
-  "pronounce_text_end": 241
+  "time_begin": 35990,
+  "time_end": 47090,
+  "text_begin": 239,
+  "text_end": 293,
+  "pronounce_text_begin": 185,
+  "pronounce_text_end": 239
  },
  {
   "text": "第四，简单的小任务，交给更便宜的小模型。",
   "pronounce_text": "第四，简单的小任务，交给更便宜的小模型。",
-  "time_begin": 47918.32199546485,
-  "time_end": 52195.28344671202,
-  "text_begin": 303,
-  "text_end": 323,
-  "pronounce_text_begin": 241,
-  "pronounce_text_end": 261
+  "time_begin": 47340,
+  "time_end": 51164.1723356009,
+  "text_begin": 301,
+  "text_end": 321,
+  "pronounce_text_begin": 239,
+  "pronounce_text_end": 259
  },
  {
   "text": "记住：上下文就是钱，每一轮都在付。",
   "pronounce_text": "记住：上下文就是钱，每一轮都在付。",
-  "time_begin": 52473.26530612245,
-  "time_end": 55960.748299319726,
-  "text_begin": 331,
-  "text_end": 348,
-  "pronounce_text_begin": 261,
-  "pronounce_text_end": 278
+  "time_begin": 51454.489795918365,
+  "time_end": 55650.18140589569,
+  "text_begin": 329,
+  "text_end": 346,
+  "pronounce_text_begin": 259,
+  "pronounce_text_end": 276
  }
 ]

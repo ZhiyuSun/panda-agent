@@ -1,0 +1,112 @@
+[
+ {
+  "text": "有些活，用现成的工具很别扭。",
+  "pronounce_text": "有些活，用现成的工具很别扭。",
+  "time_begin": 0,
+  "time_end": 2860.5442176870747,
+  "text_begin": 0,
+  "text_end": 14,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 14
+ },
+ {
+  "text": "比如把一个季度的差旅账单，按部门、按月份汇总一遍，再画一张图。",
+  "pronounce_text": "比如把一个季度的差旅账单，按部门、按月份汇总一遍，再画一张图。",
+  "time_begin": 3110.5442176870747,
+  "time_end": 9384.421768707483,
+  "text_begin": 22,
+  "text_end": 53,
+  "pronounce_text_begin": 14,
+  "pronounce_text_end": 45
+ },
+ {
+  "text": "给每一种统计都做一个工具？永远做不完。",
+  "pronounce_text": "给每一种统计都做一个工具？永远做不完。",
+  "time_begin": 9634.421768707483,
+  "time_end": 13017.414965986394,
+  "text_begin": 61,
+  "text_end": 80,
+  "pronounce_text_begin": 45,
+  "pronounce_text_end": 64
+ },
+ {
+  "text": "更灵活的做法是：给 Agent 一个运行代码的工具，让它自己写一段代码，运行，看结果。",
+  "pronounce_text": "更灵活的做法是：给Agent一个运行代码的工具，让它自己写一段代码，运行，看结果。",
+  "time_begin": 13315.714285714286,
+  "time_end": 19995.9410430839,
+  "text_begin": 88,
+  "text_end": 131,
+  "pronounce_text_begin": 64,
+  "pronounce_text_end": 105
+ },
+ {
+  "text": "代码跑完，把输出和报错原样交还给模型，不对就改了再跑，这还是第一集那个循环。",
+  "pronounce_text": "代码跑完，把输出和报错原样交还给模型，不对就改了再跑，这还是第一集那个循环。",
+  "time_begin": 20245.9410430839,
+  "time_end": 26891.337868480725,
+  "text_begin": 139,
+  "text_end": 177,
+  "pronounce_text_begin": 105,
+  "pronounce_text_end": 143
+ },
+ {
+  "text": "代码几乎什么都能做，所以这是 Agent 能力最强的一种工具。",
+  "pronounce_text": "代码几乎什么都能做，所以这是Agent能力最强的一种工具。",
+  "time_begin": 27186.73469387755,
+  "time_end": 32160.2947845805,
+  "text_begin": 185,
+  "text_end": 216,
+  "pronounce_text_begin": 143,
+  "pronounce_text_end": 172
+ },
+ {
+  "text": "也正因为什么都能做，它必须关在沙箱里：一个隔离的环境，只放这次要用的文件，默认不能联网，运行时间和内存都有上限。",
+  "pronounce_text": "也正因为什么都能做，它必须关在沙箱里：一个隔离的环境，只放这次要用的文件，默认不能联网，运行时间和内存都有上限。",
+  "time_begin": 32410.2947845805,
+  "time_end": 42550.2947845805,
+  "text_begin": 224,
+  "text_end": 280,
+  "pronounce_text_begin": 172,
+  "pronounce_text_end": 228
+ },
+ {
+  "text": "常见的做法，是用容器，或者专门的沙箱服务。",
+  "pronounce_text": "常见的做法，是用容器，或者专门的沙箱服务。",
+  "time_begin": 42834.08163265306,
+  "time_end": 46553.7641723356,
+  "text_begin": 288,
+  "text_end": 309,
+  "pronounce_text_begin": 228,
+  "pronounce_text_end": 249
+ },
+ {
+  "text": "这样就算它写错了代码，删掉的也只是沙箱里的副本。",
+  "pronounce_text": "这样就算它写错了代码，删掉的也只是沙箱里的副本。",
+  "time_begin": 46803.7641723356,
+  "time_end": 51266.485260770976,
+  "text_begin": 317,
+  "text_end": 341,
+  "pronounce_text_begin": 249,
+  "pronounce_text_end": 273
+ },
+ {
+  "text": "千万别让它直接在你的电脑或者服务器上跑，那等于把整台机器的钥匙交给了它。",
+  "pronounce_text": "千万别让它直接在你的电脑或者服务器上跑，那等于把整台机器的钥匙交给了它。",
+  "time_begin": 51516.485260770976,
+  "time_end": 58196.71201814059,
+  "text_begin": 349,
+  "text_end": 385,
+  "pronounce_text_begin": 273,
+  "pronounce_text_end": 309
+ },
+ {
+  "text": "记住：代码随便写，只在沙箱跑。",
+  "pronounce_text": "记住：代码随便写，只在沙箱跑。",
+  "time_begin": 58481.42857142857,
+  "time_end": 61713.49206349206,
+  "text_begin": 393,
+  "text_end": 408,
+  "pronounce_text_begin": 309,
+  "pronounce_text_end": 324
+ }
+]

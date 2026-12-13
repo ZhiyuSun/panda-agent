@@ -1,0 +1,82 @@
+[
+ {
+  "text": "出差助手越来越能干，公司决定，把报销系统、日历、邮箱和网盘都接给它。",
+  "pronounce_text": "出差助手越来越能干，公司决定，把报销系统、日历、邮箱和网盘都接给它。",
+  "time_begin": 0,
+  "time_end": 6680.2267573696145,
+  "text_begin": 0,
+  "text_end": 34,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 34
+ },
+ {
+  "text": "每接一个，就要写一遍对接代码：怎么调用，参数长什么样，出错怎么办。",
+  "pronounce_text": "每接一个，就要写一遍对接代码：怎么调用，参数长什么样，出错怎么办。",
+  "time_begin": 6930.2267573696145,
+  "time_end": 13169.274376417234,
+  "text_begin": 42,
+  "text_end": 75,
+  "pronounce_text_begin": 34,
+  "pronounce_text_end": 67
+ },
+ {
+  "text": "换一个 Agent 框架，这些代码又得重写一遍。",
+  "pronounce_text": "换一个Agent框架，这些代码又得ㄔㄨㄥˊㄒㄧㄝˇ一遍。",
+  "time_begin": 13419.274376417234,
+  "time_end": 16802.267573696146,
+  "text_begin": 83,
+  "text_end": 107,
+  "pronounce_text_begin": 67,
+  "pronounce_text_end": 95
+ },
+ {
+  "text": "工具攒到六十个，它开始选错：让它查日历，它去翻了网盘。",
+  "pronounce_text": "工具攒到六十个，它开始选错：让它查日历，它去翻了网盘。",
+  "time_begin": 17103.469387755104,
+  "time_end": 22936.167800453517,
+  "text_begin": 115,
+  "text_end": 142,
+  "pronounce_text_begin": 95,
+  "pronounce_text_end": 122
+ },
+ {
+  "text": "还有一次，它上网查签证要求，搜到一篇三年前的旧文章，就照着给你准备了材料。",
+  "pronounce_text": "还有一次，它上网查签证要求，搜到一篇三年前的旧文章，就照着给你准备了材料。",
+  "time_begin": 23186.167800453517,
+  "time_end": 29982.49433106576,
+  "text_begin": 150,
+  "text_end": 187,
+  "pronounce_text_begin": 122,
+  "pronounce_text_end": 159
+ },
+ {
+  "text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "pronounce_text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "time_begin": 30232.49433106576,
+  "time_end": 33429.727891156464,
+  "text_begin": 195,
+  "text_end": 213,
+  "pronounce_text_begin": 159,
+  "pronounce_text_end": 177
+ },
+ {
+  "text": "前三集，我们拼好了 Agent 的循环，装上了保险，管好了记性。",
+  "pronounce_text": "前三集，我们拼好了Agent的循环，装上了保险，管好了记性。",
+  "time_begin": 33717.34693877551,
+  "time_end": 38992.7664399093,
+  "text_begin": 221,
+  "text_end": 253,
+  "pronounce_text_begin": 177,
+  "pronounce_text_end": 207
+ },
+ {
+  "text": "这一集，我们讲它的工具从哪来：怎么接，接多了怎么办，还有上网查东西要注意什么。",
+  "pronounce_text": "这一集，我们讲它的工具从哪来：怎么接，接多了怎么办，还有上网查东西要注意什么。",
+  "time_begin": 39242.7664399093,
+  "time_end": 47815.41950113379,
+  "text_begin": 261,
+  "text_end": 300,
+  "pronounce_text_begin": 207,
+  "pronounce_text_end": 246
+ }
+]

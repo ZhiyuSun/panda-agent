@@ -1,0 +1,82 @@
+[
+ {
+  "text": "好，回到开头那场事故，再来一遍。",
+  "pronounce_text": "好，回到开头那场事故，再来一遍。",
+  "time_begin": 0,
+  "time_end": 2860.5442176870747,
+  "text_begin": 0,
+  "text_end": 16,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 16
+ },
+ {
+  "text": "报销系统、日历、邮箱，各自包装成 MCP 服务器，写一次，换了框架也能接。",
+  "pronounce_text": "报销系统、日历、邮箱，各自包装成MCP服务器，写一次，换了框架也能接。",
+  "time_begin": 3110.5442176870747,
+  "time_end": 10162.290249433107,
+  "text_begin": 24,
+  "text_end": 61,
+  "pronounce_text_begin": 16,
+  "pronounce_text_end": 51
+ },
+ {
+  "text": "六十个工具，按场景分组，用到再搜，查日历再也没去翻网盘。",
+  "pronounce_text": "六十个工具，按场景分组，用到再搜，查日历再也没去翻网盘。",
+  "time_begin": 10412.290249433107,
+  "time_end": 16616.507936507936,
+  "text_begin": 69,
+  "text_end": 97,
+  "pronounce_text_begin": 51,
+  "pronounce_text_end": 79
+ },
+ {
+  "text": "报销的做法写成一个 Skill，用到才翻开；季度账单，它写代码在沙箱里算好了。",
+  "pronounce_text": "报销的做法写成一个Skill，用到才翻开;季度账单，它写代码在沙箱里算好了。",
+  "time_begin": 16894.489795918365,
+  "time_end": 23505.0566893424,
+  "text_begin": 105,
+  "text_end": 144,
+  "pronounce_text_begin": 79,
+  "pronounce_text_end": 117
+ },
+ {
+  "text": "签证要求，它先看日期，找到官方网站，回答时附上了链接。",
+  "pronounce_text": "签证要求，它先看日期，找到官方网站，回答时附上了链接。",
+  "time_begin": 23755.0566893424,
+  "time_end": 29100.136054421768,
+  "text_begin": 152,
+  "text_end": 179,
+  "pronounce_text_begin": 117,
+  "pronounce_text_end": 144
+ },
+ {
+  "text": "这一集讲了五件事：MCP、工具太多怎么办、Skills、写代码跑代码，还有联网搜索。",
+  "pronounce_text": "这一集讲了五件事：MCP、工具太多怎么办、Skills、写代码跑代码，还有联网搜索。",
+  "time_begin": 29381.020408163262,
+  "time_end": 37442.83446712018,
+  "text_begin": 187,
+  "text_end": 229,
+  "pronounce_text_begin": 144,
+  "pronounce_text_end": 186
+ },
+ {
+  "text": "最后留一道思考题：公司有一个查员工通讯录的接口，你会把它做成 MCP 服务器、写成一个 Skill，还是直接做成 Agent 的一个工具？为什么？评论区聊聊。",
+  "pronounce_text": "最后留一道思考题：公司有一个查员工通讯录的接口，你会把它做成MCP服务器、写成一个Skill，还是直接做成Agent的一个工具？为什么？评论区聊聊。",
+  "time_begin": 37740.20408163265,
+  "time_end": 50689.818594104305,
+  "text_begin": 237,
+  "text_end": 316,
+  "pronounce_text_begin": 186,
+  "pronounce_text_end": 260
+ },
+ {
+  "text": "下一集，我们讲复杂的活怎么组织：工作流还是 Agent，先规划再动手，还有多个 Agent 怎么分工。",
+  "pronounce_text": "下一集，我们讲复杂的活怎么组织：工作流还是Agent，先规划再动手，还有多个Agent怎么分工。",
+  "time_begin": 50984.28571428571,
+  "time_end": 59742.69841269841,
+  "text_begin": 324,
+  "text_end": 375,
+  "pronounce_text_begin": 260,
+  "pronounce_text_end": 308
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "text": "服务器接多了，工具一下子到了六十个，麻烦也跟着来了。",
+  "pronounce_text": "服务器接多了，工具一下子到了六十个，麻烦也跟着来了。",
+  "time_begin": 0,
+  "time_end": 4938.730158730159,
+  "text_begin": 0,
+  "text_end": 26,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 26
+ },
+ {
+  "text": "第一，每个工具的说明都要放进上下文，几十个工具，还没干活，就可能先占掉一两万个 token。",
+  "pronounce_text": "第一，每个工具的说明都要放进上下文，几十个工具，还没干活，就可能先占掉一两万个token。",
+  "time_begin": 5188.730158730159,
+  "time_end": 12762.925170068029,
+  "text_begin": 34,
+  "text_end": 80,
+  "pronounce_text_begin": 26,
+  "pronounce_text_end": 71
+ },
+ {
+  "text": "第二，选项一多，模型更容易选错，查日历的活，它可能去用了网盘搜索。",
+  "pronounce_text": "第二，选项一多，模型更容易选错，查日历的活，它可能去用了网盘搜索。",
+  "time_begin": 13054.489795918367,
+  "time_end": 19595.396825396827,
+  "text_begin": 88,
+  "text_end": 121,
+  "pronounce_text_begin": 71,
+  "pronounce_text_end": 104
+ },
+ {
+  "text": "解决之前，先说一个关键：工具清单，是你的代码每一轮调用模型时传过去的一个参数。",
+  "pronounce_text": "解决之前，先说一个关键：工具清单，是你的代码每一轮调用模型时传过去的一个参数。",
+  "time_begin": 19845.396825396827,
+  "time_end": 27721.451247165533,
+  "text_begin": 129,
+  "text_end": 168,
+  "pronounce_text_begin": 104,
+  "pronounce_text_end": 143
+ },
+ {
+  "text": "放哪些工具，由代码决定，每一轮都可以不一样。",
+  "pronounce_text": "放哪些工具，由代码决定，每一轮都可以不一样。",
+  "time_begin": 28022.65306122449,
+  "time_end": 31846.825396825396,
+  "text_begin": 176,
+  "text_end": 198,
+  "pronounce_text_begin": 143,
+  "pronounce_text_end": 165
+ },
+ {
+  "text": "所以第一个办法是分组，常见有三种做法。",
+  "pronounce_text": "所以第一个办法是分组，常见有三种做法。",
+  "time_begin": 32096.825396825396,
+  "time_end": 35735.23809523809,
+  "text_begin": 206,
+  "text_end": 225,
+  "pronounce_text_begin": 165,
+  "pronounce_text_end": 184
+ },
+ {
+  "text": "一是按 Agent 固定：订票的 Agent，只连订票相关的服务器。",
+  "pronounce_text": "一是按Agent固定：订票的Agent，只连订票相关的服务器。",
+  "time_begin": 35985.23809523809,
+  "time_end": 40552.448979591834,
+  "text_begin": 233,
+  "text_end": 267,
+  "pronounce_text_begin": 184,
+  "pronounce_text_end": 215
+ },
+ {
+  "text": "二是先判断场景：用户一句话进来，先用规则或者一个便宜的小模型判断，这是订票还是报销，再带上那一组工具。",
+  "pronounce_text": "二是先判断场景：用户一句话进来，先用规则或者一个便宜的小模型判断，这是订票还是报销，再带上那一组工具。",
+  "time_begin": 40848.77551020408,
+  "time_end": 50907.505668934245,
+  "text_begin": 275,
+  "text_end": 326,
+  "pronounce_text_begin": 215,
+  "pronounce_text_end": 266
+ },
+ {
+  "text": "三是按流程阶段切换：还没付款，退款工具根本不给它看，这和第二集的权限，是同一个思路。",
+  "pronounce_text": "三是按流程阶段切换：还没付款，退款工具根本不给它看，这和第二集的权限，是同一个思路。",
+  "time_begin": 51193.26530612245,
+  "time_end": 59208.63945578231,
+  "text_begin": 334,
+  "text_end": 376,
+  "pronounce_text_begin": 266,
+  "pronounce_text_end": 308
+ },
+ {
+  "text": "第二个办法是按需加载：一开始只给模型一份简短的目录，和一个找工具的工具。",
+  "pronounce_text": "第二个办法是按需加载：一开始只给模型一份简短的目录，和一个找工具的工具。",
+  "time_begin": 59458.63945578231,
+  "time_end": 65658.63945578231,
+  "text_begin": 384,
+  "text_end": 420,
+  "pronounce_text_begin": 308,
+  "pronounce_text_end": 344
+ },
+ {
+  "text": "需要什么，先搜，再把最相关的几个工具放进清单，多花一轮调用，后面每一轮都省了地方。",
+  "pronounce_text": "需要什么，先搜，再把最相关的几个工具放进清单，多花一轮调用，后面每一轮都省了地方。",
+  "time_begin": 65952.44897959183,
+  "time_end": 73782.06349206349,
+  "text_begin": 428,
+  "text_end": 469,
+  "pronounce_text_begin": 344,
+  "pronounce_text_end": 385
+ },
+ {
+  "text": "还有两点：名字和说明要分得开，两个工具都叫 search，模型就只能靠猜；工具组最好在任务开始时就定好，中途频繁地换，第三集讲的提示缓存就会失效。",
+  "pronounce_text": "还有两点：名字和说明要分得开，两个工具都叫search，模型就只能靠猜;工具组最好在任务开始时就定好，中途频繁地换，第三集讲的提示缓存就会失效。",
+  "time_begin": 74076.5306122449,
+  "time_end": 87776.5306122449,
+  "text_begin": 477,
+  "text_end": 550,
+  "pronounce_text_begin": 385,
+  "pronounce_text_end": 457
+ },
+ {
+  "text": "反过来，工具只有几个的时候，全部直接给它，反而最简单。",
+  "pronounce_text": "反过来，工具只有几个的时候，全部直接给它，反而最简单。",
+  "time_begin": 88078.16326530612,
+  "time_end": 93016.89342403629,
+  "text_begin": 558,
+  "text_end": 585,
+  "pronounce_text_begin": 457,
+  "pronounce_text_end": 484
+ },
+ {
+  "text": "记住：工具不在多，要用再去找。",
+  "pronounce_text": "记住：工具不在多，要用再去找。",
+  "time_begin": 93266.89342403629,
+  "time_end": 96649.88662131519,
+  "text_begin": 593,
+  "text_end": 608,
+  "pronounce_text_begin": 484,
+  "pronounce_text_end": 499
+ }
+]

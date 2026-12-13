@@ -1,0 +1,132 @@
+[
+ {
+  "text": "有了工具，Agent 知道自己能做什么，却不一定知道，这件事在你们公司该怎么做。",
+  "pronounce_text": "有了工具，Agent知道自己能做什么，却不一定知道，这件事在你们公司该怎么做。",
+  "time_begin": 0,
+  "time_end": 6982.086167800454,
+  "text_begin": 0,
+  "text_end": 40,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 39
+ },
+ {
+  "text": "比如报销：发票先核对抬头，超标要附说明，提交前让员工确认。",
+  "pronounce_text": "比如报销：发票先核对抬头，超标要附说明，提交前让员工确认。",
+  "time_begin": 7232.086167800454,
+  "time_end": 12844.19501133787,
+  "text_begin": 48,
+  "text_end": 77,
+  "pronounce_text_begin": 39,
+  "pronounce_text_end": 68
+ },
+ {
+  "text": "这些做法全写进系统提示词？",
+  "pronounce_text": "这些做法全写进系统提示词？",
+  "time_begin": 13094.19501133787,
+  "time_end": 15699.319727891158,
+  "text_begin": 85,
+  "text_end": 98,
+  "pronounce_text_begin": 68,
+  "pronounce_text_end": 81
+ },
+ {
+  "text": "每类事写一大段，上下文又要满了。",
+  "pronounce_text": "每类事写一大段，上下文又要满了。",
+  "time_begin": 15830.204081632653,
+  "time_end": 19143.537414965987,
+  "text_begin": 98,
+  "text_end": 114,
+  "pronounce_text_begin": 81,
+  "pronounce_text_end": 97
+ },
+ {
+  "text": "Skills 的做法是：把做某类事的步骤、资料和脚本，打包成一个文件夹，核心是一个 skill 点 md 说明文件，开头写着名字和简介。",
+  "pronounce_text": "Skills的做法是：把做某类事的步骤、资料和脚本，打包成一个文件夹，核心是一个skill点md说明文件，开头写着名字和简介。",
+  "time_begin": 19393.537414965987,
+  "time_end": 30009.546485260773,
+  "text_begin": 122,
+  "text_end": 190,
+  "pronounce_text_begin": 97,
+  "pronounce_text_end": 160
+ },
+ {
+  "text": "Agent 启动时，只读每个 Skill 的名字和简介，占不了多少地方。",
+  "pronounce_text": "Agent启动时，只读每个Skill的名字和简介，占不了多少地方。",
+  "time_begin": 30295.30612244898,
+  "time_end": 35199.206349206346,
+  "text_begin": 198,
+  "text_end": 234,
+  "pronounce_text_begin": 160,
+  "pronounce_text_end": 193
+ },
+ {
+  "text": "用户说要报销，它发现报销这个 Skill 对得上，才把完整的说明读进来。",
+  "pronounce_text": "用户说要报销，它发现报销这个Skill对得上，才把完整的说明读进来。",
+  "time_begin": 35449.206349206346,
+  "time_end": 41349.206349206346,
+  "text_begin": 242,
+  "text_end": 278,
+  "pronounce_text_begin": 193,
+  "pronounce_text_end": 227
+ },
+ {
+  "text": "说明里提到的资料和脚本，比如报销标准、填表的脚本，用到时再打开。",
+  "pronounce_text": "说明里提到的资料和脚本，比如报销标准、填表的脚本，用到时再打开。",
+  "time_begin": 41632.448979591834,
+  "time_end": 48232.448979591834,
+  "text_begin": 286,
+  "text_end": 318,
+  "pronounce_text_begin": 227,
+  "pronounce_text_end": 259
+ },
+ {
+  "text": "这叫渐进式加载，和上一节按需加载工具，是同一个思路：先看目录，用到再展开。",
+  "pronounce_text": "这叫渐进式加载，和上一节按需加载工具，是同一个思路：先看目录，用到再展开。",
+  "time_begin": 48482.448979591834,
+  "time_end": 55582.448979591834,
+  "text_begin": 326,
+  "text_end": 363,
+  "pronounce_text_begin": 259,
+  "pronounce_text_end": 296
+ },
+ {
+  "text": "那它怎么知道对不对得上？",
+  "pronounce_text": "那它怎么知道对不对得上？",
+  "time_begin": 55832.448979591834,
+  "time_end": 57543.605442176864,
+  "text_begin": 371,
+  "text_end": 383,
+  "pronounce_text_begin": 296,
+  "pronounce_text_end": 308
+ },
+ {
+  "text": "靠的就是那句简介，所以简介要写清楚：这个 Skill 做什么，什么时候用，和第一集写工具说明，是一个道理。",
+  "pronounce_text": "靠的就是那句简介，所以简介要写清楚：这个Skill做什么，什么时候用，和第一集写工具说明，是一个道理。",
+  "time_begin": 57678.36734693877,
+  "time_end": 66959.22902494331,
+  "text_begin": 383,
+  "text_end": 436,
+  "pronounce_text_begin": 308,
+  "pronounce_text_end": 359
+ },
+ {
+  "text": "它和 MCP 不冲突：MCP 给 Agent 接上手脚，Skills 告诉它，这类活该怎么干。",
+  "pronounce_text": "它和MCP不冲突：MCP给Agent接上手脚，Skills告诉它，这类活该怎么干。",
+  "time_begin": 67209.22902494331,
+  "time_end": 75224.60317460317,
+  "text_begin": 444,
+  "text_end": 491,
+  "pronounce_text_begin": 359,
+  "pronounce_text_end": 400
+ },
+ {
+  "text": "记住：手册放架上，用时再翻开。",
+  "pronounce_text": "记住：手册放架上，用时再翻开。",
+  "time_begin": 75513.26530612244,
+  "time_end": 79047.18820861678,
+  "text_begin": 499,
+  "text_end": 514,
+  "pronounce_text_begin": 400,
+  "pronounce_text_end": 415
+ }
+]

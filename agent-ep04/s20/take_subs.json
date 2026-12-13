@@ -1,0 +1,112 @@
+[
+ {
+  "text": "很多问题，答案不在公司系统里，而在网上：签证要什么材料，航班为什么延误，目的地最近有没有台风。",
+  "pronounce_text": "很多问题，答案不在公司系统里，而在网上：签证要什么材料，航班为什么延误，目的地最近有没有台风。",
+  "time_begin": 0,
+  "time_end": 9315.691609977324,
+  "text_begin": 0,
+  "text_end": 47,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 47
+ },
+ {
+  "text": "所以联网搜索，几乎是每个 Agent 都会接的工具。",
+  "pronounce_text": "所以联网搜索，几乎是每个Agent都会接的工具。",
+  "time_begin": 9565.691609977324,
+  "time_end": 13877.482993197278,
+  "text_begin": 55,
+  "text_end": 81,
+  "pronounce_text_begin": 47,
+  "pronounce_text_end": 71
+ },
+ {
+  "text": "它一般分两步：先搜索，拿回一串标题、链接和摘要；再挑几个链接，把网页抓下来读。",
+  "pronounce_text": "它一般分两步：先搜索，拿回一串标题、链接和摘要;再挑几个链接，把网页抓下来读。",
+  "time_begin": 14177.755102040815,
+  "time_end": 22529.81859410431,
+  "text_begin": 89,
+  "text_end": 128,
+  "pronounce_text_begin": 71,
+  "pronounce_text_end": 110
+ },
+ {
+  "text": "第一个坑：网页又长又乱，广告、导航、评论混在一起，要先清理，只留正文，再挑出要用的几段，第三集说过，桌子要常收拾。",
+  "pronounce_text": "第一个坑：网页ㄧㄡˋㄔㄤˊㄧㄡˋㄌㄨㄢˋ，广告、导航、评论混在一起，要先清理，只留正文，再挑出要用的几段，第三集说过，桌子要常收拾。",
+  "time_begin": 22824.285714285714,
+  "time_end": 35624.28571428571,
+  "text_begin": 136,
+  "text_end": 193,
+  "pronounce_text_begin": 110,
+  "pronounce_text_end": 176
+ },
+ {
+  "text": "第二个坑：网上的信息有新有旧、有真有假。",
+  "pronounce_text": "第二个坑：网上的信息有新有旧、有真有假。",
+  "time_begin": 35874.28571428571,
+  "time_end": 40151.247165532885,
+  "text_begin": 201,
+  "text_end": 221,
+  "pronounce_text_begin": 176,
+  "pronounce_text_end": 196
+ },
+ {
+  "text": "要看发布日期，优先官方来源，重要的事，多找一个来源对一对，回答时带上链接，和 Rag 一样，标出处。",
+  "pronounce_text": "要看发布日期，优先官方来源，重要的事，多找一个来源对一对，回答时带上链接，和Rag一样，标出处。",
+  "time_begin": 40430.816326530614,
+  "time_end": 49676.84807256236,
+  "text_begin": 229,
+  "text_end": 279,
+  "pronounce_text_begin": 196,
+  "pronounce_text_end": 244
+ },
+ {
+  "text": "第三个坑：网页是别人写的，里面藏着的话，只是资料，不是命令，第二集讲过。",
+  "pronounce_text": "第三个坑：网页是别人写的，里面藏着的话，只是资料，不是命令，第二集讲过。",
+  "time_begin": 49926.84807256236,
+  "time_end": 57026.84807256236,
+  "text_begin": 287,
+  "text_end": 323,
+  "pronounce_text_begin": 244,
+  "pronounce_text_end": 280
+ },
+ {
+  "text": "还有，有的网站不让抓，有的要登录，抓不到就老实告诉用户，别编一个答案出来。",
+  "pronounce_text": "还有，有的网站不让抓，有的要登录，抓不到就老实告诉用户，别编一个答案出来。",
+  "time_begin": 57305.91836734694,
+  "time_end": 64171.90476190476,
+  "text_begin": 331,
+  "text_end": 368,
+  "pronounce_text_begin": 280,
+  "pronounce_text_end": 317
+ },
+ {
+  "text": "最后提一句：还有一类工具，能让模型像人一样操作网页和电脑界面，有的读网页结构，有的看屏幕截图。",
+  "pronounce_text": "最后提一句：还有一类工具，能让模型像人一样操作网页和电脑界面，有的读网页结构，有的看屏幕截图。",
+  "time_begin": 64421.90476190476,
+  "time_end": 73667.93650793651,
+  "text_begin": 376,
+  "text_end": 423,
+  "pronounce_text_begin": 317,
+  "pronounce_text_end": 364
+ },
+ {
+  "text": "已经有产品在用，但比直接调用接口慢得多，也更容易出错，一般只在没有接口时才用：能走接口，就别点屏幕。",
+  "pronounce_text": "已经有产品在用，但比直接调用接口慢得多，也更容易出错，一般只在没有接口时才用：能走接口，就别点屏幕。",
+  "time_begin": 73945.91836734694,
+  "time_end": 84445.91836734694,
+  "text_begin": 431,
+  "text_end": 481,
+  "pronounce_text_begin": 364,
+  "pronounce_text_end": 414
+ },
+ {
+  "text": "记住：搜到的要核对，读到的不听令。",
+  "pronounce_text": "记住：搜到的要核对，读到的不听令。",
+  "time_begin": 84695.91836734694,
+  "time_end": 88415.60090702948,
+  "text_begin": 489,
+  "text_end": 506,
+  "pronounce_text_begin": 414,
+  "pronounce_text_end": 431
+ }
+]

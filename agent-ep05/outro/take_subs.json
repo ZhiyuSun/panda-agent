@@ -1,0 +1,102 @@
+[
+ {
+  "text": "好，回到开头那场事故，再来一遍。",
+  "pronounce_text": "好，回到开头那场事故，再来一遍。",
+  "time_begin": 0,
+  "time_end": 3533.922902494331,
+  "text_begin": 0,
+  "text_end": 16,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 16
+ },
+ {
+  "text": "团建交给 Agent，它先列了一张计划：先确认谁能去，再定预算，最后订酒店和机票。",
+  "pronounce_text": "团建交给Agent，它先列了一张计划：先确认谁能去，再定预算，最后订酒店和机票。",
+  "time_begin": 3783.922902494331,
+  "time_end": 11021.428571428572,
+  "text_begin": 24,
+  "text_end": 65,
+  "pronounce_text_begin": 16,
+  "pronounce_text_end": 56
+ },
+ {
+  "text": "第一步就发现小王周五走不了，它停下来问你：改到周六，还是小王单独走？",
+  "pronounce_text": "第一步就发现小王周五走不了，它停下来问你：改到周六，还是小王单独走？",
+  "time_begin": 11271.428571428572,
+  "time_end": 17771.428571428572,
+  "text_begin": 73,
+  "text_end": 107,
+  "pronounce_text_begin": 56,
+  "pronounce_text_end": 90
+ },
+ {
+  "text": "你选了周六，它改了计划，接着做。",
+  "pronounce_text": "你选了周六，它改了计划，接着做。",
+  "time_begin": 17920,
+  "time_end": 20896.643990929704,
+  "text_begin": 107,
+  "text_end": 123,
+  "pronounce_text_begin": 90,
+  "pronounce_text_end": 106
+ },
+ {
+  "text": "查三个城市的航班，它派了三个子 Agent 同时查，每个都带着同一份约束：住西湖边，每晚六百以内。",
+  "pronounce_text": "查三个城市的航班，它派了三个子Agent同时查，每个都带着同一份约束：住西湖边，每晚六百以内。",
+  "time_begin": 21146.643990929704,
+  "time_end": 30146.643990929704,
+  "text_begin": 131,
+  "text_end": 180,
+  "pronounce_text_begin": 106,
+  "pronounce_text_end": 153
+ },
+ {
+  "text": "你随时看得到它做到第几步；最后一张机票要等降价，它放到后台盯着，买好了给你发了消息。",
+  "pronounce_text": "你随时看得到它做到第几步;最后一张机票要等降价，它放到后台盯着，买好了给你发了消息。",
+  "time_begin": 30425.918367346938,
+  "time_end": 38743.15192743764,
+  "text_begin": 188,
+  "text_end": 230,
+  "pronounce_text_begin": 153,
+  "pronounce_text_end": 195
+ },
+ {
+  "text": "这一集讲了五件事：工作流还是 Agent、规划、多 Agent 和子 Agent、人在回路，还有长任务。",
+  "pronounce_text": "这一集讲了五件事：工作流还是Agent、规划、多Agent和子Agent、人在回路，还有长任务。",
+  "time_begin": 38993.15192743764,
+  "time_end": 47893.15192743764,
+  "text_begin": 238,
+  "text_end": 290,
+  "pronounce_text_begin": 195,
+  "pronounce_text_end": 243
+ },
+ {
+  "text": "最后留一道思考题：报销审批是一个固定流程，员工提交、经理审批、财务打款。你会把它做成工作流，还是交给 Agent？如果要用模型，你会用在哪一步？",
+  "pronounce_text": "最后留一道思考题：报销审批是一个固定流程，员工提交、经理审批、财务打款。你会把它做成工作流，还是交给Agent？如果要用模型，你会用在哪一步？",
+  "time_begin": 48189.183673469386,
+  "time_end": 61689.183673469386,
+  "text_begin": 298,
+  "text_end": 370,
+  "pronounce_text_begin": 243,
+  "pronounce_text_end": 314
+ },
+ {
+  "text": "评论区聊聊。",
+  "pronounce_text": "评论区聊聊。",
+  "time_begin": 61889.183673469386,
+  "time_end": 63008.231292517004,
+  "text_begin": 370,
+  "text_end": 376,
+  "pronounce_text_begin": 314,
+  "pronounce_text_end": 320
+ },
+ {
+  "text": "下一集，我们讲怎么知道它真的好用：评测、追踪，还有怎么选模型。",
+  "pronounce_text": "下一集，我们讲怎么知道它真的好用：评测、追踪，还有怎么选模型。",
+  "time_begin": 63287.95918367347,
+  "time_end": 69527.0068027211,
+  "text_begin": 384,
+  "text_end": 415,
+  "pronounce_text_begin": 320,
+  "pronounce_text_end": 351
+ }
+]

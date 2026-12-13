@@ -1,0 +1,112 @@
+[
+ {
+  "text": "先分清两个词。",
+  "pronounce_text": "先分清两个词。",
+  "time_begin": 0,
+  "time_end": 1304.8072562358275,
+  "text_begin": 0,
+  "text_end": 7,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 7
+ },
+ {
+  "text": "工作流，是你在代码里把步骤写死：第一步查日历，第二步查航班，第三步订票，模型只负责其中某一步。",
+  "pronounce_text": "工作流，是你在代码里把步骤写死：第一步查日历，第二步查航班，第三步订票，模型只负责其中某一步。",
+  "time_begin": 1554.8072562358275,
+  "time_end": 12019.886621315192,
+  "text_begin": 15,
+  "text_end": 62,
+  "pronounce_text_begin": 7,
+  "pronounce_text_end": 54
+ },
+ {
+  "text": "Agent，是让模型自己决定下一步做什么，调用哪个工具，什么时候停，就是第一集那个循环。",
+  "pronounce_text": "Agent，是让模型自己决定下一步做什么，调用哪个工具，什么时候停，就是第一集那个循环。",
+  "time_begin": 12296.938775510203,
+  "time_end": 20396.938775510203,
+  "text_begin": 70,
+  "text_end": 114,
+  "pronounce_text_begin": 54,
+  "pronounce_text_end": 98
+ },
+ {
+  "text": "工作流的好处是稳：每次都走一样的路，好测试，好排查，也更省钱。",
+  "pronounce_text": "工作流的好处是稳：每次都走一样的路，好测试，好排查，也更省钱。",
+  "time_begin": 20646.938775510203,
+  "time_end": 27046.938775510203,
+  "text_begin": 122,
+  "text_end": 153,
+  "pronounce_text_begin": 98,
+  "pronounce_text_end": 129
+ },
+ {
+  "text": "Agent 的好处是灵活：遇到没想到的情况，它能自己换条路。",
+  "pronounce_text": "Agent的好处是灵活：遇到没想到的情况，它能自己换条路。",
+  "time_begin": 27343.4693877551,
+  "time_end": 32177.70975056689,
+  "text_begin": 161,
+  "text_end": 191,
+  "pronounce_text_begin": 129,
+  "pronounce_text_end": 158
+ },
+ {
+  "text": "所以原则是：能写死的就写死。",
+  "pronounce_text": "所以原则是：能写死的就写死。",
+  "time_begin": 32427.70975056689,
+  "time_end": 35845.532879818595,
+  "text_begin": 199,
+  "text_end": 213,
+  "pronounce_text_begin": 158,
+  "pronounce_text_end": 172
+ },
+ {
+  "text": "步骤固定、每次都一样的，比如报销：核对、填表、确认、提交，就用工作流。",
+  "pronounce_text": "步骤固定、每次都一样的，比如报销：核对、填表、确认、提交，就用工作流。",
+  "time_begin": 36095.532879818595,
+  "time_end": 43895.532879818595,
+  "text_begin": 221,
+  "text_end": 256,
+  "pronounce_text_begin": 172,
+  "pronounce_text_end": 207
+ },
+ {
+  "text": "步骤事先说不清、要看情况走的，比如帮我把这次团建安排好，才交给 Agent。",
+  "pronounce_text": "步骤事先说不清、要看情况走的，比如帮我把这次团建安排好，才交给Agent。",
+  "time_begin": 44192.448979591834,
+  "time_end": 50431.49659863945,
+  "text_begin": 264,
+  "text_end": 302,
+  "pronounce_text_begin": 207,
+  "pronounce_text_end": 244
+ },
+ {
+  "text": "常见的工作流有几种：一步接一步地串起来；先分类，再走不同的分支，第四集的按场景分组就是一种；还有几件互不相干的事同时做，最后汇总。",
+  "pronounce_text": "常见的工作流有几种：一步接一步地串起来;先分类，再走不同的分支，第四集的按场景分组就是一种;还有几件互不相干的事同时做，最后汇总。",
+  "time_begin": 50723.06122448979,
+  "time_end": 64160.294784580496,
+  "text_begin": 310,
+  "text_end": 375,
+  "pronounce_text_begin": 244,
+  "pronounce_text_end": 309
+ },
+ {
+  "text": "实际系统里，两者常常混着用：外面是写死的流程，某一步里面放一个 Agent；或者 Agent 调用的某个工具，里面是一段固定流程。",
+  "pronounce_text": "实际系统里，两者常常混着用：外面是写死的流程，某一步里面放一个Agent; 或者Agent调用的某个工具，里面是一段固定流程。",
+  "time_begin": 64437.3469387755,
+  "time_end": 75837.3469387755,
+  "text_begin": 383,
+  "text_end": 448,
+  "pronounce_text_begin": 309,
+  "pronounce_text_end": 372
+ },
+ {
+  "text": "记住：能写死就写死，说不清再交给它。",
+  "pronounce_text": "记住：能写死就写死，说不清再交给它。",
+  "time_begin": 76087.3469387755,
+  "time_end": 80317.86848072562,
+  "text_begin": 456,
+  "text_end": 474,
+  "pronounce_text_begin": 372,
+  "pronounce_text_end": 390
+ }
+]

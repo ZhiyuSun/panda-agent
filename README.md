@@ -35,6 +35,10 @@
 
 见 [agent-ep04/](agent-ep04)：「连接」，MCP、工具太多怎么办、Skills、写代码跑代码、联网搜索，9 分 18 秒。
 
+## Agent 开发篇 · 第 5 集
+
+见 [agent-ep05/](agent-ep05)：「分工」，工作流还是 Agent、规划、多 Agent 与子 Agent、人在回路、长任务，8 分 36 秒。
+
 ## 仓库结构
 
 ```

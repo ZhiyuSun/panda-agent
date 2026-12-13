@@ -1,0 +1,92 @@
+[
+ {
+  "text": "复杂的活，上来就动手，容易出事，开头那一口气订五张票就是。",
+  "pronounce_text": "复杂的活，上来就动手，容易出事，开头那一口气订五张票就是。",
+  "time_begin": 0,
+  "time_end": 6355.14739229025,
+  "text_begin": 0,
+  "text_end": 29,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 29
+ },
+ {
+  "text": "更稳的做法是先规划：让模型先把任务拆成步骤，写成一张清单，再一项一项去做。",
+  "pronounce_text": "更稳的做法是先规划：让模型先把任务拆成步骤，写成一张清单，再一项一项去做。",
+  "time_begin": 6605.14739229025,
+  "time_end": 13958.75283446712,
+  "text_begin": 37,
+  "text_end": 74,
+  "pronounce_text_begin": 29,
+  "pronounce_text_end": 66
+ },
+ {
+  "text": "比如：一，确认每个人哪天能走；二，定预算；三，订酒店和会议室；四，按酒店的位置订机票。",
+  "pronounce_text": "比如：一，确认每个人哪天能走;二，定预算;三，订酒店和会议室;四，按酒店的位置订机票。",
+  "time_begin": 14256.122448979591,
+  "time_end": 23653.083900226757,
+  "text_begin": 82,
+  "text_end": 125,
+  "pronounce_text_begin": 66,
+  "pronounce_text_end": 109
+ },
+ {
+  "text": "这张清单有三个好处：顺序对了，先确认人，再花钱；你能在动手前看一眼，不对就改；做到哪了，一目了然。",
+  "pronounce_text": "这张清单有三个好处：顺序对了，先确认人，再花钱;你能在动手前看一眼，不对就改;做到哪了，一目了然。",
+  "time_begin": 23947.551020408166,
+  "time_end": 34247.551020408166,
+  "text_begin": 133,
+  "text_end": 182,
+  "pronounce_text_begin": 109,
+  "pronounce_text_end": 158
+ },
+ {
+  "text": "但计划不是定了就不改。",
+  "pronounce_text": "但计划不是定了就不改。",
+  "time_begin": 34497.551020408166,
+  "time_end": 36649.88662131519,
+  "text_begin": 190,
+  "text_end": 201,
+  "pronounce_text_begin": 158,
+  "pronounce_text_end": 169
+ },
+ {
+  "text": "做第一步就发现小王周五走不了，后面的步骤就要跟着改，这叫重新规划。",
+  "pronounce_text": "做第一步就发现小王周五走不了，后面的步骤就要跟着改，这叫重新规划。",
+  "time_begin": 36930.40816326531,
+  "time_end": 43204.28571428572,
+  "text_begin": 209,
+  "text_end": 242,
+  "pronounce_text_begin": 169,
+  "pronounce_text_end": 202
+ },
+ {
+  "text": "所以清单要放在 Agent 看得见的地方，每做完一步，就对照一下：结果和预想的一样吗？计划要不要改？",
+  "pronounce_text": "所以清单要放在Agent看得见的地方，每做完一步，就对照一下：结果和预想的一样吗？计划要不要改？",
+  "time_begin": 43454.28571428572,
+  "time_end": 52354.28571428572,
+  "text_begin": 250,
+  "text_end": 300,
+  "pronounce_text_begin": 202,
+  "pronounce_text_end": 250
+ },
+ {
+  "text": "也别过度规划：三步就能做完的事，直接做就好；计划写得太细，后面一变，就全作废了。",
+  "pronounce_text": "也别过度规划：三步就能做完的事，直接做就好;计划写得太细，后面一变，就全作废了。",
+  "time_begin": 52656.1224489796,
+  "time_end": 60556.1224489796,
+  "text_begin": 308,
+  "text_end": 348,
+  "pronounce_text_begin": 250,
+  "pronounce_text_end": 290
+ },
+ {
+  "text": "记住：先拆步骤再动手，边做边对照，该改就改。",
+  "pronounce_text": "记住：先拆步骤再动手，边做边对照，该改就改。",
+  "time_begin": 60806.1224489796,
+  "time_end": 65675.19274376419,
+  "text_begin": 356,
+  "text_end": 378,
+  "pronounce_text_begin": 290,
+  "pronounce_text_end": 312
+ }
+]

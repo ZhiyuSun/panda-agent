@@ -1,0 +1,82 @@
+[
+ {
+  "text": "公司让出差助手安排一次团建：五个人，从三个城市出发，周五到杭州，住同一家酒店，再订一间会议室。",
+  "pronounce_text": "公司让出差助手安排一次团建：五个人，从三个城市出发，周五到杭州，住同一家酒店，再订一间会议室。",
+  "time_begin": 0,
+  "time_end": 9350.521541950113,
+  "text_begin": 0,
+  "text_end": 47,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 47
+ },
+ {
+  "text": "你把整件事一句话丢给它，它一口气订了五张机票，订完才发现，小王周五有会，根本走不了。",
+  "pronounce_text": "你把整件事一句话丢给它，它一口气订了五张机票，订完才发现，小王周五有会，根本走不了。",
+  "time_begin": 9632.448979591836,
+  "time_end": 17055.714285714283,
+  "text_begin": 55,
+  "text_end": 97,
+  "pronounce_text_begin": 47,
+  "pronounce_text_end": 89
+ },
+ {
+  "text": "你想，那就拆成几个 Agent 吧：一个订票，一个订酒店，一个管预算。",
+  "pronounce_text": "你想，那就拆成几个Agent吧：一个订票，一个订酒店，一个管预算。",
+  "time_begin": 17305.714285714283,
+  "time_end": 23305.714285714283,
+  "text_begin": 105,
+  "text_end": 140,
+  "pronounce_text_begin": 89,
+  "pronounce_text_end": 122
+ },
+ {
+  "text": "结果订票的以为酒店在市区，订酒店的以为大家住机场附近，管预算的等着它俩先报数，谁也没动。",
+  "pronounce_text": "结果订票的以为酒店在市区，订酒店的以为大家住机场附近，管预算的等着它俩先报数，谁也没动。",
+  "time_begin": 23581.836734693876,
+  "time_end": 32305.419501133787,
+  "text_begin": 148,
+  "text_end": 192,
+  "pronounce_text_begin": 122,
+  "pronounce_text_end": 166
+ },
+ {
+  "text": "忙了半个小时，你连它做到哪一步都不知道。",
+  "pronounce_text": "忙了半个小时，你连它做到哪一步都不知道。",
+  "time_begin": 32555.419501133787,
+  "time_end": 35682.993197278905,
+  "text_begin": 200,
+  "text_end": 220,
+  "pronounce_text_begin": 166,
+  "pronounce_text_end": 186
+ },
+ {
+  "text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "pronounce_text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "time_begin": 35932.993197278905,
+  "time_end": 39246.32653061224,
+  "text_begin": 228,
+  "text_end": 246,
+  "pronounce_text_begin": 186,
+  "pronounce_text_end": 204
+ },
+ {
+  "text": "前四集，我们拼好了循环，装上了保险，管好了记性，接上了工具。",
+  "pronounce_text": "前四集，我们拼好了循环，装上了保险，管好了记性，接上了工具。",
+  "time_begin": 39542.65306122449,
+  "time_end": 45595.9410430839,
+  "text_begin": 254,
+  "text_end": 284,
+  "pronounce_text_begin": 204,
+  "pronounce_text_end": 234
+ },
+ {
+  "text": "这一集，我们讲复杂的活怎么组织：哪些写死，哪些交给它，怎么先计划，怎么分工，人又该在哪里插手。",
+  "pronounce_text": "这一集，我们讲复杂的活怎么组织：哪些写死，哪些交给它，怎么先计划，怎么分工，人又该在哪里插手。",
+  "time_begin": 45845.9410430839,
+  "time_end": 55382.22222222222,
+  "text_begin": 292,
+  "text_end": 339,
+  "pronounce_text_begin": 234,
+  "pronounce_text_end": 281
+ }
+]

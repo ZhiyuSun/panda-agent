@@ -1,0 +1,112 @@
+[
+ {
+  "text": "那拆成多个 Agent，好不好？",
+  "pronounce_text": "那拆成多个Agent，好不好？",
+  "time_begin": 0,
+  "time_end": 1966.5759637188212,
+  "text_begin": 0,
+  "text_end": 16,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 15
+ },
+ {
+  "text": "先说清楚：多 Agent，就是同时跑好几个模型，各自有自己的上下文，由代码来协调。",
+  "pronounce_text": "先说清楚：多Agent，就是同时跑好几个模型，各自有自己的上下文，由代码来协调。",
+  "time_begin": 2216.575963718821,
+  "time_end": 9198.662131519275,
+  "text_begin": 24,
+  "text_end": 65,
+  "pronounce_text_begin": 15,
+  "pronounce_text_end": 55
+ },
+ {
+  "text": "拆开确实有好处。",
+  "pronounce_text": "拆开确实有好处。",
+  "time_begin": 9448.662131519275,
+  "time_end": 11090.158730158731,
+  "text_begin": 73,
+  "text_end": 81,
+  "pronounce_text_begin": 55,
+  "pronounce_text_end": 63
+ },
+ {
+  "text": "一是并行：互不相干的几件事，比如分别查三个城市的航班，可以同时查，更快。",
+  "pronounce_text": "一是并行：互不相干的几件事，比如分别查三个城市的航班，可以同时查，更快。",
+  "time_begin": 11382.65306122449,
+  "time_end": 18771.08843537415,
+  "text_begin": 89,
+  "text_end": 125,
+  "pronounce_text_begin": 63,
+  "pronounce_text_end": 99
+ },
+ {
+  "text": "二是隔离：一个子任务要翻很多资料，就让子 Agent 在自己的上下文里翻，最后只交回一段结论，主 Agent 的桌子保持干净。",
+  "pronounce_text": "二是隔离：一个子任务要翻很多资料，就让子Agent在自己的上下文里翻，最后只交回一段结论，主Agent的桌子保持干净。",
+  "time_begin": 19021.08843537415,
+  "time_end": 29567.437641723358,
+  "text_begin": 133,
+  "text_end": 196,
+  "pronounce_text_begin": 99,
+  "pronounce_text_end": 158
+ },
+ {
+  "text": "但它也有代价：每个 Agent 都要重新读一遍说明和背景，互相传话也要花 token，总消耗往往是单个 Agent 的好几倍。",
+  "pronounce_text": "但它也有代价：每个Agent都要重新读一遍说明和背景，互相传话也要花token，总消耗往往是单个Agent的好几倍。",
+  "time_begin": 29851.22448979592,
+  "time_end": 40246.643990929704,
+  "text_begin": 204,
+  "text_end": 267,
+  "pronounce_text_begin": 158,
+  "pronounce_text_end": 216
+ },
+ {
+  "text": "更麻烦的是信息断了：每个 Agent 只看到自己那一份，订票的和订酒店的，各自假设了酒店在哪，开头那场事故就是这么来的。",
+  "pronounce_text": "更麻烦的是信息断了：每个Agent只看到自己那一份，订票的和订酒店的，各自假设了酒店在哪，开头那场事故就是这么来的。",
+  "time_begin": 40535.30612244898,
+  "time_end": 51557.66439909297,
+  "text_begin": 275,
+  "text_end": 335,
+  "pronounce_text_begin": 216,
+  "pronounce_text_end": 274
+ },
+ {
+  "text": "所以常见的做法，是一个主 Agent 带几个子 Agent。",
+  "pronounce_text": "所以常见的做法，是一个主Agent带几个子Agent。",
+  "time_begin": 51807.66439909297,
+  "time_end": 56676.73469387755,
+  "text_begin": 343,
+  "text_end": 373,
+  "pronounce_text_begin": 274,
+  "pronounce_text_end": 301
+ },
+ {
+  "text": "主 Agent 掌握全局，做决定；子 Agent 只干边界清楚、能独立完成的活，干完交回结果。",
+  "pronounce_text": "主Agent掌握全局，做决定;子Agent只干边界清楚、能独立完成的活，干完交回结果。",
+  "time_begin": 56966.32653061225,
+  "time_end": 66096.25850340136,
+  "text_begin": 381,
+  "text_end": 428,
+  "pronounce_text_begin": 301,
+  "pronounce_text_end": 344
+ },
+ {
+  "text": "派活的时候要交代清楚：做什么，有哪些约束，交回什么样的结果；比如酒店定在西湖边，预算每晚六百，就要明明白白写进去。",
+  "pronounce_text": "派活的时候要交代清楚：做什么，有哪些约束，交回什么样的结果;比如酒店定在西湖边，预算每晚六百，就要明明白白写进去。",
+  "time_begin": 66396.5306122449,
+  "time_end": 78127.09750566893,
+  "text_begin": 436,
+  "text_end": 493,
+  "pronounce_text_begin": 344,
+  "pronounce_text_end": 401
+ },
+ {
+  "text": "记住：一个能干完就一个，要拆就拆得清清楚楚。",
+  "pronounce_text": "记住：一个能干完就一个，要拆就拆得清清楚楚。",
+  "time_begin": 78377.09750566893,
+  "time_end": 82468.29931972788,
+  "text_begin": 501,
+  "text_end": 523,
+  "pronounce_text_begin": 401,
+  "pronounce_text_end": 423
+ }
+]

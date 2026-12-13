@@ -1,0 +1,122 @@
+[
+ {
+  "text": "有些活，一时半会儿做不完。",
+  "pronounce_text": "有些活，一时半会儿做不完。",
+  "time_begin": 0,
+  "time_end": 2338.0952380952385,
+  "text_begin": 0,
+  "text_end": 13,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 13
+ },
+ {
+  "text": "比如盯着一张机票，降到八百就买；或者把全公司上个月的差旅报销，整理一遍。",
+  "pronounce_text": "比如盯着一张机票，降到八百就买;或者把全公司上个月的差旅报销，整理一遍。",
+  "time_begin": 2588.0952380952385,
+  "time_end": 9721.111111111111,
+  "text_begin": 21,
+  "text_end": 57,
+  "pronounce_text_begin": 13,
+  "pronounce_text_end": 49
+ },
+ {
+  "text": "这时候，不能让用户一直开着聊天窗口干等。",
+  "pronounce_text": "这时候，不能让用户一直开着聊天窗口干等。",
+  "time_begin": 9971.111111111111,
+  "time_end": 13354.104308390022,
+  "text_begin": 65,
+  "text_end": 85,
+  "pronounce_text_begin": 49,
+  "pronounce_text_end": 69
+ },
+ {
+  "text": "做法是放到后台去跑：任务在服务器上接着干，用户该干嘛干嘛。",
+  "pronounce_text": "做法是放到后台去跑：任务在服务器上接着干，用户ㄍㄞˉㄍㄢˋㄇㄚˊㄍㄢˋㄇㄚˊ。",
+  "time_begin": 13655.30612244898,
+  "time_end": 19555.30612244898,
+  "text_begin": 93,
+  "text_end": 122,
+  "pronounce_text_begin": 69,
+  "pronounce_text_end": 108
+ },
+ {
+  "text": "后台任务要做好四件事。",
+  "pronounce_text": "后台任务要做好四件事。",
+  "time_begin": 19805.30612244898,
+  "time_end": 22143.401360544216,
+  "text_begin": 130,
+  "text_end": 141,
+  "pronounce_text_begin": 108,
+  "pronounce_text_end": 119
+ },
+ {
+  "text": "第一，进度要存下来：做到哪一步、结果是什么都记账，机器重启了也能接着跑，这就是第二集的断点续跑。",
+  "pronounce_text": "第一，进度要存下来：做到哪一步、结果是什么都记账，机器重启了也能接着跑，这就是第二集的断点续跑。",
+  "time_begin": 22393.401360544216,
+  "time_end": 31793.401360544216,
+  "text_begin": 149,
+  "text_end": 197,
+  "pronounce_text_begin": 119,
+  "pronounce_text_end": 167
+ },
+ {
+  "text": "第二，要有边界：最多跑多久，最多花多少钱，到了就停。",
+  "pronounce_text": "第二，要有边界：最多跑多久，最多花多少钱，到了就停。",
+  "time_begin": 32071.632653061224,
+  "time_end": 37416.71201814059,
+  "text_begin": 205,
+  "text_end": 231,
+  "pronounce_text_begin": 167,
+  "pronounce_text_end": 193
+ },
+ {
+  "text": "第三，做完要通知，附上结果；做不下去了也要通知，说清卡在哪，需要用户做什么。",
+  "pronounce_text": "第三，做完要通知，附上结果;做不下去了也要通知，说清卡在哪，需要用户做什么。",
+  "time_begin": 37666.71201814059,
+  "time_end": 45266.71201814059,
+  "text_begin": 239,
+  "text_end": 277,
+  "pronounce_text_begin": 193,
+  "pronounce_text_end": 231
+ },
+ {
+  "text": "第四，用户随时能查进度，也能随时取消。",
+  "pronounce_text": "第四，用户随时能查进度，也能随时取消。",
+  "time_begin": 45516.71201814059,
+  "time_end": 49607.91383219954,
+  "text_begin": 285,
+  "text_end": 304,
+  "pronounce_text_begin": 231,
+  "pronounce_text_end": 250
+ },
+ {
+  "text": "盯降价这种活，还有更省的做法：不用让模型一直盯着，写个程序定时查价格，价格到了，再叫醒 Agent 去下单。",
+  "pronounce_text": "盯降价这种活，还有更省的做法：不用让模型一直盯着，写个程序定时查价格，价格到了，再叫醒Agent去下单。",
+  "time_begin": 49887.142857142855,
+  "time_end": 59887.142857142855,
+  "text_begin": 312,
+  "text_end": 366,
+  "pronounce_text_begin": 250,
+  "pronounce_text_end": 302
+ },
+ {
+  "text": "这又回到了第一节：能写死的就写死。",
+  "pronounce_text": "这又回到了第一节：能写死的就写死。",
+  "time_begin": 60137.142857142855,
+  "time_end": 64414.10430839002,
+  "text_begin": 374,
+  "text_end": 391,
+  "pronounce_text_begin": 302,
+  "pronounce_text_end": 319
+ },
+ {
+  "text": "记住：放后台要记账，有边界，有通知。",
+  "pronounce_text": "记住：放后台要记账，有边界，有通知。",
+  "time_begin": 64664.10430839002,
+  "time_end": 68639.20634920635,
+  "text_begin": 399,
+  "text_end": 417,
+  "pronounce_text_begin": 319,
+  "pronounce_text_end": 337
+ }
+]

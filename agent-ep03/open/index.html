@@ -8,7 +8,7 @@ canvas{display:block}
 </style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
 <script>
-// 熊猫小课 · Agent 篇 第 3 集 · open
+// 熊猫小课 · Agent 开发篇 第 3 集 · open
 // Monochrome line art on warm paper, one red accent; a chibi panda host drawn in code.
 const W = 1920, H = 1080, TAU = Math.PI * 2, FPS = 30;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -218,16 +218,16 @@ function chrome(t) {
   const [ch] = chapterAt(t), a = eo(prog(t, ch[0], .4));
   txt("EP3", 56, 76, 46, { f: 'JB', w: 500, col: P.red });
   ctx.save(); ctx.globalAlpha = 0.35 + 0.65 * a; txt(ch[2], 150, 72, 30, { w: 700 }); ctx.restore();
-  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 300, 56, 9, 0, TAU); ctx.fill();
-  txt('Agent 篇 · 第 3 集', W - 280, 66, 30, { w: 700, col: '#2f2c28' });
-  txt('熊猫小课 · 开场', W - 300, 108, 22, { w: 500, col: P.grey });
+  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 360, 56, 9, 0, TAU); ctx.fill();
+  txt('Agent 开发篇 · 第 3 集', W - 340, 66, 30, { w: 700, col: '#2f2c28' });
+  txt('熊猫小课 · 开场', W - 360, 108, 22, { w: 500, col: P.grey });
 }
 let SEASON = null;
 function seasonBar(t) {   // top-right: which section of the episode this is (B站 chapters handle navigation)
   if (!SEASON) { ctx.fillStyle = 'rgba(29,27,31,0.08)'; ctx.fillRect(0, H - 6, W, 6); ctx.fillStyle = P.red; ctx.fillRect(0, H - 6, W * clamp(t / DUR), 6); return; }
   const n = 5, p = SEASON.part;
   for (let i = 1; i <= n; i++) {
-    const x = W - 296 + (i - 1) * 24, y = 138, done = i < p || p > n, cur = i === p;
+    const x = W - 356 + (i - 1) * 24, y = 138, done = i < p || p > n, cur = i === p;
     if (cur) { fs(E(x, y, 8, 8), P.red, 0); }
     else if (done) { fs(E(x, y, 6.5, 6.5), '#3a363a', 0); }
     else { fs(E(x, y, 6, 6), null, 2.5, '#a59e92'); }
@@ -532,7 +532,7 @@ function sceneHello(t) {
   if (out > 0) { ctx.save(); ctx.globalAlpha *= out;
     withPop(t, C.me - 0.1, 560, 520, () => { arrow([[470, 560], [450, 600], [430, 620], [410, 640]], 1, P.red, 5); ctx.save(); ctx.translate(560, 520); ctx.rotate(-0.06); fs(RR(-110, -50, 220, 100, 50), P.red, 0); txt('我是黑白', 0, 14, 40, { align: 'center', col: P.fill }); ctx.restore(); });
     withPop(t, C.title - 0.2, 1200, 400, () => txt('熊猫小课', 1200, 430, 150, { w: 900, align: 'center' }));
-    withPop(t, C.title + 0.3, 1200, 560, () => { fs(RR(990, 510, 420, 80, 40), P.red, 0); txt('Agent 篇 · 第 3 集', 1200, 565, 40, { align: 'center', col: P.fill }); });
+    withPop(t, C.title + 0.3, 1200, 560, () => { fs(RR(940, 510, 520, 80, 40), P.red, 0); txt('Agent 开发篇 · 第 3 集', 1200, 565, 40, { align: 'center', col: P.fill }); });
     ctx.restore(); }
   if (t > C.last - 0.3 && t < C.mem - 0.2) {
     withPop(t, C.last - 0.2, 1200, 290, () => txt('上一集', 1200, 300, 40, { align: 'center', col: P.soft }));

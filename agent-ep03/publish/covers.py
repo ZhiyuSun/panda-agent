@@ -18,7 +18,7 @@ def cover(name, crop_w, crop_h, out_w, out_h, big, pill):
         d.text((x, y), s, font=f, fill=c)
         if c == RED: d.rounded_rectangle((x, y + big * 1.3, x + d.textlength(s, font=f), y + big * 1.3 + big * 0.09), radius=6, fill=RED)
         x += d.textlength(s, font=f)
-    pf = font(pill); label = '熊猫小课 · Agent 篇 第 3 集'; lw = d.textlength(label, font=pf)
+    pf = font(pill); label = '熊猫小课 · Agent 开发篇 第 3 集'; lw = d.textlength(label, font=pf)
     py = y + int(big * 1.62); px = (out_w - lw) / 2
     d.rounded_rectangle((px - pill * 0.8, py, px + lw + pill * 0.8, py + pill * 1.75), radius=int(pill * 0.9), fill=RED)
     d.text((px, py + pill * 0.22), label, font=pf, fill=PAPER)

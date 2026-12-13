@@ -38,7 +38,7 @@ function sceneHello(t) {
   if (out > 0) { ctx.save(); ctx.globalAlpha *= out;
     withPop(t, C.me - 0.1, 560, 520, () => { arrow([[470, 560], [450, 600], [430, 620], [410, 640]], 1, P.red, 5); ctx.save(); ctx.translate(560, 520); ctx.rotate(-0.06); fs(RR(-110, -50, 220, 100, 50), P.red, 0); txt('我是黑白', 0, 14, 40, { align: 'center', col: P.fill }); ctx.restore(); });
     withPop(t, C.title - 0.2, 1200, 400, () => txt('熊猫小课', 1200, 430, 150, { w: 900, align: 'center' }));
-    withPop(t, C.title + 0.3, 1200, 560, () => { fs(RR(990, 510, 420, 80, 40), P.red, 0); txt('Agent 篇 · 第 3 集', 1200, 565, 40, { align: 'center', col: P.fill }); });
+    withPop(t, C.title + 0.3, 1200, 560, () => { fs(RR(940, 510, 520, 80, 40), P.red, 0); txt('Agent 开发篇 · 第 3 集', 1200, 565, 40, { align: 'center', col: P.fill }); });
     ctx.restore(); }
   if (t > C.last - 0.3 && t < C.mem - 0.2) {
     withPop(t, C.last - 0.2, 1200, 290, () => txt('上一集', 1200, 300, 40, { align: 'center', col: P.soft }));

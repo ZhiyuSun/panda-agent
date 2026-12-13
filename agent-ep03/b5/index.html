@@ -216,16 +216,16 @@ function chrome(t) {
   const [ch] = chapterAt(t), a = eo(prog(t, ch[0], .4));
   txt(CHAPTERS()[0][1], 56, 76, 46, { f: 'JB', w: 500, col: P.red });
   ctx.save(); ctx.globalAlpha = 0.35 + 0.65 * a; txt(ch[2], 124, 72, 30, { w: 700 }); ctx.restore();
-  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 300, 56, 9, 0, TAU); ctx.fill();
-  txt('Agent 篇 · 第 3 集', W - 280, 66, 30, { w: 700, col: '#2f2c28' });
-  txt('熊猫小课 · 第 5 节', W - 300, 108, 22, { w: 500, col: P.grey });
+  ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(W - 360, 56, 9, 0, TAU); ctx.fill();
+  txt('Agent 开发篇 · 第 3 集', W - 340, 66, 30, { w: 700, col: '#2f2c28' });
+  txt('熊猫小课 · 第 5 节', W - 360, 108, 22, { w: 500, col: P.grey });
 }
 let SEASON = null;
 function seasonBar(t) {   // top-right: which section of the episode this is (B站 chapters handle navigation)
   if (!SEASON) { ctx.fillStyle = 'rgba(29,27,31,0.08)'; ctx.fillRect(0, H - 6, W, 6); ctx.fillStyle = P.red; ctx.fillRect(0, H - 6, W * clamp(t / DUR), 6); return; }
   const n = 5, p = SEASON.part;
   for (let i = 1; i <= n; i++) {
-    const x = W - 296 + (i - 1) * 24, y = 138, done = i < p || p > n, cur = i === p;
+    const x = W - 356 + (i - 1) * 24, y = 138, done = i < p || p > n, cur = i === p;
     if (cur) { fs(E(x, y, 8, 8), P.red, 0); }
     else if (done) { fs(E(x, y, 6.5, 6.5), '#3a363a', 0); }
     else { fs(E(x, y, 6, 6), null, 2.5, '#a59e92'); }

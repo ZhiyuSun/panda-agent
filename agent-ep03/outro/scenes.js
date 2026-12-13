@@ -4,7 +4,7 @@ const NAMES = ['上下文窗口', '收拾上下文', '长期记忆', 'RAG', '成
 function sceneReplay(t) {
   const G = C.g, R = [C.r1, C.r2, C.r3, C.r4], out = 1 - prog(t, G[5] - 0.4, .4);
   if (out > 0) { ctx.save(); ctx.globalAlpha *= out;
-    withPop(t, C.back - 0.1, 1200, 170, () => { stamp('事故重演', 1530, 175, C.back, t, -0.06); txt('同一场事故，再来一遍', 1100, 180, 44, { w: 900, align: 'center' }); });
+    withPop(t, C.back - 0.1, 1200, 170, () => { stamp('事故重演', 1470, 190, C.back, t, -0.06); txt('同一场事故，再来一遍', 1100, 180, 44, { w: 900, align: 'center' }); });
     ROWS.forEach(([bad, fix], i) => { const t0 = R[i], y = 320 + i * 120; if (t < t0 - 0.15) return;
       ctx.save(); ctx.globalAlpha *= eo(prog(t, t0 - 0.15, .3));
       txt(bad, 620, y, 34, { col: P.red });

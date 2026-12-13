@@ -12,10 +12,13 @@ s = s.replace("else if (eyes === 'flat')", "else if (eyes === 'swirl') { swirlEy
 s = s.replace("  if (hat) { ctx.save();", "  if (o.note) headNote(o.note, o.noteK ?? 1);\n  if (hat) { ctx.save();")
 s = s.replace("txt('05', 56, 76, 46", f"txt({json.dumps(num)}, 56, 76, 46")
 if not re.match(r'^\d', num): s = s.replace("txt(ch[2], 124, 72, 30, { w: 700 })", "txt(ch[2], 150, 72, 30, { w: 700 })")
-s = s.replace("'Agent 篇 · 第 1 集'", "'Agent 篇 · 第 3 集'")
+s = s.replace("'Agent 篇 · 第 1 集'", "'Agent 开发篇 · 第 3 集'")
 sub = {0: '开场', 6: '回顾'}.get(part, f'第 {part} 节')
 s = re.sub(r"txt\('熊猫小课 · [^']*', W - 300, 108", f"txt('熊猫小课 · {sub}', W - 300, 108", s)
-s = s.replace("// 熊猫小课 · 第一季 第 5 节 · 工具出错了怎么办", f"// 熊猫小课 · Agent 篇 第 3 集 · {d}")
+s = s.replace("// 熊猫小课 · 第一季 第 5 节 · 工具出错了怎么办", f"// 熊猫小课 · Agent 开发篇 第 3 集 · {d}")
+# the longer 「Agent 开发篇」 marker: shift the top-right block 60px left
+for a, b in [("ctx.arc(W - 300, 56, 9, 0, TAU)", "ctx.arc(W - 360, 56, 9, 0, TAU)"), ("txt('Agent 开发篇 · 第 3 集', W - 280,", "txt('Agent 开发篇 · 第 3 集', W - 340,"), (", W - 300, 108, 22,", ", W - 360, 108, 22,"), ("const x = W - 296 + (i - 1) * 24", "const x = W - 356 + (i - 1) * 24")]:
+    assert a in s, a; s = s.replace(a, b)
 open(f'/home/claude/ep3/{d}/index.html', 'w').write(s)
 json.dump({'part': part}, open(f'/home/claude/ep3/{d}/season.json', 'w'))
 chars = ''.join(sorted(set(c for c in s if ord(c) > 127)))

@@ -699,7 +699,7 @@ function sceneCover(t) {
   bubble(700, 400, '酒店在市区？', 0, 5, 30, P.red);
   bubble(1220, 400, '住机场附近？', 0, 5, 30, P.red);
   spinner(690, 560, 20, 1.3); spinner(1230, 560, 20, 2.1);
-  setPanda({ bob: 0, tilt: 0.06, look: [0, -0.2], amt: 0, eyes: 'swirl', brows: 1, mouth: 'o', armR: POSE.cheeks, armL: POSE.cheeks });
+  setPanda({ bob: 0, tilt: -0.04, look: [0, 0], amt: 0, eyes: 'flat', brows: -1, mouth: 'flat', armR: POSE.shrug, armL: POSE.shrug });
 }
 function allScenes() { return [[0, sceneCover, null, 0]]; }
 function runScene(fn, t, tf, alpha = 1) { PSLOT = null; ctx.save(); ctx.globalAlpha = alpha; tf(); fn(t); ctx.restore(); return PSLOT; }

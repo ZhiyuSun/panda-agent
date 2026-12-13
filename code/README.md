@@ -7,6 +7,7 @@
 | 第 1 集 · 循环里的零件 | [ep01-minimal-agent](ep01-minimal-agent) | 一个约 130 行的最小 Agent：while 循环、工具说明书、解析调用单、校验、错误回传、结果截断 |
 | 第 2 集 · 五道保险 | [ep02-five-safeguards](ep02-five-safeguards) | 出差助手 + 假的订票/支付/邮件：重试与幂等、记账续跑、防打转、确认与预算、防注入；附思考题答案 |
 | 第 3 集 · 记性 | [ep03-memory](ep03-memory) | 同一段对话两种做法对比：token 计数、截断/摘要/压缩、长期记忆文件、无依赖小 RAG、计费器；附思考题答案 |
+| 第 4 集 · 连接 | [ep04-connect](ep04-connect) | MCP 式迷你服务器与客户端、工具分组与按需搜索、Skill 加载、沙箱里跑代码、假联网搜索；附思考题答案 |
 
 ## 第 1 集：最小 Agent
 

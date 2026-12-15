@@ -1,0 +1,102 @@
+[
+ {
+  "text": "两个都是真的能干活的 Agent，为什么一个一百来行，一个一百多万行？",
+  "pronounce_text": "两个都是真的能干活的Agent，为什么一个一百ㄌㄞˊㄏㄤˊ，一个一百多ㄨㄢˋㄏㄤˊ？",
+  "time_begin": 0,
+  "time_end": 5496.009070294785,
+  "text_begin": 0,
+  "text_end": 35,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 42
+ },
+ {
+  "text": "因为它们在取舍上，站在了两头。",
+  "pronounce_text": "因为它们在取舍上，站在了两头。",
+  "time_begin": 5746.009070294785,
+  "time_end": 8606.55328798186,
+  "text_begin": 43,
+  "text_end": 58,
+  "pronounce_text_begin": 42,
+  "pronounce_text_end": 57
+ },
+ {
+  "text": "mini S W E agent 求简单：只有一个 bash，所以几乎接什么模型都行，也很好读、好改，研究人员拿它跑评测正合适。",
+  "pronounce_text": "mini S W E agent求简单：只有一个bash，所以几乎接什么模型都行，也很好读、好改，研究人员拿它跑评测正合适。",
+  "time_begin": 8901.020408163266,
+  "time_end": 18704.331065759638,
+  "text_begin": 66,
+  "text_end": 130,
+  "pronounce_text_begin": 57,
+  "pronounce_text_end": 119
+ },
+ {
+  "text": "它的安全，主要交给外面：放进 Docker 这类容器里跑；交互模式下，命令可以先让你确认。",
+  "pronounce_text": "它的安全，主要交给外面：放进Docker这类容器里跑;交互模式下，命令可以先让你确认。",
+  "time_begin": 18984.285714285714,
+  "time_end": 25984.285714285714,
+  "text_begin": 138,
+  "text_end": 183,
+  "pronounce_text_begin": 119,
+  "pronounce_text_end": 162
+ },
+ {
+  "text": "Codex 求稳：它要装在大量用户自己的电脑上直接跑，所以沙箱、审批、权限，都得自己做，还要在三种操作系统上各做一遍。",
+  "pronounce_text": "Codex求稳：它要装在大量用户自己的电脑上直接跑，所以沙箱、审批、权限，ㄉㄡˉㄉㄟˇ自己做，还要在三种操作系统上各做一遍。",
+  "time_begin": 26272.448979591834,
+  "time_end": 37410.907029478454,
+  "text_begin": 191,
+  "text_end": 250,
+  "pronounce_text_begin": 162,
+  "pronounce_text_end": 224
+ },
+ {
+  "text": "没有谁对谁错。",
+  "pronounce_text": "没有谁对谁错。",
+  "time_begin": 37660.907029478454,
+  "time_end": 38965.71428571428,
+  "text_begin": 258,
+  "text_end": 265,
+  "pronounce_text_begin": 224,
+  "pronounce_text_end": 231
+ },
+ {
+  "text": "做研究、做评测，选简单的；装在用户电脑上，安全就得自己扛。",
+  "pronounce_text": "做研究、做评测，选简单的;装在用户电脑上，安全ㄐㄧㄡˋㄉㄟˇ自己扛。",
+  "time_begin": 39105.30612244898,
+  "time_end": 45831.97278911564,
+  "text_begin": 265,
+  "text_end": 294,
+  "pronounce_text_begin": 231,
+  "pronounce_text_end": 265
+ },
+ {
+  "text": "还有一个小发现：mini S W E agent 的说明文档里写着，它不用模型的工具调用接口；可现在的版本，默认已经改成用了，旧的写法还留着当备选。",
+  "pronounce_text": "还有一个小发现：mini S W E agent的说明文档里写着，它不用模型的工具调用接口;可现在的版本，默认已经改成用了，旧的写法还留着当备选。",
+  "time_begin": 46125.510204081635,
+  "time_end": 57890.90702947846,
+  "text_begin": 302,
+  "text_end": 376,
+  "pronounce_text_begin": 265,
+  "pronounce_text_end": 338
+ },
+ {
+  "text": "文档会过时，代码才是准的。",
+  "pronounce_text": "文档会过时，代码才是准的。",
+  "time_begin": 58140.90702947846,
+  "time_end": 60746.031746031746,
+  "text_begin": 384,
+  "text_end": 397,
+  "pronounce_text_begin": 338,
+  "pronounce_text_end": 351
+ },
+ {
+  "text": "记住：简单好改，结实好用，看场景挑。",
+  "pronounce_text": "记住：简单好改，结实好用，看场景挑。",
+  "time_begin": 61041.42857142857,
+  "time_end": 64981.70068027211,
+  "text_begin": 405,
+  "text_end": 423,
+  "pronounce_text_begin": 351,
+  "pronounce_text_end": 369
+ }
+]

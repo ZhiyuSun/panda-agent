@@ -1,0 +1,132 @@
+[
+ {
+  "text": "小的这个叫 mini S W E agent，是做 S W E bench 的团队写的，能自己修 GitHub 上的问题。",
+  "pronounce_text": "小的这个叫mini S W E agent，是做S W E bench的团队写的，能自己修GitHub上的问题。",
+  "time_begin": 0,
+  "time_end": 7725.124716553288,
+  "text_begin": 0,
+  "text_end": 61,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 56
+ },
+ {
+  "text": "它的核心，就是一个类，一百来行。",
+  "pronounce_text": "它的核心，就是一个类，一百ㄌㄞˊㄏㄤˊ。",
+  "time_begin": 7975.124716553288,
+  "time_end": 11729.637188208617,
+  "text_begin": 69,
+  "text_end": 85,
+  "pronounce_text_begin": 56,
+  "pronounce_text_end": 76
+ },
+ {
+  "text": "打开看，最中间是一个循环：问模型，执行它要的命令，把结果贴回去，再问模型。和第一集我们画的那个圈，一模一样。",
+  "pronounce_text": "打开看，最中间是一个循环：问模型，执行它要的命令，把结果贴回去，再问模型。和第一集我们画的那个圈，ㄧˋㄇㄨˊㄧˊㄧㄤˋ。",
+  "time_begin": 12009.591836734693,
+  "time_end": 21882.562358276642,
+  "text_begin": 93,
+  "text_end": 147,
+  "pronounce_text_begin": 76,
+  "pronounce_text_end": 136
+ },
+ {
+  "text": "它只有一个工具：bash。",
+  "pronounce_text": "它只有一个工具：bash。",
+  "time_begin": 22132.562358276642,
+  "time_end": 24958.27664399093,
+  "text_begin": 155,
+  "text_end": 168,
+  "pronounce_text_begin": 136,
+  "pronounce_text_end": 149
+ },
+ {
+  "text": "想看文件，就用命令看；想改代码，也用命令改。",
+  "pronounce_text": "想看文件，就用命令看;想改代码，也用命令改。",
+  "time_begin": 25103.673469387755,
+  "time_end": 29485.124716553288,
+  "text_begin": 168,
+  "text_end": 190,
+  "pronounce_text_begin": 149,
+  "pronounce_text_end": 171
+ },
+ {
+  "text": "每条命令都单独开一个进程来跑，跑完就结束，互不影响。",
+  "pronounce_text": "每条命令都单独开一个进程来跑，跑完就结束，互不影响。",
+  "time_begin": 29735.124716553288,
+  "time_end": 34337.16553287982,
+  "text_begin": 198,
+  "text_end": 224,
+  "pronounce_text_begin": 171,
+  "pronounce_text_end": 197
+ },
+ {
+  "text": "什么时候停？",
+  "pronounce_text": "什么时候停？",
+  "time_begin": 34587.16553287982,
+  "time_end": 35822.31292517007,
+  "text_begin": 232,
+  "text_end": 238,
+  "pronounce_text_begin": 197,
+  "pronounce_text_end": 203
+ },
+ {
+  "text": "有步数上限、花费上限、时间上限；或者模型自己输出一条约定好的结束命令，表示做完了。",
+  "pronounce_text": "有步数上限、花费上限、时间上限;或者模型自己输出一条约定好的结束命令，表示做完了。",
+  "time_begin": 35970.61224489796,
+  "time_end": 45437.2335600907,
+  "text_begin": 238,
+  "text_end": 279,
+  "pronounce_text_begin": 203,
+  "pronounce_text_end": 244
+ },
+ {
+  "text": "模型的回复格式不对，就把错误告诉它，让它重来；连着错三次，就停下来。",
+  "pronounce_text": "模型的回复格式不对，就把错误告诉它，让它ㄔㄨㄥˊㄌㄞˊ;连着错三次，就停下来。",
+  "time_begin": 45687.2335600907,
+  "time_end": 52588.04988662132,
+  "text_begin": 287,
+  "text_end": 321,
+  "pronounce_text_begin": 244,
+  "pronounce_text_end": 283
+ },
+ {
+  "text": "命令输出太长，只留开头和结尾各五千个字符，再提醒模型换个更精确的命令。",
+  "pronounce_text": "命令输出ㄊㄞˋㄔㄤˊ，只留开头和结尾各五千个字符，再提醒模型换个更精确的命令。",
+  "time_begin": 52865.102040816324,
+  "time_end": 60253.537414965984,
+  "text_begin": 329,
+  "text_end": 364,
+  "pronounce_text_begin": 283,
+  "pronounce_text_end": 322
+ },
+ {
+  "text": "每走一步，它都把完整的记录存成一个文件，事后可以一步一步回看。",
+  "pronounce_text": "每走一步，它都把完整的记录存成一个文件，事后可以一步一步回看。",
+  "time_begin": 60503.537414965984,
+  "time_end": 66336.2358276644,
+  "text_begin": 372,
+  "text_end": 403,
+  "pronounce_text_begin": 322,
+  "pronounce_text_end": 353
+ },
+ {
+  "text": "你看，一百来行，第一集的循环、第二集的刹车、第三集的上下文、第六集的轨迹，都在里面了。",
+  "pronounce_text": "你看，一百ㄌㄞˊㄏㄤˊ，第一集的循环、第二集的刹车、第三集的上下文、第六集的轨迹，都在里面了。",
+  "time_begin": 66631.63265306123,
+  "time_end": 74612.1768707483,
+  "text_begin": 411,
+  "text_end": 454,
+  "pronounce_text_begin": 353,
+  "pronounce_text_end": 400
+ },
+ {
+  "text": "记住：一个循环一个工具，刹车记录都不能少。",
+  "pronounce_text": "记住：一个循环一个工具，刹车记录都不能少。",
+  "time_begin": 74862.1768707483,
+  "time_end": 79696.41723356009,
+  "text_begin": 462,
+  "text_end": 483,
+  "pronounce_text_begin": 400,
+  "pronounce_text_end": 421
+ }
+]

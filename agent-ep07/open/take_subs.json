@@ -1,0 +1,52 @@
+[
+ {
+  "text": "学了六集，你想看看真正的 Agent 是怎么写的，于是打开了 Codex 的仓库。",
+  "pronounce_text": "学了六集，你想看看真正的Agent是怎么写的，于是打开了Codex的仓库。",
+  "time_begin": 0,
+  "time_end": 5751.428571428572,
+  "text_begin": 0,
+  "text_end": 41,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 37
+ },
+ {
+  "text": "一百多个文件夹，一百多万行 Rust 代码。你点开一个，又点开一个，半小时过去了，连循环在哪都没找到。",
+  "pronounce_text": "一百多个文件夹，一百多ㄨㄢˋㄏㄤˊRust代码。你点开一个，又点开一个，半小时过去了，连循环在哪都没找到。",
+  "time_begin": 6001.428571428572,
+  "time_end": 15601.428571428572,
+  "text_begin": 49,
+  "text_end": 100,
+  "pronounce_text_begin": 37,
+  "pronounce_text_end": 90
+ },
+ {
+  "text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "pronounce_text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "time_begin": 15901.836734693878,
+  "time_end": 19099.070294784582,
+  "text_begin": 108,
+  "text_end": 126,
+  "pronounce_text_begin": 90,
+  "pronounce_text_end": 108
+ },
+ {
+  "text": "这一集是这个系列的收官。我们拆两个真实的开源 Agent：一个一百来行，一个一百多万行。",
+  "pronounce_text": "这一集是这个系列的收官。我们拆两个真实的开源Agent：一个一百ㄌㄞˊㄏㄤˊ，一个一百多ㄨㄢˋㄏㄤˊ。",
+  "time_begin": 19349.070294784582,
+  "time_end": 26551.74603174603,
+  "text_begin": 134,
+  "text_end": 178,
+  "pronounce_text_begin": 108,
+  "pronounce_text_end": 159
+ },
+ {
+  "text": "先看小的，认清骨架；再拆大的，把前六集讲过的零件，一个一个找出来。",
+  "pronounce_text": "先看小的，认清骨架;再拆大的，把前六集讲过的零件，一个一个找出来。",
+  "time_begin": 26847.142857142855,
+  "time_end": 33643.4693877551,
+  "text_begin": 186,
+  "text_end": 219,
+  "pronounce_text_begin": 159,
+  "pronounce_text_end": 192
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "text": "我们拿着前六集的清单，在 Codex 里一个一个找。",
+  "pronounce_text": "我们拿着前六集的清单，在Codex里一个一个找。",
+  "time_begin": 0,
+  "time_end": 3638.412698412699,
+  "text_begin": 0,
+  "text_end": 26,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 24
+ },
+ {
+  "text": "第一集，工具。它有执行命令、改文件、看图片这些工具，每个工具都有名字、说明和参数格式。",
+  "pronounce_text": "第一集，工具。它有执行命令、改文件、看图片这些工具，每个工具都有名字、说明和参数格式。",
+  "time_begin": 3888.412698412699,
+  "time_end": 13169.274376417234,
+  "text_begin": 34,
+  "text_end": 77,
+  "pronounce_text_begin": 24,
+  "pronounce_text_end": 67
+ },
+ {
+  "text": "第二集，保险。",
+  "pronounce_text": "第二集，保险。",
+  "time_begin": 13419.274376417234,
+  "time_end": 15165.260770975057,
+  "text_begin": 85,
+  "text_end": 92,
+  "pronounce_text_begin": 67,
+  "pronounce_text_end": 74
+ },
+ {
+  "text": "它有好几档审批方式：不受信任的项目，命令基本都要你批准；也可以让模型自己判断什么时候请你批准；还可以完全不问。",
+  "pronounce_text": "它有好几档审批方式：不受信任的项目，命令基本都要你批准;也可以让模型自己判断什么时候请你批准;还可以完全不问。",
+  "time_begin": 15307.755102040817,
+  "time_end": 26039.863945578232,
+  "text_begin": 92,
+  "text_end": 147,
+  "pronounce_text_begin": 74,
+  "pronounce_text_end": 129
+ },
+ {
+  "text": "命令都在沙箱里跑：只读、只能写当前项目、或者完全放开。",
+  "pronounce_text": "命令都在沙箱里跑：只读、只能写当前项目、或者完全放开。",
+  "time_begin": 26289.863945578232,
+  "time_end": 32006.462585034013,
+  "text_begin": 155,
+  "text_end": 182,
+  "pronounce_text_begin": 129,
+  "pronounce_text_end": 156
+ },
+ {
+  "text": "在沙箱里被拦住了，它会问你，要不要放开再跑一次。",
+  "pronounce_text": "在沙箱里被拦住了，它会问你，要不要放开再跑一次。",
+  "time_begin": 32156.73469387755,
+  "time_end": 36689.115646258506,
+  "text_begin": 182,
+  "text_end": 206,
+  "pronounce_text_begin": 156,
+  "pronounce_text_end": 180
+ },
+ {
+  "text": "请求失败会自动重试，等的时间越来越长。源码里还有一个审查员，可以让另一个模型，按风险规则先把危险动作审一遍。",
+  "pronounce_text": "请求失败会自动ㄔㄨㄥˊㄕˋ，等的时间越来越长。源码里还有一个审查员，可以让另一个模型，按风险规则先把危险动作审一遍。",
+  "time_begin": 36939.115646258506,
+  "time_end": 47706.05442176871,
+  "text_begin": 214,
+  "text_end": 268,
+  "pronounce_text_begin": 180,
+  "pronounce_text_end": 238
+ },
+ {
+  "text": "第三集，记性。",
+  "pronounce_text": "第三集，记性。",
+  "time_begin": 47956.05442176871,
+  "time_end": 49667.21088435374,
+  "text_begin": 276,
+  "text_end": 283,
+  "pronounce_text_begin": 238,
+  "pronounce_text_end": 245
+ },
+ {
+  "text": "项目里的 agents 点 md，就是写给它的说明书：从项目根目录一路找到当前目录，找到的都拼起来，总长度有上限。",
+  "pronounce_text": "项目里的agents点md，就是写给它的说明书：从项目根目录一路找到当前目录，找到的都拼起来，总ㄔㄤˊㄉㄨˋ有上限。",
+  "time_begin": 49815.51020408163,
+  "time_end": 58980.272108843536,
+  "text_begin": 283,
+  "text_end": 340,
+  "pronounce_text_begin": 245,
+  "pronounce_text_end": 303
+ },
+ {
+  "text": "对话太长时，它会压缩上下文：让模型写一份交接摘要，写清楚做到哪了、还剩什么，交给接手的自己。",
+  "pronounce_text": "对话ㄊㄞˋㄔㄤˊ时，它会压缩上下文：让模型写一份交接摘要，写清楚做到哪了、还剩什么，交给接手的自己。",
+  "time_begin": 59265.10204081632,
+  "time_end": 68395.03401360543,
+  "text_begin": 348,
+  "text_end": 394,
+  "pronounce_text_begin": 303,
+  "pronounce_text_end": 353
+ },
+ {
+  "text": "第四集，连接。",
+  "pronounce_text": "第四集，连接。",
+  "time_begin": 68645.03401360543,
+  "time_end": 70391.02040816325,
+  "text_begin": 402,
+  "text_end": 409,
+  "pronounce_text_begin": 353,
+  "pronounce_text_end": 360
+ },
+ {
+  "text": "它能接 MCP 服务器，也能读 skill 点 md 的技能包；工具太多时，有一个搜索工具，按需把要用的工具找出来。",
+  "pronounce_text": "它能接MCP服务器，也能读skill点md的技能包;工具太多时，有一个搜索工具，按需把要用的工具找出来。",
+  "time_begin": 70530.61224489794,
+  "time_end": 79997.23356009068,
+  "text_begin": 409,
+  "text_end": 467,
+  "pronounce_text_begin": 360,
+  "pronounce_text_end": 412
+ },
+ {
+  "text": "第五集，分工。",
+  "pronounce_text": "第五集，分工。",
+  "time_begin": 80247.23356009068,
+  "time_end": 81923.56009070293,
+  "text_begin": 475,
+  "text_end": 482,
+  "pronounce_text_begin": 412,
+  "pronounce_text_end": 419
+ },
+ {
+  "text": "它有更新计划的工具，一步一步打勾；有派出子 Agent、给它发消息、再关掉它的工具；还有停下来问你的工具。",
+  "pronounce_text": "它有更新计划的工具，一步一步打勾;有派出子Agent、给它发消息、再关掉它的工具;还有停下来问你的工具。",
+  "time_begin": 82050.61224489794,
+  "time_end": 92250.61224489794,
+  "text_begin": 482,
+  "text_end": 535,
+  "pronounce_text_begin": 419,
+  "pronounce_text_end": 471
+ },
+ {
+  "text": "第六集，上线。",
+  "pronounce_text": "第六集，上线。",
+  "time_begin": 92500.61224489794,
+  "time_end": 94513.62811791382,
+  "text_begin": 543,
+  "text_end": 550,
+  "pronounce_text_begin": 471,
+  "pronounce_text_end": 478
+ },
+ {
+  "text": "每次会话都按顺序记成一个文件，方便回看；它还接了 Open Telemetry；互不相干的工具调用，可以同时跑。",
+  "pronounce_text": "每次会话都按顺序记成一个文件，方便回看;它还接了Open Telemetry; 互不相干的工具调用，可以同时跑。",
+  "time_begin": 94641.63265306121,
+  "time_end": 103109.79591836734,
+  "text_begin": 550,
+  "text_end": 606,
+  "pronounce_text_begin": 478,
+  "pronounce_text_end": 534
+ },
+ {
+  "text": "六集的零件，全在这里。只是每一样，都做得比我们的版本更细、更结实。",
+  "pronounce_text": "六集的零件，全在这里。只是每一样，都做得比我们的版本更细、更结实。",
+  "time_begin": 103359.79591836734,
+  "time_end": 109598.84353741496,
+  "text_begin": 614,
+  "text_end": 647,
+  "pronounce_text_begin": 534,
+  "pronounce_text_end": 567
+ },
+ {
+  "text": "记住：拿着清单找零件，找到一样，打一个勾。",
+  "pronounce_text": "记住：拿着清单找零件，找到一样，打一个勾。",
+  "time_begin": 109890.4081632653,
+  "time_end": 114353.12925170067,
+  "text_begin": 655,
+  "text_end": 676,
+  "pronounce_text_begin": 567,
+  "pronounce_text_end": 588
+ }
+]

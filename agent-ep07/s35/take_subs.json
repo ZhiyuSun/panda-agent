@@ -1,0 +1,82 @@
+[
+ {
+  "text": "最后，给你一个方法，以后拆任何一个 Agent 都能用。",
+  "pronounce_text": "最后，给你一个方法，以后拆任何一个Agent都能用。",
+  "time_begin": 0,
+  "time_end": 4532.380952380952,
+  "text_begin": 0,
+  "text_end": 28,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 26
+ },
+ {
+  "text": "第一步，找循环：搜 loop、run、step 这些词，找到问模型、执行、再问模型的那个圈。",
+  "pronounce_text": "第一步，找循环：搜loop、run、step这些词，找到问模型、执行、再问模型的那个圈。",
+  "time_begin": 4782.380952380952,
+  "time_end": 12577.165532879819,
+  "text_begin": 36,
+  "text_end": 82,
+  "pronounce_text_begin": 26,
+  "pronounce_text_end": 70
+ },
+ {
+  "text": "第二步，找工具：看它给模型列了哪些工具，每个工具的说明是怎么写的。",
+  "pronounce_text": "第二步，找工具：看它给模型列了哪些工具，每个工具的说明是怎么写的。",
+  "time_begin": 12871.632653061224,
+  "time_end": 19041.020408163266,
+  "text_begin": 90,
+  "text_end": 123,
+  "pronounce_text_begin": 70,
+  "pronounce_text_end": 103
+ },
+ {
+  "text": "第三步，找刹车：什么时候停，什么时候要问人，出了错怎么办。",
+  "pronounce_text": "第三步，找刹车：什么时候停，什么时候要问人，出了错怎么办。",
+  "time_begin": 19291.020408163266,
+  "time_end": 25791.020408163266,
+  "text_begin": 131,
+  "text_end": 160,
+  "pronounce_text_begin": 103,
+  "pronounce_text_end": 132
+ },
+ {
+  "text": "第四步，找记录：它把什么存下来了，存在哪，你能不能回看。",
+  "pronounce_text": "第四步，找记录：它把什么存下来了，存在哪，你能不能回看。",
+  "time_begin": 26089.591836734693,
+  "time_end": 31489.591836734693,
+  "text_begin": 168,
+  "text_end": 196,
+  "pronounce_text_begin": 132,
+  "pronounce_text_end": 160
+ },
+ {
+  "text": "找到这四样，再大的项目，你也知道自己站在哪。",
+  "pronounce_text": "找到这四样，再大的项目，你也知道自己站在哪。",
+  "time_begin": 31739.591836734693,
+  "time_end": 36341.63265306123,
+  "text_begin": 204,
+  "text_end": 226,
+  "pronounce_text_begin": 160,
+  "pronounce_text_end": 182
+ },
+ {
+  "text": "大项目不用从头读。带着一个问题去，只找那一块，找到就停。",
+  "pronounce_text": "大项目不用从头读。带着一个问题去，只找那一块，找到就停。",
+  "time_begin": 36591.63265306123,
+  "time_end": 42491.63265306123,
+  "text_begin": 234,
+  "text_end": 262,
+  "pronounce_text_begin": 182,
+  "pronounce_text_end": 210
+ },
+ {
+  "text": "记住：循环、工具、刹车、记录，四样找齐就不迷路。",
+  "pronounce_text": "记住：循环、工具、刹车、记录，四样找齐就不迷路。",
+  "time_begin": 42781.836734693876,
+  "time_end": 49090.54421768707,
+  "text_begin": 270,
+  "text_end": 294,
+  "pronounce_text_begin": 210,
+  "pronounce_text_end": 234
+ }
+]

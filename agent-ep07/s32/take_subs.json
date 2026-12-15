@@ -1,0 +1,102 @@
+[
+ {
+  "text": "再看大的：Codex，OpenAI 开源的编程 Agent，用 Rust 写的。",
+  "pronounce_text": "再看大的：Codex，OpenAI开源的编程Agent，用Rust写的。",
+  "time_begin": 0,
+  "time_end": 5751.428571428572,
+  "text_begin": 0,
+  "text_end": 40,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 36
+ },
+ {
+  "text": "光是最核心的那个模块，不算测试，就有十几万行。",
+  "pronounce_text": "光是最核心的那个模块，不算测试，就有十几ㄨㄢˋㄏㄤˊ。",
+  "time_begin": 6001.428571428572,
+  "time_end": 10684.739229024945,
+  "text_begin": 48,
+  "text_end": 71,
+  "pronounce_text_begin": 36,
+  "pronounce_text_end": 63
+ },
+ {
+  "text": "它的循环在哪？",
+  "pronounce_text": "它的循环在哪？",
+  "time_begin": 10934.739229024945,
+  "time_end": 12274.376417233561,
+  "text_begin": 79,
+  "text_end": 86,
+  "pronounce_text_begin": 63,
+  "pronounce_text_end": 70
+ },
+ {
+  "text": "找到一个叫 run turn 的函数，上面的注释写得很清楚：每一轮，模型要么请求调用工具，要么直接回一段话。",
+  "pronounce_text": "找到一个叫run turn的函数，上面的注释写得很清楚：每一轮，模型要么请求调用工具，要么直接回一段话。",
+  "time_begin": 12408.163265306122,
+  "time_end": 21758.684807256235,
+  "text_begin": 86,
+  "text_end": 140,
+  "pronounce_text_begin": 70,
+  "pronounce_text_end": 122
+ },
+ {
+  "text": "要调用工具，就执行，把结果发回去，进入下一轮；只回了一段话，这一轮就算结束。",
+  "pronounce_text": "要调用工具，就执行，把结果发回去，进入下一轮;只回了一段话，这一轮就算结束。",
+  "time_begin": 22008.684807256235,
+  "time_end": 29652.539682539682,
+  "text_begin": 148,
+  "text_end": 186,
+  "pronounce_text_begin": 122,
+  "pronounce_text_end": 160
+ },
+ {
+  "text": "和一百行的那个，是同一个圈。",
+  "pronounce_text": "和一ㄅㄞˇㄏㄤˊ的那个，是同一个圈。",
+  "time_begin": 29929.59183673469,
+  "time_end": 32453.446712018136,
+  "text_begin": 194,
+  "text_end": 208,
+  "pronounce_text_begin": 160,
+  "pronounce_text_end": 178
+ },
+ {
+  "text": "那多出来的一百多万行，都在干什么？答案是：圈外面的零件。",
+  "pronounce_text": "那多出来的一百多ㄨㄢˋㄏㄤˊ，都在干什么？答案是：圈外面的零件。",
+  "time_begin": 32703.446712018136,
+  "time_end": 37897.596371882086,
+  "text_begin": 216,
+  "text_end": 244,
+  "pronounce_text_begin": 178,
+  "pronounce_text_end": 210
+ },
+ {
+  "text": "在哪运行、能不能碰你的文件、出了错怎么办、上下文满了怎么办、怎么接别的工具、怎么分工、怎么留痕。",
+  "pronounce_text": "在哪运行、能不能碰你的文件、出了错怎么办、上下文满了怎么办、怎么接别的工具、怎么分工、怎么留痕。",
+  "time_begin": 38184.28571428571,
+  "time_end": 46571.17913832199,
+  "text_begin": 252,
+  "text_end": 300,
+  "pronounce_text_begin": 210,
+  "pronounce_text_end": 258
+ },
+ {
+  "text": "这些，正好就是我们前六集讲的东西。",
+  "pronounce_text": "这些，正好就是我们前六集讲的东西。",
+  "time_begin": 46821.17913832199,
+  "time_end": 49716.55328798186,
+  "text_begin": 308,
+  "text_end": 325,
+  "pronounce_text_begin": 258,
+  "pronounce_text_end": 275
+ },
+ {
+  "text": "记住：骨架都一样，差别在零件。",
+  "pronounce_text": "记住：骨架都一样，差别在零件。",
+  "time_begin": 49966.55328798186,
+  "time_end": 53535.30612244898,
+  "text_begin": 333,
+  "text_end": 348,
+  "pronounce_text_begin": 275,
+  "pronounce_text_end": 290
+ }
+]

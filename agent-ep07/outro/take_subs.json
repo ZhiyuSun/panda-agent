@@ -1,0 +1,72 @@
+[
+ {
+  "text": "好，回到开头：一百多个文件夹，不知道从哪看起。",
+  "pronounce_text": "好，回到开头：一百多个文件夹，不知道从哪看起。",
+  "time_begin": 0,
+  "time_end": 4973.5600907029475,
+  "text_begin": 0,
+  "text_end": 23,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 23
+ },
+ {
+  "text": "先拿一百行的小项目，认清骨架：一个循环，一个工具，几道刹车，一份记录。",
+  "pronounce_text": "先拿一ㄅㄞˇㄏㄤˊ的小项目，认清骨架：一个循环，一个工具，几道刹车，一份记录。",
+  "time_begin": 5223.5600907029475,
+  "time_end": 12170.81632653061,
+  "text_begin": 31,
+  "text_end": 66,
+  "pronounce_text_begin": 23,
+  "pronounce_text_end": 62
+ },
+ {
+  "text": "再打开大的，搜 run turn，找到同一个圈；然后拿着前六集的清单，审批、沙箱、说明书、压缩、MCP、子 Agent、轨迹，一个一个打勾。",
+  "pronounce_text": "再打开大的，搜run turn，找到同一个圈;然后拿着前六集的清单，审批、沙箱、说明书、压缩、MCP、子Agent、轨迹，一个一个打勾。",
+  "time_begin": 12453.673469387755,
+  "time_end": 25554.21768707483,
+  "text_begin": 74,
+  "text_end": 144,
+  "pronounce_text_begin": 62,
+  "pronounce_text_end": 130
+ },
+ {
+  "text": "这一集讲了五件事：小 Agent 的骨架、大 Agent 的循环、零件对照表、两种取舍，还有拆 Agent 的四步法。",
+  "pronounce_text": "这一集讲了五件事：小Agent的骨架、大Agent的循环、零件对照表、两种取舍，还有拆Agent的四步法。",
+  "time_begin": 25854.48979591837,
+  "time_end": 35454.48979591837,
+  "text_begin": 152,
+  "text_end": 211,
+  "pronounce_text_begin": 130,
+  "pronounce_text_end": 183
+ },
+ {
+  "text": "最后留一道思考题：挑一个你常用的开源 Agent，按四步法，找到它的循环、工具、刹车和记录，在评论区说说，它们分别在哪个文件。",
+  "pronounce_text": "最后留一道思考题：挑一个你常用的开源Agent，按四步法，找到它的循环、工具、刹车和记录，在评论区说说，它们分别在哪个文件。",
+  "time_begin": 35754.897959183676,
+  "time_end": 47264.875283446716,
+  "text_begin": 219,
+  "text_end": 282,
+  "pronounce_text_begin": 183,
+  "pronounce_text_end": 245
+ },
+ {
+  "text": "Agent 开发篇到这里就告一段落了。",
+  "pronounce_text": "Agent开发篇到这里就告一段落了。",
+  "time_begin": 47514.875283446716,
+  "time_end": 50410.24943310658,
+  "text_begin": 290,
+  "text_end": 309,
+  "pronounce_text_begin": 245,
+  "pronounce_text_end": 263
+ },
+ {
+  "text": "七集下来，从一个圈，到一个能上线的 Agent。谢谢你一路看到这里，我们下个系列见。",
+  "pronounce_text": "七集下来，从一个圈，到一个能上线的Agent。谢谢你一路看到这里，我们下个系列见。",
+  "time_begin": 50546.93877551021,
+  "time_end": 58527.482993197285,
+  "text_begin": 309,
+  "text_end": 351,
+  "pronounce_text_begin": 263,
+  "pronounce_text_end": 304
+ }
+]

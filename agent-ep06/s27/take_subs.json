@@ -1,0 +1,122 @@
+[
+ {
+  "text": "有些结果，代码判不了。",
+  "pronounce_text": "有些结果，代码判不了。",
+  "time_begin": 0,
+  "time_end": 2082.675736961451,
+  "text_begin": 0,
+  "text_end": 11,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 11
+ },
+ {
+  "text": "比如它回给用户的那封邮件，语气合不合适，退票规则讲没讲清楚。",
+  "pronounce_text": "比如它回给用户的那封邮件，语气合不合适，退票规则讲没讲清楚。",
+  "time_begin": 2332.675736961451,
+  "time_end": 8351.133786848073,
+  "text_begin": 19,
+  "text_end": 49,
+  "pronounce_text_begin": 11,
+  "pronounce_text_end": 41
+ },
+ {
+  "text": "这时候可以请另一个模型来打分，这叫让模型当裁判。",
+  "pronounce_text": "这时候可以请另一个模型来打分，这叫让模型当裁判。",
+  "time_begin": 8601.133786848073,
+  "time_end": 13017.414965986394,
+  "text_begin": 57,
+  "text_end": 81,
+  "pronounce_text_begin": 41,
+  "pronounce_text_end": 65
+ },
+ {
+  "text": "做法是给它一份评分标准，写得越具体越好：退款金额说对了吗？说明手续费了吗？有没有乱承诺？每一项单独打分。",
+  "pronounce_text": "做法是给它一份评分标准，写得越具体越好：退款金额说对了吗？说明手续费了吗？有没有乱承诺？每一项单独打分。",
+  "time_begin": 13315.714285714286,
+  "time_end": 24419.342403628118,
+  "text_begin": 89,
+  "text_end": 141,
+  "pronounce_text_begin": 65,
+  "pronounce_text_end": 117
+ },
+ {
+  "text": "它的好处是快、便宜，几百道题一会儿就判完了，还能写出理由。",
+  "pronounce_text": "它的好处是快、便宜，几百道题一会儿就判完了，还能写出理由。",
+  "time_begin": 24669.342403628118,
+  "time_end": 30502.04081632653,
+  "text_begin": 149,
+  "text_end": 178,
+  "pronounce_text_begin": 117,
+  "pronounce_text_end": 146
+ },
+ {
+  "text": "但它也会偏心，常见的有三种。",
+  "pronounce_text": "但它也会偏心，常见的有三种。",
+  "time_begin": 30791.632653061224,
+  "time_end": 34058.52607709751,
+  "text_begin": 186,
+  "text_end": 200,
+  "pronounce_text_begin": 146,
+  "pronounce_text_end": 160
+ },
+ {
+  "text": "一是看位置：两个答案放在一起比，它常常偏向某一个位置，比如放在前面的那个。",
+  "pronounce_text": "一是看位置：两个答案放在一起比，它常常偏向某一个位置，比如放在前面的那个。",
+  "time_begin": 34308.52607709751,
+  "time_end": 41476.37188208617,
+  "text_begin": 208,
+  "text_end": 245,
+  "pronounce_text_begin": 160,
+  "pronounce_text_end": 197
+ },
+ {
+  "text": "二是看长短：答案越长，越容易拿高分。",
+  "pronounce_text": "二是看ㄔㄤˊㄉㄨㄢˇ：答案ㄩㄝˋㄔㄤˊ，越容易拿高分。",
+  "time_begin": 41726.37188208617,
+  "time_end": 45550.54421768707,
+  "text_begin": 253,
+  "text_end": 271,
+  "pronounce_text_begin": 197,
+  "pronounce_text_end": 224
+ },
+ {
+  "text": "三是偏爱自己：它可能更喜欢和自己风格相近的回答。",
+  "pronounce_text": "三是偏爱自己：它可能更喜欢和自己风格相近的回答。",
+  "time_begin": 45838.163265306124,
+  "time_end": 50625.963718820865,
+  "text_begin": 279,
+  "text_end": 303,
+  "pronounce_text_begin": 224,
+  "pronounce_text_end": 248
+ },
+ {
+  "text": "应对的办法：比较两个答案时，把顺序换过来再判一次；标准里写清楚，长不等于好；裁判最好换一个模型来当。",
+  "pronounce_text": "应对的办法：比较两个答案时，把顺序换过来再判一次;标准里写清楚，ㄔㄤˊㄅㄨˋㄉㄥˇㄩˊ好;裁判最好换一个模型来当。",
+  "time_begin": 50875.963718820865,
+  "time_end": 61375.963718820865,
+  "text_begin": 311,
+  "text_end": 361,
+  "pronounce_text_begin": 248,
+  "pronounce_text_end": 305
+ },
+ {
+  "text": "最重要的一条：定期抽一些题让人来判，看裁判和人判得一不一致；不一致，先修裁判。",
+  "pronounce_text": "最重要的一条：定期抽一些题让人来判，看裁判和人判得一不一致;不一致，先修裁判。",
+  "time_begin": 61668.36734693878,
+  "time_end": 69868.36734693879,
+  "text_begin": 369,
+  "text_end": 408,
+  "pronounce_text_begin": 305,
+  "pronounce_text_end": 344
+ },
+ {
+  "text": "记住：裁判也要考，标准人来定。",
+  "pronounce_text": "记住：裁判也要考，标准人来定。",
+  "time_begin": 70118.36734693879,
+  "time_end": 73280.77097505669,
+  "text_begin": 416,
+  "text_end": 431,
+  "pronounce_text_begin": 344,
+  "pronounce_text_end": 359
+ }
+]

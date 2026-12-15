@@ -1,0 +1,82 @@
+[
+ {
+  "text": "你给出差助手改了一句提示词：订票时优先选便宜的航班。",
+  "pronounce_text": "你给出差助手改了一句提示词：订票时优先选便宜的航班。",
+  "time_begin": 0,
+  "time_end": 5426.349206349207,
+  "text_begin": 0,
+  "text_end": 26,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 26
+ },
+ {
+  "text": "试了几次，订票确实更准了，你放心地上线了。",
+  "pronounce_text": "试了几次，订票确实更准了，你放心地上线了。",
+  "time_begin": 5676.349206349207,
+  "time_end": 10208.730158730159,
+  "text_begin": 34,
+  "text_end": 55,
+  "pronounce_text_begin": 26,
+  "pronounce_text_end": 47
+ },
+ {
+  "text": "三天后，财务找过来：好几个人的退票，它都退错了。",
+  "pronounce_text": "三天后，财务找过来：好几个人的退票，它都退错了。",
+  "time_begin": 10458.730158730159,
+  "time_end": 15107.210884353743,
+  "text_begin": 63,
+  "text_end": 87,
+  "pronounce_text_begin": 47,
+  "pronounce_text_end": 71
+ },
+ {
+  "text": "你去翻日志，只看到一行：任务完成。它中间做了什么，完全不知道。",
+  "pronounce_text": "你去翻日志，只看到ㄧˋㄏㄤˊ：任务完成。它中间做了什么，完全不知道。",
+  "time_begin": 15405.510204081633,
+  "time_end": 21493.62811791383,
+  "text_begin": 95,
+  "text_end": 126,
+  "pronounce_text_begin": 71,
+  "pronounce_text_end": 105
+ },
+ {
+  "text": "老板还问：能不能换个便宜点的模型？你答不上来，因为没法证明，换了以后不会变差。",
+  "pronounce_text": "老板还问：能不能换个便宜点的模型？你答不上来，因为没法证明，换了以后不会变差。",
+  "time_begin": 21743.62811791383,
+  "time_end": 28238.095238095237,
+  "text_begin": 134,
+  "text_end": 173,
+  "pronounce_text_begin": 105,
+  "pronounce_text_end": 144
+ },
+ {
+  "text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "pronounce_text": "大家好，我是黑白，欢迎来到熊猫小课。",
+  "time_begin": 28518.979591836734,
+  "time_end": 32087.732426303854,
+  "text_begin": 181,
+  "text_end": 199,
+  "pronounce_text_begin": 144,
+  "pronounce_text_end": 162
+ },
+ {
+  "text": "前五集，我们把出差助手一点点搭了起来。",
+  "pronounce_text": "前五集，我们把出差助手一点点搭了起来。",
+  "time_begin": 32337.732426303854,
+  "time_end": 35825.21541950113,
+  "text_begin": 207,
+  "text_end": 226,
+  "pronounce_text_begin": 162,
+  "pronounce_text_end": 181
+ },
+ {
+  "text": "这一集，我们讲上线：怎么知道它真的好用，出了事怎么查，模型又该怎么选。",
+  "pronounce_text": "这一集，我们讲上线：怎么知道它真的好用，出了事怎么查，模型又该怎么选。",
+  "time_begin": 36075.21541950113,
+  "time_end": 43312.72108843537,
+  "text_begin": 234,
+  "text_end": 269,
+  "pronounce_text_begin": 181,
+  "pronounce_text_end": 216
+ }
+]

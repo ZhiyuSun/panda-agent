@@ -1,0 +1,122 @@
+[
+ {
+  "text": "最后，我们把这六集串起来，变成一张上线前的检查清单。",
+  "pronounce_text": "最后，我们把这六集串起来，变成一张上线前的检查清单。",
+  "time_begin": 0,
+  "time_end": 5426.349206349207,
+  "text_begin": 0,
+  "text_end": 26,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 26
+ },
+ {
+  "text": "一，循环会停吗？有最大轮数，有预算上限吗？",
+  "pronounce_text": "一，循环会停吗？有最大轮数，有预算上限吗？",
+  "time_begin": 5676.349206349207,
+  "time_end": 11242.01814058957,
+  "text_begin": 34,
+  "text_end": 55,
+  "pronounce_text_begin": 26,
+  "pronounce_text_end": 47
+ },
+ {
+  "text": "二，工具说明写清楚了吗？参数校验了吗？出了错，能告诉模型吗？",
+  "pronounce_text": "二，工具说明写清楚了吗？参数ㄐㄧㄠˋㄧㄢˋ了吗？出了错，能告诉模型吗？",
+  "time_begin": 11492.01814058957,
+  "time_end": 17731.06575963719,
+  "text_begin": 63,
+  "text_end": 93,
+  "pronounce_text_begin": 47,
+  "pronounce_text_end": 82
+ },
+ {
+  "text": "三，重试安全吗？",
+  "pronounce_text": "三，ㄔㄨㄥˊㄕˋ安全吗？",
+  "time_begin": 17981.06575963719,
+  "time_end": 19808.321995464852,
+  "text_begin": 101,
+  "text_end": 109,
+  "pronounce_text_begin": 82,
+  "pronounce_text_end": 94
+ },
+ {
+  "text": "付款有订单号吗？跑到一半挂了，能接着跑吗？",
+  "pronounce_text": "付款有订单号吗？跑到一半挂了，能接着跑吗？",
+  "time_begin": 19957.551020408166,
+  "time_end": 24083.58276643991,
+  "text_begin": 109,
+  "text_end": 130,
+  "pronounce_text_begin": 94,
+  "pronounce_text_end": 115
+ },
+ {
+  "text": "四，危险操作有人确认吗？网页和文件里的话，只当资料吗？",
+  "pronounce_text": "四，危险操作有人确认吗？网页和文件里的话，ㄓˇㄉㄤˋ资料吗？",
+  "time_begin": 24333.58276643991,
+  "time_end": 29980.521541950115,
+  "text_begin": 138,
+  "text_end": 165,
+  "pronounce_text_begin": 115,
+  "pronounce_text_end": 145
+ },
+ {
+  "text": "五，上下文会撑爆吗？长期记忆能改能删吗？回答带出处吗？",
+  "pronounce_text": "五，上下文会撑爆吗？长期记忆能改能删吗？回答带出处吗？",
+  "time_begin": 30230.521541950115,
+  "time_end": 37130.52154195012,
+  "text_begin": 173,
+  "text_end": 200,
+  "pronounce_text_begin": 145,
+  "pronounce_text_end": 172
+ },
+ {
+  "text": "六，接的工具都信得过吗？写的代码在沙箱里跑吗？",
+  "pronounce_text": "六，接的工具都信得过吗？写的代码在沙箱里跑吗？",
+  "time_begin": 37426.73469387756,
+  "time_end": 42446.73469387756,
+  "text_begin": 208,
+  "text_end": 231,
+  "pronounce_text_begin": 172,
+  "pronounce_text_end": 195
+ },
+ {
+  "text": "七，有评测集吗？每次改动都跑吗？有追踪吗？出了事能查吗？",
+  "pronounce_text": "七，有评测集吗？每次改动都跑吗？有追踪吗？出了事能查吗？",
+  "time_begin": 42696.73469387756,
+  "time_end": 48715.19274376418,
+  "text_begin": 239,
+  "text_end": 267,
+  "pronounce_text_begin": 195,
+  "pronounce_text_end": 223
+ },
+ {
+  "text": "八，速度和成本，有人盯着吗？",
+  "pronounce_text": "八，速度和成本，有人盯着吗？",
+  "time_begin": 48965.19274376418,
+  "time_end": 52348.18594104309,
+  "text_begin": 275,
+  "text_end": 289,
+  "pronounce_text_begin": 223,
+  "pronounce_text_end": 237
+ },
+ {
+  "text": "这张清单，配套代码里也有一份，上线之前，一项一项打勾。",
+  "pronounce_text": "这张清单，配套代码里也有一份，上线之前，一项一项打勾。",
+  "time_begin": 52630.00000000001,
+  "time_end": 57684.829931972796,
+  "text_begin": 297,
+  "text_end": 324,
+  "pronounce_text_begin": 237,
+  "pronounce_text_end": 264
+ },
+ {
+  "text": "记住：上线前打勾，上线后盯着。",
+  "pronounce_text": "记住：上线前打勾，上线后盯着。",
+  "time_begin": 57934.829931972796,
+  "time_end": 61468.75283446713,
+  "text_begin": 332,
+  "text_end": 347,
+  "pronounce_text_begin": 264,
+  "pronounce_text_end": 279
+ }
+]

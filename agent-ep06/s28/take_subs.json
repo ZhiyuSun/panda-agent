@@ -1,0 +1,92 @@
+[
+ {
+  "text": "开头那场事故，还有一个问题：出了事，日志里只有一行任务完成。",
+  "pronounce_text": "开头那场事故，还有一个问题：出了事，日志里只有ㄧˋㄏㄤˊ任务完成。",
+  "time_begin": 0,
+  "time_end": 5902.358276643991,
+  "text_begin": 0,
+  "text_end": 30,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 33
+ },
+ {
+  "text": "Agent 的一次任务，要调用好几次模型、好几次工具，只记最后一行，就像飞机只留下了一个降落时间。",
+  "pronounce_text": "Agent的一次任务，要调用好几次模型、好几次工具，只记最后ㄧˋㄏㄤˊ，就像飞机只留下了一个降落时间。",
+  "time_begin": 6152.358276643991,
+  "time_end": 14852.35827664399,
+  "text_begin": 38,
+  "text_end": 87,
+  "pronounce_text_begin": 33,
+  "pronounce_text_end": 84
+ },
+ {
+  "text": "追踪，就是把每一步都记下来：每一轮发给模型什么，它回了什么，用了哪个工具，参数和结果是什么，每一步花了多长时间、多少 token。",
+  "pronounce_text": "追踪，就是把每一步都记下来：每一轮发给模型什么，它回了什么，用了哪个工具，参数和结果是什么，每一步花了多长时间、多少token。",
+  "time_begin": 15144.285714285714,
+  "time_end": 27344.285714285714,
+  "text_begin": 95,
+  "text_end": 160,
+  "pronounce_text_begin": 84,
+  "pronounce_text_end": 148
+ },
+ {
+  "text": "这些记录按顺序串起来，叫一条轨迹：一次任务一条，主 Agent 派出去的子 Agent，挂在它下面。",
+  "pronounce_text": "这些记录按顺序串起来，叫一条轨迹：一次任务一条，主Agent派出去的子Agent，挂在它下面。",
+  "time_begin": 27630.816326530614,
+  "time_end": 36530.816326530614,
+  "text_begin": 168,
+  "text_end": 218,
+  "pronounce_text_begin": 148,
+  "pronounce_text_end": 195
+ },
+ {
+  "text": "出了问题，顺着轨迹往下看，就能找到它在哪一步走错了：是检索没搜到，是工具报了错，还是模型理解错了。",
+  "pronounce_text": "出了问题，顺着轨迹往下看，就能找到它在哪一步走错了：是检索没搜到，是工具报了错，还是模型理解错了。",
+  "time_begin": 36825.91836734694,
+  "time_end": 46106.78004535147,
+  "text_begin": 226,
+  "text_end": 275,
+  "pronounce_text_begin": 195,
+  "pronounce_text_end": 244
+ },
+ {
+  "text": "轨迹也是评测题的来源：线上发现一条失败的轨迹，就把它变成一道评测题。",
+  "pronounce_text": "轨迹也是评测题的来源：线上发现一条失败的轨迹，就把它变成一道评测题。",
+  "time_begin": 46356.78004535147,
+  "time_end": 52665.487528344675,
+  "text_begin": 283,
+  "text_end": 317,
+  "pronounce_text_begin": 244,
+  "pronounce_text_end": 278
+ },
+ {
+  "text": "现在已经有了通用的标准，比如 Open Telemetry，各家的工具都能看懂同一种轨迹，不用自己从零造。",
+  "pronounce_text": "现在已经有了通用的标准，比如Open Telemetry，各家的工具都能看懂同一种轨迹，不用自己从零造。",
+  "time_begin": 52943.4693877551,
+  "time_end": 61260.702947845806,
+  "text_begin": 325,
+  "text_end": 378,
+  "pronounce_text_begin": 278,
+  "pronounce_text_end": 330
+ },
+ {
+  "text": "也要注意：轨迹里有用户的对话和个人信息，要脱敏，要管好谁能看，存多久也要有规矩。",
+  "pronounce_text": "也要注意：轨迹里有用户的对话和个人信息，要脱敏，要管好谁能看，存多久也要有规矩。",
+  "time_begin": 61510.702947845806,
+  "time_end": 69642.1768707483,
+  "text_begin": 386,
+  "text_end": 426,
+  "pronounce_text_begin": 330,
+  "pronounce_text_end": 370
+ },
+ {
+  "text": "记住：每一步都留痕，出了事顺着查。",
+  "pronounce_text": "记住：每一步都留痕，出了事顺着查。",
+  "time_begin": 69923.0612244898,
+  "time_end": 73782.06349206349,
+  "text_begin": 434,
+  "text_end": 451,
+  "pronounce_text_begin": 370,
+  "pronounce_text_end": 387
+ }
+]

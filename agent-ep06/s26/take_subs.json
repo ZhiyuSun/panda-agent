@@ -1,0 +1,102 @@
+[
+ {
+  "text": "开头那场事故，问题不在改错了一句话，而在于改完只试了几次订票，没人去试退票。",
+  "pronounce_text": "开头那场事故，问题不在改错了一句话，而在于改完只试了几次订票，没人去试退票。",
+  "time_begin": 0,
+  "time_end": 7388.43537414966,
+  "text_begin": 0,
+  "text_end": 38,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 38
+ },
+ {
+  "text": "解决办法是评测：准备一组固定的题，每次改动，都把整组题跑一遍，看分数有没有掉。",
+  "pronounce_text": "解决办法是评测：准备一组固定的题，每次改动，都把整组题跑一遍，看分数有没有掉。",
+  "time_begin": 7638.43537414966,
+  "time_end": 15618.979591836734,
+  "text_begin": 46,
+  "text_end": 85,
+  "pronounce_text_begin": 38,
+  "pronounce_text_end": 77
+ },
+ {
+  "text": "每道题包括三样：输入，比如帮我退掉周五那张票；期望的结果，比如退的是那一张，订单变成已退款；还有怎么判分。",
+  "pronounce_text": "每道题包括三样：输入，比如帮我退掉周五那张票;期望的结果，比如退的是那一张，订单变成已退款;还有怎么判分。",
+  "time_begin": 15901.836734693878,
+  "time_end": 26587.50566893424,
+  "text_begin": 93,
+  "text_end": 146,
+  "pronounce_text_begin": 77,
+  "pronounce_text_end": 130
+ },
+ {
+  "text": "判分能用代码就用代码：退款记录对不对，有没有调用不该调用的工具，一共走了几步，都能直接检查，又快又稳定。",
+  "pronounce_text": "判分能用代码就用代码：退款记录对不对，有没有调用不该调用的工具，一共走了几步，都能直接检查，又快又稳定。",
+  "time_begin": 26873.26530612245,
+  "time_end": 36003.19727891157,
+  "text_begin": 154,
+  "text_end": 206,
+  "pronounce_text_begin": 130,
+  "pronounce_text_end": 182
+ },
+ {
+  "text": "Agent 是一个多步骤的过程，所以不光要看最后那句回答，还要看它实际做了什么：系统里的状态对不对，中间有没有绕远路。",
+  "pronounce_text": "Agent是一个多步骤的过程，所以不光要看最后那句回答，还要看它实际做了什么：系统里的状态对不对，中间有没有绕远路。",
+  "time_begin": 36303.4693877551,
+  "time_end": 46025.510204081635,
+  "text_begin": 214,
+  "text_end": 273,
+  "pronounce_text_begin": 182,
+  "pronounce_text_end": 240
+ },
+ {
+  "text": "模型每次的输出不完全一样，一道题只跑一次，说明不了什么；重要的题要多跑几次，看它是不是每次都能做对。",
+  "pronounce_text": "模型每次的输出不完全一样，一道题只跑一次，说明不了什么;重要的题要多跑几次，看它是不是每次都能做对。",
+  "time_begin": 46308.36734693877,
+  "time_end": 55403.469387755096,
+  "text_begin": 281,
+  "text_end": 331,
+  "pronounce_text_begin": 240,
+  "pronounce_text_end": 290
+ },
+ {
+  "text": "题从哪来？",
+  "pronounce_text": "题从哪来？",
+  "time_begin": 55653.469387755096,
+  "time_end": 56923.446712018136,
+  "text_begin": 339,
+  "text_end": 344,
+  "pronounce_text_begin": 290,
+  "pronounce_text_end": 295
+ },
+ {
+  "text": "最好的来源是真实的失败：每出一次事，就把它变成一道题，以后每次改动，都要过这一关。",
+  "pronounce_text": "最好的来源是真实的失败：每出一次事，就把它变成一道题，以后每次改动，都要过这一关。",
+  "time_begin": 57051.428571428565,
+  "time_end": 64695.28344671201,
+  "text_begin": 344,
+  "text_end": 385,
+  "pronounce_text_begin": 295,
+  "pronounce_text_end": 336
+ },
+ {
+  "text": "一开始不用很多，二三十道认真挑出来的题，就比凭感觉试几次强得多。",
+  "pronounce_text": "一开始不用很多，二三十道认真挑出来的题，就比凭感觉试几次强得多。",
+  "time_begin": 64945.28344671201,
+  "time_end": 71114.67120181405,
+  "text_begin": 393,
+  "text_end": 425,
+  "pronounce_text_begin": 336,
+  "pronounce_text_end": 368
+ },
+ {
+  "text": "记住：改一次，跑一遍，分数说话。",
+  "pronounce_text": "记住：改一次，跑一遍，分数说话。",
+  "time_begin": 71412.04081632652,
+  "time_end": 75317.48299319728,
+  "text_begin": 433,
+  "text_end": 449,
+  "pronounce_text_begin": 368,
+  "pronounce_text_end": 384
+ }
+]

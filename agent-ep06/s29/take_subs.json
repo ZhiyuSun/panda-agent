@@ -1,0 +1,112 @@
+[
+ {
+  "text": "再说老板那个问题：能不能换个便宜点的模型？",
+  "pronounce_text": "再说老板那个问题：能不能换个便宜点的模型？",
+  "time_begin": 0,
+  "time_end": 3603.5827664399094,
+  "text_begin": 0,
+  "text_end": 21,
+  "pronounce_text_begin": 0,
+  "pronounce_text_end": 21
+ },
+ {
+  "text": "选模型，基本是在三件事里取舍：做得好、速度快、价格便宜，很难三样全占。",
+  "pronounce_text": "选模型，基本是在三件事里取舍：做得好、速度快、价格便宜，很难三样全占。",
+  "time_begin": 3853.5827664399094,
+  "time_end": 11653.58276643991,
+  "text_begin": 29,
+  "text_end": 64,
+  "pronounce_text_begin": 21,
+  "pronounce_text_end": 56
+ },
+ {
+  "text": "先说快。",
+  "pronounce_text": "先说快。",
+  "time_begin": 11903.58276643991,
+  "time_end": 13138.730158730159,
+  "text_begin": 72,
+  "text_end": 76,
+  "pronounce_text_begin": 56,
+  "pronounce_text_end": 60
+ },
+ {
+  "text": "用户等的时间，主要来自三块：模型开口之前的等待，模型一个字一个字往外写的时间，还有调用工具的时间。",
+  "pronounce_text": "用户等的时间，主要来自三块：模型开口之前的等待，模型一个字一个字往外写的时间，还有调用工具的时间。",
+  "time_begin": 13270.204081632652,
+  "time_end": 23224.444444444445,
+  "text_begin": 76,
+  "text_end": 125,
+  "pronounce_text_begin": 60,
+  "pronounce_text_end": 109
+ },
+ {
+  "text": "而且 Agent 要跑好几轮，每一轮都要等一次，所以轮数越多，就越慢。",
+  "pronounce_text": "而且Agent要跑好几轮，每一轮都要等一次，所以轮数越多，就越慢。",
+  "time_begin": 23474.444444444445,
+  "time_end": 29643.832199546483,
+  "text_begin": 133,
+  "text_end": 168,
+  "pronounce_text_begin": 109,
+  "pronounce_text_end": 142
+ },
+ {
+  "text": "让它快一点的办法：回答一边生成一边显示；互不相干的工具同时调用；第三集讲的提示缓存，也能让每一轮更快开始。",
+  "pronounce_text": "让它快一点的办法：回答一边生成一边显示;互不相干的工具同时调用;第三集讲的提示缓存，也能让每一轮更快开始。",
+  "time_begin": 29929.591836734693,
+  "time_end": 42252.26757369615,
+  "text_begin": 176,
+  "text_end": 229,
+  "pronounce_text_begin": 142,
+  "pronounce_text_end": 195
+ },
+ {
+  "text": "再说怎么选：先用最强的模型，把效果做出来，用评测集打一个分。",
+  "pronounce_text": "再说怎么选：先用最强的模型，把效果做出来，用评测集打一个分。",
+  "time_begin": 42502.26757369615,
+  "time_end": 49302.26757369614,
+  "text_begin": 237,
+  "text_end": 267,
+  "pronounce_text_begin": 195,
+  "pronounce_text_end": 225
+ },
+ {
+  "text": "然后换便宜的模型跑同一套题，分数掉得不多，就可以换。",
+  "pronounce_text": "然后换便宜的模型跑同一套题，分数掉得不多，就可以换。",
+  "time_begin": 49599.79591836735,
+  "time_end": 54573.356009070296,
+  "text_begin": 275,
+  "text_end": 301,
+  "pronounce_text_begin": 225,
+  "pronounce_text_end": 251
+ },
+ {
+  "text": "也可以只把简单的步骤交给小模型，比如分类、写摘要，难的决定还留给大模型。",
+  "pronounce_text": "也可以只把简单的步骤交给小模型，比如分类、写摘要，难的决定还留给大模型。",
+  "time_begin": 54823.356009070296,
+  "time_end": 61282.99319727892,
+  "text_begin": 309,
+  "text_end": 345,
+  "pronounce_text_begin": 251,
+  "pronounce_text_end": 287
+ },
+ {
+  "text": "没有评测集，这个问题只能凭感觉回答；有了评测集，换模型只要跑一遍，就知道能不能换。",
+  "pronounce_text": "没有评测集，这个问题只能凭感觉回答;有了评测集，换模型只要跑一遍，就知道能不能换。",
+  "time_begin": 61563.877551020414,
+  "time_end": 69811.45124716553,
+  "text_begin": 353,
+  "text_end": 394,
+  "pronounce_text_begin": 287,
+  "pronounce_text_end": 328
+ },
+ {
+  "text": "记住：先求好，再求省，换不换，跑分说了算。",
+  "pronounce_text": "记住：先求好，再求省，换不换，跑分说了算。",
+  "time_begin": 70061.45124716553,
+  "time_end": 74628.66213151928,
+  "text_begin": 402,
+  "text_end": 423,
+  "pronounce_text_begin": 328,
+  "pronounce_text_end": 349
+ }
+]

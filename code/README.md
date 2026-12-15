@@ -10,6 +10,7 @@
 | 第 4 集 · 连接 | [ep04-connect](ep04-connect) | MCP 式迷你服务器与客户端、工具分组与按需搜索、Skill 加载、沙箱里跑代码、假联网搜索；附思考题答案 |
 | 第 5 集 · 分工 | [ep05-teamwork](ep05-teamwork) | 工作流 vs Agent、规划与重新规划、主 Agent 派子 Agent 并行、停下来问再接着做、后台任务记账与通知；附思考题答案 |
 | 第 6 集 · 上线 | [ep06-ship](ep06-ship) | 迷你评测集（代码判分、多次试跑、改前改后对比）、偏心裁判与换顺序检查、仿 OpenTelemetry 的追踪器、大小模型对比、上线检查清单；附思考题答案 |
+| 第 7 集 · 收官 | [ep07-teardown](ep07-teardown) | 仿 mini-swe-agent 结构的小循环（假模型 + 真 bash）、四步法搜索脚本、mini-swe-agent 与 Codex 源码导读（锁定版本链接）；附思考题答案 |
 
 ## 第 1 集：最小 Agent
 

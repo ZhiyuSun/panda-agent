@@ -19,6 +19,10 @@
 | S1-04 | 模型输出不合格怎么办 | 1:24 | [episodes/s1-04-validate-and-repair](episodes/s1-04-validate-and-repair) |
 | S1-05 | 工具出错了怎么办 | 1:27 | [episodes/s1-05-tool-errors](episodes/s1-05-tool-errors) |
 
+## Agent 开发篇：七集全部完成（2026-12-15）
+
+循环 → 保险 → 记性 → 连接 → 分工 → 上线 → 收官。每集一个目录（`agent-ep01`～`agent-ep07`，含全部分段素材、封面和发布包），配套代码在 [code/](code)，逐句文案在 [docs/](docs)，路线见 [docs/ROADMAP.md](docs/ROADMAP.md)。合成整集：进入对应目录，按 README 里的 ffmpeg 命令拼接 `list.txt`。
+
 ## Agent 篇 · 第 1 集
 
 见 [agent-ep01/](agent-ep01)：「循环里的零件」，开场 + 5 节 + 回顾，8 分 52 秒，附 B 站分段章节。主角熊猫叫**黑白**。
